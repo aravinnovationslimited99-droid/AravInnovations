@@ -53,7 +53,9 @@ function degToRad(deg: number): number {
   return (deg * Math.PI) / 180;
 }
 
-export function ServicesGlobe3D({ className }: ServicesGlobe3DProps) {
+export const ServicesGlobe3D = React.memo(function ServicesGlobe3D({
+  className,
+}: ServicesGlobe3DProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
 
@@ -370,4 +372,4 @@ export function ServicesGlobe3D({ className }: ServicesGlobe3DProps) {
       `}</style>
     </div>
   );
-}
+});

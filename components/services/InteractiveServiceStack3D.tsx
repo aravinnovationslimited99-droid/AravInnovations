@@ -256,7 +256,7 @@ const ARC_OFFSETS_PX = [48, 22, 6, 0, 0, 6, 22, 48];
 export function InteractiveServiceStack3D() {
   const [activeIndex, setActiveIndex] = React.useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
-  const [timerKey, setTimerKey] = React.useState<number>(0);
+  const [isAutoRotating, setIsAutoRotating] = React.useState<boolean>(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState<boolean>(false);
 
   const activeService = ORDERED_SERVICES[activeIndex];
@@ -270,28 +270,33 @@ export function InteractiveServiceStack3D() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Single managed 3-second round-robin timer (resets on manual interaction)
+  // Single managed 3-second round-robin timer; stops on manual selection
   React.useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!isAutoRotating || prefersReducedMotion) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalServices);
     }, 3000);
     return () => clearInterval(timer);
-  }, [totalServices, timerKey, prefersReducedMotion]);
+  }, [totalServices, isAutoRotating, prefersReducedMotion]);
 
   const handleSelect = (idx: number) => {
+    if (idx === activeIndex && !isAutoRotating) {
+      // Clicking the already-selected service again explicitly resumes auto-rotation
+      setIsAutoRotating(true);
+      return;
+    }
     setActiveIndex(idx);
-    setTimerKey((k) => k + 1);
+    setIsAutoRotating(false);
   };
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + totalServices) % totalServices);
-    setTimerKey((k) => k + 1);
+    setIsAutoRotating(false);
   };
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % totalServices);
-    setTimerKey((k) => k + 1);
+    setIsAutoRotating(false);
   };
 
   return (
@@ -482,7 +487,7 @@ export function InteractiveServiceStack3D() {
 
             {/* Central 3D Globe */}
             <div className="relative z-10 lg:ml-6 xl:ml-8 flex items-center justify-center">
-              <ServicesGlobe3D activeIndex={activeIndex} />
+              <ServicesGlobe3D />
             </div>
           </div>
 
@@ -581,7 +586,7 @@ export function InteractiveServiceStack3D() {
                 </div>
 
                 <div className="flex-1 max-w-[200px] h-1.5 rounded-full bg-[#f7d7b0]/40 overflow-hidden">
-                  {prefersReducedMotion ? (
+                  {!isAutoRotating || prefersReducedMotion ? (
                     <div
                       className="h-full rounded-full bg-[#f15e1c] transition-all duration-300"
                       style={{
@@ -590,7 +595,7 @@ export function InteractiveServiceStack3D() {
                     />
                   ) : (
                     <motion.div
-                      key={`${activeIndex}-${timerKey}`}
+                      key={`auto-${activeIndex}`}
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: 3, ease: "linear" }}

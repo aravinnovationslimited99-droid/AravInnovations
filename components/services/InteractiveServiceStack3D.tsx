@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Compass,
   TrendingUp,
@@ -15,10 +16,11 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { ServiceCardAnimatedIllustration } from "./ServiceCardAnimatedIllustration";
+import { ServicesGlobe3D } from "./ServicesGlobe3D";
 
 export interface ServiceCategoryGroup {
   groupName: string;
@@ -43,79 +45,19 @@ export interface ServiceItem {
 
 export const groupedServicesData: ServiceCategoryGroup[] = [
   {
-    groupName: "TECHNOLOGY & ENGINEERING",
-    description: "Core strategy, scalable software architecture, and AI-powered enterprise systems.",
-    services: [
-      {
-        id: 0,
-        number: "01",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
-        category: "Strategy & Architecture",
-        name: "IT Strategy & Implementation",
-        shortName: "IT Strategy",
-        description: "Turn technology complexity into a clear, practical roadmap for your business.",
-        image: "/images/homepage-services/it-strategy-homepage.webp",
-        tone: "#f15e1c",
-        href: "/services/it-strategy-implementation",
-        iconName: "Compass",
-        outcomes: [
-          "Enterprise Tech Roadmaps",
-          "Legacy Modernization",
-          "Cloud & FinOps Optimization",
-        ],
-      },
-      {
-        id: 1,
-        number: "02",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
-        category: "Software & Web Platforms",
-        name: "Web & Application Development",
-        shortName: "Web & App Dev",
-        description: "Build scalable websites, applications and digital platforms around your business workflow.",
-        image: "/images/homepage-services/web-dev-homepage.webp",
-        tone: "#fab60a",
-        href: "/services/web-app-development",
-        iconName: "Code2",
-        outcomes: [
-          "Custom SaaS & Web Apps",
-          "Business Portals & Platforms",
-          "High-Performance Frontend & API Architecture",
-        ],
-      },
-      {
-        id: 2,
-        number: "03",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
-        category: "AI & Automation",
-        name: "AI Portfolio / AI Solutions",
-        shortName: "AI Portfolio",
-        description: "Apply AI, intelligent workflows, and RAG (AI that uses relevant information from a knowledge source) to improve business processes.",
-        image: "/images/homepage-services/ai-portfolio-homepage.webp",
-        tone: "#f15e1c",
-        href: "/services/ai-portfolio",
-        iconName: "Cpu",
-        outcomes: [
-          "Workflow Automation",
-          "Custom Conversational AI & RAG",
-          "Enterprise LLM Pipelines",
-        ],
-      },
-    ],
-  },
-  {
     groupName: "DIGITAL GROWTH",
     description: "Data-driven B2B demand generation, brand positioning, and organic search visibility.",
     services: [
       {
-        id: 3,
-        number: "04",
+        id: 0,
+        number: "01",
         groupCategory: "DIGITAL GROWTH",
         category: "B2B Demand Gen",
         name: "Digital Marketing & Brand Development",
-        shortName: "Marketing & Brand",
+        shortName: "Digital Marketing & Brand Development",
         description: "Build a stronger digital presence and turn attention into meaningful business opportunities.",
         image: "/images/homepage-services/digital-marketing-homepage.webp",
-        tone: "#2e936f",
+        tone: "#f15e1c",
         href: "/services/digital-marketing-brand-development",
         iconName: "TrendingUp",
         outcomes: [
@@ -125,12 +67,12 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         ],
       },
       {
-        id: 4,
-        number: "05",
+        id: 1,
+        number: "02",
         groupCategory: "DIGITAL GROWTH",
         category: "Search & AEO",
         name: "SEO Services",
-        shortName: "SEO Services & AEO",
+        shortName: "SEO Services",
         description: "Improve search visibility, attract higher-intent visitors and build sustainable organic growth.",
         image: "/images/homepage-services/seo-homepage.webp",
         tone: "#2e936f",
@@ -145,6 +87,66 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
     ],
   },
   {
+    groupName: "TECHNOLOGY & ENGINEERING",
+    description: "Core strategy, scalable software architecture, and AI-powered enterprise systems.",
+    services: [
+      {
+        id: 2,
+        number: "03",
+        groupCategory: "TECHNOLOGY & ENGINEERING",
+        category: "Strategy & Architecture",
+        name: "IT Strategy & Implementation",
+        shortName: "IT Strategy & Implementation",
+        description: "Turn technology complexity into a clear, practical roadmap for your business.",
+        image: "/images/homepage-services/it-strategy-homepage.webp",
+        tone: "#f15e1c",
+        href: "/services/it-strategy-implementation",
+        iconName: "Compass",
+        outcomes: [
+          "Enterprise Tech Roadmaps",
+          "Legacy Modernization",
+          "Cloud & FinOps Optimization",
+        ],
+      },
+      {
+        id: 3,
+        number: "04",
+        groupCategory: "TECHNOLOGY & ENGINEERING",
+        category: "Software & Web Platforms",
+        name: "Web & Application Development",
+        shortName: "Web & Application Development",
+        description: "Build scalable websites, applications and digital platforms around your business workflow.",
+        image: "/images/homepage-services/web-dev-homepage.webp",
+        tone: "#fab60a",
+        href: "/services/web-app-development",
+        iconName: "Code2",
+        outcomes: [
+          "Custom SaaS & Web Apps",
+          "Business Portals & Platforms",
+          "High-Performance Frontend & API Architecture",
+        ],
+      },
+      {
+        id: 4,
+        number: "05",
+        groupCategory: "TECHNOLOGY & ENGINEERING",
+        category: "AI & Automation",
+        name: "AI Portfolio / AI Solutions",
+        shortName: "AI Solutions",
+        description: "Apply AI, intelligent workflows, and RAG (AI that uses relevant information from a knowledge source) to improve business processes.",
+        image: "/images/homepage-services/ai-portfolio-homepage.webp",
+        tone: "#f15e1c",
+        href: "/services/ai-portfolio",
+        iconName: "Cpu",
+        outcomes: [
+          "Workflow Automation",
+          "Custom Conversational AI & RAG",
+          "Enterprise LLM Pipelines",
+        ],
+      },
+    ],
+  },
+  {
     groupName: "GOVERNANCE & ASSURANCE",
     description: "Risk management frameworks, DPDP compliance, and cloud system architecture audits.",
     services: [
@@ -154,7 +156,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         groupCategory: "GOVERNANCE & ASSURANCE",
         category: "GRC & Privacy",
         name: "Risk, Compliance & Governance",
-        shortName: "Risk & Governance",
+        shortName: "Risk, Compliance & Governance",
         description: "Strengthen governance, manage technology risk and build practical compliance frameworks.",
         image: "/images/homepage-services/risk-compliance-homepage.webp",
         tone: "#f15e1c",
@@ -196,7 +198,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         groupCategory: "PEOPLE & CAPABILITY",
         category: "Talent Pods",
         name: "Training & Staff Augmentation",
-        shortName: "Training & Staff",
+        shortName: "Training & Staff Augmentation",
         description: "Extend your team's capabilities with targeted training and skilled technology support.",
         image: "/images/homepage-services/training-staff-homepage.webp",
         tone: "#fab60a",
@@ -212,8 +214,20 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
   },
 ];
 
-const renderServiceIcon = (iconName: string) => {
-  const props = { className: "w-5 h-5 shrink-0" };
+// Ordered list for the semicircular orbital navigation
+const ORDERED_SERVICES: ServiceItem[] = [
+  groupedServicesData[0].services[0], // Digital Marketing & Brand Development
+  groupedServicesData[1].services[0], // IT Strategy & Implementation
+  groupedServicesData[1].services[1], // Web & Application Development
+  groupedServicesData[2].services[0], // Risk, Compliance & Governance
+  groupedServicesData[2].services[1], // Audit & Improvement
+  groupedServicesData[3].services[0], // Training & Staff Augmentation
+  groupedServicesData[0].services[1], // SEO Services
+  groupedServicesData[1].services[2], // AI Portfolio / AI Solutions
+];
+
+const renderServiceIcon = (iconName: string, className?: string) => {
+  const props = { className: cn("w-4 h-4 shrink-0", className) };
   switch (iconName) {
     case "Compass":
       return <Compass {...props} />;
@@ -236,168 +250,362 @@ const renderServiceIcon = (iconName: string) => {
   }
 };
 
-const getServiceGridClass = (count: number) => {
-  if (count >= 3) {
-    return "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full";
-  }
-  if (count === 2) {
-    return "grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full";
-  }
-  return "grid grid-cols-1 max-w-3xl mx-auto w-full";
-};
+// Semicircular arc offsets (x-indent in px) so items follow a smooth curve around the globe
+const ARC_OFFSETS_PX = [48, 22, 6, 0, 0, 6, 22, 48];
 
 export function InteractiveServiceStack3D() {
-  const [selectedGroupIdx, setSelectedGroupIdx] = React.useState<number>(0);
+  const [activeIndex, setActiveIndex] = React.useState<number>(0);
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
+  const [timerKey, setTimerKey] = React.useState<number>(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = React.useState<boolean>(false);
+
+  const activeService = ORDERED_SERVICES[activeIndex];
+  const totalServices = ORDERED_SERVICES.length;
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Single managed 3-second round-robin timer (resets on manual interaction)
+  React.useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % totalServices);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [totalServices, timerKey, prefersReducedMotion]);
+
+  const handleSelect = (idx: number) => {
+    setActiveIndex(idx);
+    setTimerKey((k) => k + 1);
+  };
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + totalServices) % totalServices);
+    setTimerKey((k) => k + 1);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % totalServices);
+    setTimerKey((k) => k + 1);
+  };
 
   return (
-    <section className="relative w-full py-3 sm:py-4 md:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] text-[#221811] dark:text-[#FAF5EE] overflow-hidden">
-      {/* Restrained decorative SVG background layer behind cards */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden opacity-25 z-0" aria-hidden="true">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1600 900"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-        >
-          {/* Subtle curved connecting paths */}
-          <path
-            d="M 50 150 C 350 120, 600 300, 950 240 C 1300 180, 1450 320, 1550 280"
-            stroke="#f7d7b0"
-            strokeWidth="1.2"
-            strokeDasharray="4 6"
-          />
-          <path
-            d="M 100 620 C 420 580, 750 720, 1100 640 C 1350 590, 1480 710, 1580 670"
-            stroke="#2e936f"
-            strokeWidth="0.8"
-            strokeOpacity="0.4"
-            strokeDasharray="3 5"
-          />
-          {/* Subtle ambient nodes */}
-          <circle cx="350" cy="120" r="3.5" fill="#fab60a" fillOpacity="0.6" />
-          <circle cx="950" cy="240" r="3" fill="#f15e1c" fillOpacity="0.5" />
-          <circle cx="750" cy="720" r="3" fill="#2e936f" fillOpacity="0.5" />
-          <circle cx="1100" cy="640" r="3.5" fill="#f7d7b0" />
-        </svg>
-      </div>
+    <section
+      aria-labelledby="what-we-do-heading"
+      className="relative w-full py-6 sm:py-8 lg:py-9 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
+    >
+      {/* Subtle warm ambient glow behind the section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-[#f7d7b0]/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-1/4 w-[440px] h-[440px] rounded-full bg-[#ffec69]/15 blur-3xl"
+      />
 
-      <div className="relative z-10 max-w-[1760px] mx-auto w-full space-y-4 sm:space-y-5">
-        {/* Header */}
-        <div className="w-full max-w-3xl lg:max-w-6xl mx-auto text-center space-y-2 mb-3 sm:mb-4">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#221811] dark:text-[#FAF5EE] tracking-tight lg:whitespace-nowrap">
-            Targeted Expertise Across Four Connected Pillars
+      <div className="relative z-10 max-w-[1360px] mx-auto">
+        {/* Centered Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6 lg:mb-8">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="hidden sm:inline-block w-10 h-[1px] bg-[#f15e1c]/40" />
+            <span className="px-4 py-1 rounded-full bg-[#f7d7b0]/45 border border-[#f15e1c]/20 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1b2823] dark:text-[#ffffff]">
+              OUR SERVICES
+            </span>
+            <span className="hidden sm:inline-block w-10 h-[1px] bg-[#f15e1c]/40" />
+          </div>
+
+          <h2
+            id="what-we-do-heading"
+            className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-[1.12]"
+          >
+            What We <span className="text-[#f15e1c]">Do</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#3A2E27] dark:text-[#FAF5EE] font-medium max-w-xl lg:max-w-none mx-auto lg:whitespace-nowrap">
-            We structure our capabilities around the specific technology, growth, governance, and talent goals of growing businesses.
-          </p>
 
-          {/* Filter Tabs for 4 Organizational Groups - Single Line on Desktop */}
-          <div className="flex flex-wrap lg:flex-nowrap justify-center items-center gap-2 sm:gap-2.5 pt-3">
-            <button
-              type="button"
-              onClick={() => setSelectedGroupIdx(0)}
-              className={cn(
-                "px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border whitespace-nowrap shrink-0",
-                selectedGroupIdx === 0
-                  ? "bg-[#f15e1c] text-white border-[#f15e1c] shadow-sm"
-                  : "bg-white dark:bg-[#121212] text-[#3A2E27] dark:text-[#FAF5EE] border-[#EFE2D6] dark:border-[#222222] hover:border-[#f15e1c]"
-              )}
-            >
-              All Services
-            </button>
-            {groupedServicesData.map((group, gIdx) => (
-              <button
-                key={gIdx}
-                type="button"
-                onClick={() => setSelectedGroupIdx(gIdx + 1)}
-                className={cn(
-                  "px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border whitespace-nowrap shrink-0",
-                  selectedGroupIdx === gIdx + 1
-                    ? "bg-[#f15e1c] text-white border-[#f15e1c] shadow-sm"
-                    : "bg-white dark:bg-[#121212] text-[#3A2E27] dark:text-[#FAF5EE] border-[#EFE2D6] dark:border-[#222222] hover:border-[#f15e1c]"
-                )}
-              >
-                {group.groupName}
-              </button>
-            ))}
+          <p className="mt-3 text-sm sm:text-base text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-relaxed">
+            We help businesses build, scale and transform with technology, strategy and creative expertise.
+          </p>
+        </div>
+
+        {/* Mobile & Tablet Horizontal Service Selector (< lg) */}
+        <div className="lg:hidden mb-6">
+          <div
+            role="tablist"
+            aria-label="Our Services"
+            className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
+          >
+            {ORDERED_SERVICES.map((service, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={service.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelect(idx)}
+                  className={cn(
+                    "shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 border cursor-pointer",
+                    isActive
+                      ? "bg-[#f15e1c] text-[#ffffff] border-[#f15e1c] shadow-sm"
+                      : "bg-[#ffffff] dark:bg-[#1e2d27] text-[#1b2823] dark:text-[#ffffff] border-[#f7d7b0] dark:border-[#ffffff]/15 hover:border-[#f15e1c]/60"
+                  )}
+                >
+                  {renderServiceIcon(
+                    service.iconName,
+                    isActive ? "text-[#ffffff]" : "text-[#f15e1c]"
+                  )}
+                  <span>{service.shortName}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Render Groups */}
-        <div className="space-y-6 sm:space-y-8">
-          {groupedServicesData
-            .filter((_, gIdx) => selectedGroupIdx === 0 || selectedGroupIdx === gIdx + 1)
-            .map((group, gIdx) => (
-              <div key={gIdx} className="space-y-6">
-                {/* Group Category Heading */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3 gap-2">
-                  <h3 className="text-base sm:text-xl font-bold font-display text-[#221811] dark:text-[#FAF5EE]">
-                    {group.groupName}
-                  </h3>
-                  <span className="text-xs text-[#7A6A5F] dark:text-[#B8ACA0] font-medium">
-                    {group.description}
-                  </span>
-                </div>
+        {/* Main 2-Column Composition: Left (Semicircular Nav + 3D Globe) | Right (Detail Panel) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* LEFT: Semicircular Navigation + 3D Globe */}
+          <div className="lg:col-span-6 relative flex flex-col lg:flex-row items-center justify-center lg:justify-start min-h-[340px] lg:min-h-[470px]">
+            {/* Desktop Semicircular Service Navigation */}
+            <nav
+              aria-label="Service pillars"
+              className="hidden lg:flex flex-col justify-between relative z-20 w-[265px] xl:w-[285px] h-[440px] py-2"
+            >
+              {ORDERED_SERVICES.map((service, idx) => {
+                const isActive = idx === activeIndex;
+                const isHovered = idx === hoveredIndex;
+                const indent = ARC_OFFSETS_PX[idx] ?? 0;
 
-                {/* Controlled Responsive Service Cards Grid */}
-                <div className={getServiceGridClass(group.services.length)}>
-                  {group.services.map((service) => (
-                    <motion.div
-                      key={service.id}
-                      whileHover={{ y: -4 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="group rounded-2xl sm:rounded-[22px] bg-[#FBF3EA] dark:bg-[#0e0c0a] border border-[#EFE2D6] dark:border-[#221e1a] p-5 sm:p-6 flex flex-col justify-between hover:border-[#f15e1c] dark:hover:border-[#f15e1c] hover:bg-[#FFF8F2] dark:hover:bg-[#14100d] hover:shadow-[0_12px_28px_rgba(241,94,28,0.08)] transition-all duration-300 relative overflow-hidden h-full min-h-[210px] sm:min-h-[225px]"
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    onClick={() => handleSelect(idx)}
+                    onMouseEnter={() => setHoveredIndex(idx)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    style={{ marginLeft: `${indent}px` }}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "group relative flex items-center gap-3 text-left rounded-full py-1.5 pl-1.5 pr-4 transition-all duration-300 cursor-pointer",
+                      isActive
+                        ? "bg-gradient-to-r from-[#f15e1c]/15 via-[#f7d7b0]/45 to-[#f7d7b0]/15 shadow-sm"
+                        : "hover:bg-[#f7d7b0]/25"
+                    )}
+                  >
+                    {/* Icon Circle */}
+                    <span
+                      className={cn(
+                        "flex items-center justify-center w-9 h-9 rounded-full shrink-0 transition-all duration-300 border",
+                        isActive
+                          ? "bg-[#f15e1c] text-[#ffffff] border-[#f15e1c] shadow-[0_4px_14px_rgba(241,94,28,0.35)] scale-105"
+                          : isHovered
+                          ? "bg-[#ffffff] text-[#f15e1c] border-[#f15e1c]/60 shadow-sm"
+                          : "bg-[#ffffff] dark:bg-[#1e2d27] text-[#f15e1c] border-[#f7d7b0] dark:border-[#ffffff]/15"
+                      )}
                     >
-                      {/* Independent Animated 3D-Style SVG Illustration */}
-                      <div className="absolute right-0 bottom-2 sm:bottom-3 w-[44%] sm:w-[46%] lg:w-[48%] h-[68%] sm:h-[72%] flex items-center justify-end pointer-events-none select-none overflow-hidden z-0 pr-1 sm:pr-2">
-                        <div className="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500 ease-out">
-                          <ServiceCardAnimatedIllustration
-                            serviceId={service.id}
-                            className="w-full h-full"
-                          />
-                        </div>
-                      </div>
+                      {renderServiceIcon(service.iconName)}
+                    </span>
 
-                      {/* Card Content */}
-                      <div className="w-full flex-1 flex flex-col justify-start relative z-10">
-                        {/* 1. Service Number & 2. Category Eyebrow */}
-                        <div className="flex items-center justify-between gap-2 mb-2 sm:mb-2.5">
-                          <span className="font-mono text-xs font-bold text-[#f15e1c] tracking-widest">
-                            {service.number}
-                          </span>
-                          <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#7A6A5F] dark:text-[#B8ACA0]">
-                            {service.category}
-                          </span>
-                        </div>
+                    {/* Label */}
+                    <span
+                      className={cn(
+                        "text-[13px] leading-snug transition-colors duration-200 line-clamp-2",
+                        isActive
+                          ? "font-bold text-[#1b2823] dark:text-[#ffffff]"
+                          : isHovered
+                          ? "font-semibold text-[#f15e1c]"
+                          : "font-medium text-[#1b2823]/80 dark:text-[#ffffff]/80"
+                      )}
+                    >
+                      {service.shortName}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
 
-                        {/* 3. Service Heading & 4. Short Description */}
-                        <div className="max-w-full sm:max-w-[62%] lg:max-w-[60%]">
-                          <h4 className="text-base sm:text-[18px] font-bold font-display text-[#221811] dark:text-[#FAF5EE] group-hover:text-[#f15e1c] transition-colors mb-2 leading-snug tracking-tight">
-                            {service.name}
-                          </h4>
+            {/* Curved Orbital Arc SVG (Desktop) */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 120 440"
+              className="hidden lg:block pointer-events-none absolute left-[215px] xl:left-[230px] top-1/2 -translate-y-1/2 w-[110px] h-[430px] z-10"
+              fill="none"
+            >
+              <path
+                d="M 18 18 C 92 105, 92 335, 18 422"
+                stroke="#f15e1c"
+                strokeOpacity="0.35"
+                strokeWidth="1.5"
+              />
+              {ORDERED_SERVICES.map((service, idx) => {
+                const t = idx / (ORDERED_SERVICES.length - 1);
+                // Cubic Bezier approximation along M(18,18) C(92,105) C(92,335) (18,422)
+                const u = 1 - t;
+                const x =
+                  u * u * u * 18 +
+                  3 * u * u * t * 92 +
+                  3 * u * t * t * 92 +
+                  t * t * t * 18;
+                const y =
+                  u * u * u * 18 +
+                  3 * u * u * t * 105 +
+                  3 * u * t * t * 335 +
+                  t * t * t * 422;
 
-                          <p className="text-xs sm:text-[13.5px] text-[#3A2E27] dark:text-[#E8DDD2] leading-relaxed font-normal">
-                            {service.description}
-                          </p>
-                        </div>
-                      </div>
+                const isActive = idx === activeIndex;
+                const isHovered = idx === hoveredIndex;
 
-                      {/* 5. Bottom CTA & 6. Directional Arrow */}
-                      <div className="pt-3.5 mt-4 flex items-center justify-start border-t border-[#EFE2D6]/70 dark:border-[#221e1a] relative z-10">
-                        <Link
-                          href={service.href}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:underline py-0.5 group/cta"
+                return (
+                  <g key={service.id}>
+                    {isActive && (
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={8}
+                        fill="#f15e1c"
+                        fillOpacity="0.22"
+                      />
+                    )}
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={isActive ? 4.5 : isHovered ? 3.5 : 2.5}
+                      fill={isActive || isHovered ? "#f15e1c" : "#fab60a"}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Central 3D Globe */}
+            <div className="relative z-10 lg:ml-6 xl:ml-8 flex items-center justify-center">
+              <ServicesGlobe3D activeIndex={activeIndex} />
+            </div>
+          </div>
+
+          {/* RIGHT: Service-Detail Panel */}
+          <div className="lg:col-span-6">
+            <div className="relative rounded-3xl bg-[#ffffff] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-[#ffffff]/10 shadow-[0_20px_50px_rgba(27,40,35,0.08)] p-6 sm:p-8 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: "easeOut" }}
+                  className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                >
+                  {/* Text & CTAs */}
+                  <div className="md:col-span-7 flex flex-col">
+                    <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-[#f7d7b0]/45 text-[10px] font-bold tracking-[0.16em] uppercase text-[#f15e1c] mb-3">
+                      {activeService.groupCategory}
+                    </span>
+
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#1b2823] dark:text-[#ffffff] leading-snug">
+                      {activeService.name}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-relaxed">
+                      {activeService.description}
+                    </p>
+
+                    {/* Key Capabilities / Outcomes */}
+                    <ul className="mt-4 space-y-2">
+                      {activeService.outcomes.map((outcome) => (
+                        <li
+                          key={outcome}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] font-medium text-[#1b2823]/90 dark:text-[#ffffff]/90"
                         >
-                          <span>Explore Service</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover/cta:translate-x-1.5 transition-transform duration-300" />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  ))}
+                          <CheckCircle2 className="w-4 h-4 text-[#f15e1c] shrink-0 mt-0.5" />
+                          <span>{outcome}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Functional CTAs */}
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <Link
+                        href={activeService.href}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f15e1c] hover:bg-[#d94e10] text-[#ffffff] text-xs sm:text-sm font-semibold shadow-sm transition-colors duration-200"
+                      >
+                        <span>Explore Service</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#1b2823]/20 dark:border-[#ffffff]/25 hover:border-[#f15e1c] text-[#1b2823] dark:text-[#ffffff] hover:text-[#f15e1c] text-xs sm:text-sm font-semibold transition-colors duration-200"
+                      >
+                        <span>Book a Consultation</span>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Service Visual */}
+                  <div className="md:col-span-5">
+                    <div className="relative w-full aspect-[4/3] md:aspect-[4/5] rounded-2xl overflow-hidden bg-[#f7d7b0]/25 border border-[#f7d7b0]/50 shadow-inner">
+                      <Image
+                        src={activeService.image}
+                        alt={activeService.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 260px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Bottom Controls & Progress */}
+              <div className="mt-6 pt-4 border-t border-[#f7d7b0]/40 dark:border-[#ffffff]/10 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous service"
+                    className="w-8 h-8 rounded-full border border-[#f7d7b0] dark:border-[#ffffff]/20 flex items-center justify-center text-[#1b2823] dark:text-[#ffffff] hover:border-[#f15e1c] hover:text-[#f15e1c] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next service"
+                    className="w-8 h-8 rounded-full border border-[#f7d7b0] dark:border-[#ffffff]/20 flex items-center justify-center text-[#1b2823] dark:text-[#ffffff] hover:border-[#f15e1c] hover:text-[#f15e1c] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
+
+                <div className="flex-1 max-w-[200px] h-1.5 rounded-full bg-[#f7d7b0]/40 overflow-hidden">
+                  {prefersReducedMotion ? (
+                    <div
+                      className="h-full rounded-full bg-[#f15e1c] transition-all duration-300"
+                      style={{
+                        width: `${((activeIndex + 1) / totalServices) * 100}%`,
+                      }}
+                    />
+                  ) : (
+                    <motion.div
+                      key={`${activeIndex}-${timerKey}`}
+                      initial={{ width: "0%" }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: 3, ease: "linear" }}
+                      className="h-full rounded-full bg-[#f15e1c]"
+                    />
+                  )}
+                </div>
+
+                <span className="text-xs font-semibold text-[#1b2823]/60 dark:text-[#ffffff]/60 tabular-nums">
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(totalServices).padStart(2, "0")}
+                </span>
               </div>
-            ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

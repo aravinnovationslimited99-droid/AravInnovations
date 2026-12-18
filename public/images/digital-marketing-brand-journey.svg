@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <rect width="1200" height="820" rx="36" fill="#FEFAF5"/>
+  <rect x="24" y="24" width="1152" height="772" rx="24" fill="#FFFFFF" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="64" y="64" width="1072" height="92" rx="20" fill="#F15E1C"/>
+  <rect x="96" y="92" width="224" height="22" rx="11" fill="#FFFFFF"/>
+  <rect x="96" y="126" width="142" height="10" rx="5" fill="#FFEC69"/>
+
+  <circle cx="600" cy="410" r="112" fill="#1B2823"/>
+  <text x="600" y="398" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">BRAND</text>
+  <text x="600" y="438" fill="#FFEC69" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">SYSTEM</text>
+
+  <rect x="64" y="218" width="330" height="188" rx="24" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="96" y="250" width="110" height="18" rx="9" fill="#2E936F"/>
+  <rect x="96" y="288" width="238" height="28" rx="14" fill="#1B2823"/>
+  <rect x="96" y="332" width="196" height="14" rx="7" fill="#4A5C55"/>
+  <rect x="96" y="358" width="258" height="14" rx="7" fill="#F7D7B0"/>
+
+  <rect x="806" y="218" width="330" height="188" rx="24" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="838" y="250" width="110" height="18" rx="9" fill="#FAB60A"/>
+  <rect x="838" y="288" width="238" height="28" rx="14" fill="#1B2823"/>
+  <rect x="838" y="332" width="196" height="14" rx="7" fill="#4A5C55"/>
+  <rect x="838" y="358" width="258" height="14" rx="7" fill="#F7D7B0"/>
+
+  <rect x="64" y="520" width="330" height="188" rx="24" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="96" y="552" width="110" height="18" rx="9" fill="#FAB60A"/>
+  <circle cx="118" cy="612" r="18" fill="#F15E1C"/>
+  <circle cx="158" cy="612" r="18" fill="#2E936F"/>
+  <circle cx="198" cy="612" r="18" fill="#FAB60A"/>
+  <circle cx="238" cy="612" r="18" fill="#FFEC69"/>
+  <rect x="96" y="650" width="238" height="14" rx="7" fill="#4A5C55"/>
+
+  <rect x="806" y="520" width="330" height="188" rx="24" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="838" y="552" width="110" height="18" rx="9" fill="#F15E1C"/>
+  <rect x="838" y="592" width="238" height="18" rx="9" fill="#1B2823"/>
+  <rect x="838" y="624" width="196" height="14" rx="7" fill="#4A5C55"/>
+  <rect x="838" y="650" width="258" height="14" rx="7" fill="#F7D7B0"/>
+
+  <path d="M394 312H488" stroke="#F7D7B0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M712 312H806" stroke="#F7D7B0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M394 614H488" stroke="#F7D7B0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M712 614H806" stroke="#F7D7B0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M488 312L520 366" stroke="#2E936F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M712 312L680 366" stroke="#FAB60A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M488 614L520 454" stroke="#FAB60A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M712 614L680 454" stroke="#F15E1C" stroke-width="8" stroke-linecap="round"/>
+</svg>

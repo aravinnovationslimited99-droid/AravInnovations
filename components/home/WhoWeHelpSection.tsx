@@ -361,11 +361,11 @@ const industriesList = [
  */
 export function WhoWeHelpSection() {
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 my-4 sm:my-6 md:my-8 select-none" id="who-we-help">
-      <section className="py-8 sm:py-12 md:py-14 px-4 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
+    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 my-2 sm:my-3 md:my-4 select-none" id="who-we-help">
+      <section className="py-6 sm:py-8 md:py-9 px-4 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
         
         {/* Centered Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2.5 sm:space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">
           {/* Eyebrow Label with dashes on either side */}
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />

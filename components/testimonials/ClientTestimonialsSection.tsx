@@ -207,7 +207,7 @@ export function ClientTestimonialsSection() {
     <section
       id="testimonials"
       aria-label="Client Testimonials"
-      className="relative w-full py-10 sm:py-14 md:py-18 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#0c0c0c] text-[#221811] dark:text-[#FAF5EE] overflow-hidden transition-colors duration-300"
+      className="relative w-full py-6 sm:py-8 md:py-9 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#0c0c0c] text-[#221811] dark:text-[#FAF5EE] overflow-hidden transition-colors duration-300"
     >
       {/* Decorative SVG Ambient Arc & Glow behind left heading */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">

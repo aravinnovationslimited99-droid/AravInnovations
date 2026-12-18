@@ -480,22 +480,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           1. HERO — DIGITAL GROWTH & BRAND STRATEGY
           ========================================================================= */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-5 sm:pt-6 lg:pt-8 pb-8 sm:pb-9 lg:pb-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
         
-        {/* Full-Bleed Desktop Background Visual */}
-        <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
-          <Image
-            src="/images/digital-marketing-bg.png"
-            alt="Digital Marketing & Brand Development Strategy"
-            fill
-            priority
-            className="object-cover object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
-            sizes="(min-width: 1024px) 100vw, 1px"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/20 via-transparent to-[#FFFDF9]/60 dark:from-[#16221d]/20 dark:via-transparent dark:to-[#16221d]/60 pointer-events-none" />
-        </div>
-
         <AnimatedDotGrid />
 
         {/* Ambient Glow */}
@@ -595,8 +581,26 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
               </AnimatedSection>
             </div>
 
-            {/* RIGHT COLUMN DESKTOP SPACER */}
-            <div className="hidden lg:block lg:col-span-5 xl:col-span-6 h-full min-h-[260px]" />
+            {/* RIGHT COLUMN: PURPOSE-BUILT GROWTH DASHBOARD */}
+            <AnimatedSection
+              delay={0.12}
+              className="hidden lg:flex lg:col-span-5 xl:col-span-6 items-center justify-end"
+            >
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.28 }}
+                className="relative w-full max-w-[620px] aspect-[1200/820] rounded-3xl border border-[#f7d7b0] dark:border-[#1a1a1a] overflow-hidden bg-white shadow-xl shadow-[#1b2823]/10"
+              >
+                <Image
+                  src="/images/digital-marketing-growth-dashboard.svg"
+                  alt="Digital growth dashboard showing brand discovery, campaign performance and pipeline reporting"
+                  fill
+                  priority
+                  sizes="(min-width: 1280px) 620px, (min-width: 1024px) 42vw, 1px"
+                  className="object-contain"
+                />
+              </motion.div>
+            </AnimatedSection>
           </div>
         </div>
       </section>
@@ -607,7 +611,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           EDITORIAL VISUAL BREAK 1: BRAND AUTHORITY & VISIBILITY
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -624,6 +628,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
                     alt="Arav Innovations Digital Marketing Strategy Overview"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                   />
                 </motion.div>
               </AnimatedSection>
@@ -697,8 +702,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 01 — POSITIONING (4 CORE CAPABILITIES)
           ========================================================================= */}
-      <section id="positioning" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="positioning" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
@@ -751,8 +756,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 02 — PROCESS & METHODOLOGY PIPELINE (01 to 06)
           ========================================================================= */}
-      <section id="process" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="process" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -770,7 +775,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
 
           {/* Interactive Scroll & Tab Highlight Sequence Container */}
           <AnimatedSection delay={0.08}>
-            <div className="rounded-2xl sm:rounded-3xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-lg p-4 sm:p-6 lg:p-8 space-y-6">
+            <div className="rounded-2xl sm:rounded-3xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-lg p-3 sm:p-5 lg:p-6 space-y-4">
               
               {/* Desktop / Mobile Stage Numbers Progress Indicator */}
               <div className="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-6 gap-2 relative">
@@ -853,7 +858,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           EDITORIAL VISUAL BREAK 2: CLOSED-LOOP PERFORMANCE
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#FFFDF9] dark:bg-[#16221d]">
+      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#FFFDF9] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -902,10 +907,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
                   className="relative w-full aspect-[16/9] rounded-2xl border border-[#f7d7b0] dark:border-[#1a1a1a] overflow-hidden bg-white dark:bg-[#1b2823] shadow-md hover:shadow-xl hover:border-[#f15e1c] transition-all duration-300 group"
                 >
                   <Image
-                    src="/images/digital-marketing-main-2.png"
-                    alt="Arav Innovations Pipeline Optimization"
+                    src="/images/digital-marketing-brand-journey.svg"
+                    alt="Brand positioning, creative identity, campaign channels and commercial value journey"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                   />
                 </motion.div>
               </AnimatedSection>
@@ -921,8 +927,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 03 — CAPABILITIES (WHAT WE ACTUALLY DO)
           ========================================================================= */}
-      <section id="what-we-do" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="what-we-do" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -981,8 +987,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 04 — 2026 DIGITAL GROWTH FOCUS AREAS
           ========================================================================= */}
-      <section id="2026-growth" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="2026-growth" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -1028,8 +1034,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 05 — APPLICABLE MARKETS (CLEAN BALANCED GRID)
           ========================================================================= */}
-      <section id="markets" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8">
+      <section id="markets" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-5">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
@@ -1079,8 +1085,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 06 — WHAT WE MEASURE (PROOF & METRICS)
           ========================================================================= */}
-      <section id="what-we-measure" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="what-we-measure" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -1126,8 +1132,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 07 — BLOGS & INSIGHTS
           ========================================================================= */}
-      <section id="insights" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8">
+      <section id="insights" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-5">
           
           <AnimatedSection>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
@@ -1203,8 +1209,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 09 — FREQUENTLY ASKED QUESTIONS
           ========================================================================= */}
-      <section id="faq" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-4xl mx-auto space-y-8 text-left">
+      <section id="faq" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-4xl mx-auto space-y-5 text-left">
           
           <AnimatedSection>
             <div className="text-center space-y-3">
@@ -1265,8 +1271,8 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 10 — CONNECTED SERVICES ECOSYSTEM
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
+      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-3 sm:space-y-4 text-left">
           
           <AnimatedSection>
             <div className="space-y-1.5">
@@ -1308,7 +1314,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           FINAL CALL TO ACTION
           ========================================================================= */}
-      <section id="contact" className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-12">
+      <section id="contact" className="relative py-10 sm:py-12 px-4 sm:px-6 lg:px-12">
         <AnimatedSection>
           <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-8 sm:p-14 border-2 border-[#fab60a] shadow-2xl space-y-6 text-center relative overflow-hidden">
             <div className="relative z-10 max-w-3xl mx-auto space-y-4">

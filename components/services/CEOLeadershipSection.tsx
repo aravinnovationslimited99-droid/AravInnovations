@@ -48,7 +48,7 @@ export function CEOLeadershipSection({
   return (
     <section
       ref={containerRef}
-      className={`relative py-5 sm:py-8 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-y border-[#f7d7b0]/60 dark:border-[#2e936f]/20 bg-gradient-to-b from-[#fefaf5] via-white to-[#fefaf5] dark:from-[#16221d] dark:via-[#1b2823] dark:to-[#16221d] overflow-hidden select-none ${className}`}
+      className={`relative py-5 sm:py-6 lg:py-7 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-y border-[#f7d7b0]/60 dark:border-[#2e936f]/20 bg-gradient-to-b from-[#fefaf5] via-white to-[#fefaf5] dark:from-[#16221d] dark:via-[#1b2823] dark:to-[#16221d] overflow-hidden select-none ${className}`}
     >
       {/* Subtle Ambient Decorative Glows */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#f15e1c]/5 dark:bg-[#f15e1c]/10 rounded-full blur-3xl pointer-events-none" />

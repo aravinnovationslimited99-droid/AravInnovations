@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <rect width="1200" height="820" rx="36" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="1152" height="772" rx="24" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="3"/>
+  <rect x="24" y="24" width="1152" height="84" rx="24" fill="#FFFFFF"/>
+  <path d="M24 108H1176V132H24V108Z" fill="#FFFFFF"/>
+  <circle cx="68" cy="66" r="18" fill="#F15E1C"/>
+  <rect x="100" y="52" width="188" height="18" rx="9" fill="#1B2823"/>
+  <rect x="100" y="78" width="120" height="10" rx="5" fill="#4A5C55"/>
+  <rect x="850" y="50" width="286" height="34" rx="17" fill="#FFFFFF" stroke="#F7D7B0" stroke-width="2"/>
+  <circle cx="876" cy="67" r="7" fill="#2E936F"/>
+  <rect x="894" y="59" width="172" height="16" rx="8" fill="#D3EEE4"/>
+
+  <rect x="56" y="156" width="246" height="586" rx="20" fill="#FFFFFF" stroke="#F7D7B0" stroke-width="2"/>
+  <rect x="84" y="188" width="190" height="48" rx="14" fill="#F15E1C"/>
+  <rect x="108" y="205" width="116" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="84" y="258" width="190" height="16" rx="8" fill="#F7D7B0"/>
+  <rect x="84" y="298" width="158" height="16" rx="8" fill="#D3EEE4"/>
+  <rect x="84" y="338" width="178" height="16" rx="8" fill="#F7D7B0"/>
+  <rect x="84" y="378" width="142" height="16" rx="8" fill="#D3EEE4"/>
+  <rect x="84" y="418" width="174" height="16" rx="8" fill="#F7D7B0"/>
+  <rect x="84" y="458" width="150" height="16" rx="8" fill="#D3EEE4"/>
+  <rect x="84" y="498" width="184" height="16" rx="8" fill="#F7D7B0"/>
+
+  <rect x="334" y="156" width="810" height="586" rx="20" fill="#FFFFFF" stroke="#F7D7B0" stroke-width="2"/>
+  <rect x="370" y="188" width="250" height="22" rx="11" fill="#1B2823"/>
+  <rect x="370" y="222" width="164" height="12" rx="6" fill="#4A5C55"/>
+
+  <rect x="370" y="270" width="228" height="176" rx="18" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="2"/>
+  <rect x="398" y="302" width="96" height="14" rx="7" fill="#4A5C55"/>
+  <rect x="398" y="328" width="132" height="48" rx="12" fill="#FFFFFF"/>
+  <text x="414" y="361" fill="#1B2823" font-family="Arial, sans-serif" font-size="38" font-weight="700">Qualified</text>
+  <rect x="398" y="394" width="154" height="12" rx="6" fill="#D3EEE4"/>
+  <circle cx="566" cy="326" r="18" fill="#FFEC69"/>
+
+  <rect x="622" y="270" width="234" height="176" rx="18" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="2"/>
+  <rect x="650" y="302" width="104" height="14" rx="7" fill="#4A5C55"/>
+  <path d="M650 408C680 398 696 374 720 382C746 390 754 348 828 330" stroke="#F15E1C" stroke-width="14" stroke-linecap="round"/>
+  <path d="M650 408H828V418H650V408Z" fill="#F7D7B0"/>
+  <circle cx="828" cy="330" r="10" fill="#F15E1C"/>
+
+  <rect x="880" y="270" width="228" height="176" rx="18" fill="#1B2823"/>
+  <rect x="908" y="302" width="112" height="14" rx="7" fill="#D3EEE4"/>
+  <rect x="908" y="336" width="154" height="50" rx="10" fill="#16221D"/>
+  <text x="922" y="371" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="36" font-weight="700">Pipeline</text>
+  <rect x="908" y="404" width="152" height="12" rx="6" fill="#2E936F"/>
+
+  <rect x="370" y="474" width="738" height="236" rx="18" fill="#FEFAF5" stroke="#F7D7B0" stroke-width="2"/>
+  <rect x="398" y="506" width="180" height="18" rx="9" fill="#1B2823"/>
+  <rect x="398" y="544" width="54" height="112" rx="8" fill="#F7D7B0"/>
+  <rect x="468" y="522" width="54" height="134" rx="8" fill="#FAB60A"/>
+  <rect x="538" y="560" width="54" height="96" rx="8" fill="#FFEC69"/>
+  <rect x="608" y="536" width="54" height="120" rx="8" fill="#2E936F"/>
+  <rect x="678" y="500" width="54" height="156" rx="8" fill="#F15E1C"/>
+  <rect x="748" y="526" width="54" height="130" rx="8" fill="#D3EEE4"/>
+  <rect x="818" y="484" width="54" height="172" rx="8" fill="#F15E1C"/>
+  <rect x="888" y="548" width="54" height="108" rx="8" fill="#F7D7B0"/>
+  <rect x="958" y="516" width="54" height="140" rx="8" fill="#2E936F"/>
+  <path d="M398 674H1038" stroke="#F7D7B0" stroke-width="3"/>
+</svg>

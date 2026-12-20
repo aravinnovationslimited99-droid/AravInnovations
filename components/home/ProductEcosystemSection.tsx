@@ -1,316 +1,310 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
-import { productsData } from "@/data/products";
-import {
-  ExternalLink,
-  ArrowRight,
-  CheckCircle2,
-  Layers,
-} from "lucide-react";
-import {
-  OmniGrcIllustration,
-  AstravIllustration,
-  AstroBeamsAiIllustration,
-  AstroBeamsIllustration,
-  FashIllustration,
-} from "./PlatformIllustrations";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
-    },
+interface FeaturedProductItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  bullets: string[];
+  image: string;
+  ctaLabel: string;
+  externalUrl: string;
+  accent: "orange" | "green";
+}
+
+const FEATURED_PRODUCTS: FeaturedProductItem[] = [
+  {
+    id: "astrav",
+    name: "Astrav",
+    subtitle: "Executive Command & Enterprise AI Platform",
+    bullets: [
+      "Centralized executive command centre",
+      "AI-powered business intelligence",
+      "Enterprise operations & decision support",
+    ],
+    image: "/images/platforms/astrav.jpg",
+    ctaLabel: "Visit Astrav",
+    externalUrl: "https://www.getastrav.com/",
+    accent: "orange",
   },
-};
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] },
+  {
+    id: "omnigrc",
+    name: "OMNiGRC",
+    subtitle: "Governance, Risk & Compliance Platform",
+    bullets: [
+      "Integrated governance & risk management",
+      "Compliance & audit management",
+      "Enterprise control & monitoring",
+    ],
+    image: "/images/platforms/omnigrc.jpg",
+    ctaLabel: "Visit OMNiGRC",
+    externalUrl: "https://omnigrc.co/",
+    accent: "green",
   },
-};
+  {
+    id: "astrobeams-ai",
+    name: "AstroBeams AI",
+    subtitle: "AI-Powered Astrology & Guidance Platform",
+    bullets: [
+      "AI-powered astrology insights",
+      "Personalized guidance & recommendations",
+      "Intelligent user experiences",
+    ],
+    image: "/images/platforms/astrobeams-ai.jpg",
+    ctaLabel: "Explore AstroBeams AI",
+    externalUrl: "https://astrobeams.store",
+    accent: "orange",
+  },
+  {
+    id: "fash",
+    name: "Fash",
+    subtitle: "International Luxury Fashion & Events Platform",
+    bullets: [
+      "Luxury fashion discovery",
+      "Fashion events & experiences",
+      "International fashion ecosystem",
+    ],
+    image: "/images/platforms/fash.jpg",
+    ctaLabel: "Explore Fash",
+    externalUrl: "https://www.fashaiuniversal.com/",
+    accent: "orange",
+  },
+  {
+    id: "astrobeams",
+    name: "AstroBeams",
+    subtitle: "AI-Powered Astrology & Spiritual Guidance",
+    bullets: [
+      "Personalized astrology experiences",
+      "Spiritual insights & guidance",
+      "Accessible digital astrology platform",
+    ],
+    image: "/images/platforms/astrobeams.jpg",
+    ctaLabel: "Visit AstroBeams",
+    externalUrl: "https://astrobeams.in",
+    accent: "green",
+  },
+];
 
-function getIllustration(slug: string) {
-  switch (slug) {
-    case "omnigrc":
-      return <OmniGrcIllustration className="w-full h-full" />;
-    case "getastrav":
-      return <AstravIllustration className="w-full h-full" />;
-    case "astrobeams-store":
-      return <AstroBeamsAiIllustration className="w-full h-full" />;
-    case "astrobeams-in":
-      return <AstroBeamsIllustration className="w-full h-full" />;
-    case "fashai":
-      return <FashIllustration className="w-full h-full" />;
-    default:
-      return null;
-  }
+function getRelativeOffset(idx: number, activeIdx: number, total: number): number {
+  let diff = idx - activeIdx;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
 }
 
 export function ProductEcosystemSection() {
-  // Strict order: 1. OMNiGRC, 2. Astrav, 3. AstroBeams AI, 4. AstroBeams, 5. Fash
-  const order = ["omnigrc", "getastrav", "astrobeams-store", "astrobeams-in", "fashai"];
-  const orderedProducts = [...productsData].sort((a, b) => {
-    const idxA = order.indexOf(a.slug);
-    const idxB = order.indexOf(b.slug);
-    return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
-  });
+  const [activeIndex, setActiveIndex] = React.useState<number>(2);
+  const [isPaused, setIsPaused] = React.useState<boolean>(false);
+  const total = FEATURED_PRODUCTS.length;
 
-  const flagship = orderedProducts[0]; // OMNiGRC
-  const secondary = orderedProducts[1]; // Astrav
-  const bottomRow = orderedProducts.slice(2, 5); // AstroBeams AI, AstroBeams, Fash
+  React.useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (isPaused || prefersReducedMotion) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 2500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, total]);
+
+  const handlePrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
+  const handleNext = () => setActiveIndex((prev) => (prev + 1) % total);
 
   return (
     <section
       id="products"
-      aria-labelledby="platforms-heading"
-      className="relative w-full py-8 sm:py-10 lg:py-12 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#fefaf5] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
+      aria-labelledby="featured-products-heading"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative w-full py-4 sm:py-5 px-4 sm:px-8 lg:px-12 bg-[#fefaf5] dark:bg-[#16221d] text-[#16221d] dark:text-[#ffffff] overflow-hidden"
     >
-      {/* Subtle decorative peach/orange curves */}
+      {/* Subtle decorative corner glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -left-20 w-[380px] h-[380px] rounded-full bg-[#f7d7b0]/25 blur-3xl"
+        className="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#f7d7b0]/35 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-16 w-[420px] h-[420px] rounded-full bg-[#f15e1c]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#f15e1c]/10 blur-3xl"
       />
 
-      <div className="relative z-10 max-w-[1360px] mx-auto">
-        {/* Centered Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f7d7b0]/50 border border-[#f15e1c]/20 text-[11px] font-bold tracking-[0.18em] uppercase text-[#1b2823] dark:text-[#ffffff] mb-3">
-            <Layers className="w-3.5 h-3.5 text-[#f15e1c]" />
-            <span>OUR PLATFORMS</span>
+      <div className="relative z-10 max-w-[1440px] mx-auto">
+        {/* Compact Centered Header */}
+        <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-3 mb-2">
+            <span className="w-10 h-[1px] bg-[#f15e1c]/60" />
+            <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#f15e1c]">
+              OUR PRODUCTS
+            </span>
+            <span className="w-10 h-[1px] bg-[#f15e1c]/60" />
           </div>
 
           <h2
-            id="platforms-heading"
-            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight"
+            id="featured-products-heading"
+            className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#16221d] dark:text-[#ffffff] tracking-tight leading-[1.08]"
           >
-            Platforms Engineered by <span className="text-[#f15e1c]">Arav</span>
+            Featured <span className="text-[#f15e1c]">Products</span>
           </h2>
 
-          <p className="mt-2.5 text-sm sm:text-[15px] text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-relaxed">
-            Beyond client advisory, we architect and operate mission-critical SaaS platforms, AI workflow frameworks, and governance engines.
+          <p className="mt-1.5 text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
+            Explore our flagship products built by Arav Innovations
           </p>
-
-          <div
-            aria-hidden="true"
-            className="mt-3 mx-auto w-14 h-1 rounded-full bg-[#f15e1c]/70"
-          />
         </div>
 
-        {/* Two-Row Product Grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={containerVariants}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6"
+        {/* 5-Card Overlapping 3D Carousel */}
+        <div
+          className="relative flex items-center justify-center h-[450px] sm:h-[475px] lg:h-[505px]"
+          style={{ perspective: "1400px" }}
         >
-          {/* TOP ROW — 1. OMNiGRC (Flagship ~60%) */}
-          {flagship && (
-            <motion.div variants={cardVariants} className="lg:col-span-7">
-              <div className="group h-full flex flex-col justify-between p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#ffffff] via-[#fffaf4] to-[#f7d7b0]/35 dark:from-[#1b2823] dark:to-[#22332c] border-[1.5px] border-[#f15e1c]/45 hover:border-[#f15e1c] shadow-[0_14px_36px_-12px_rgba(241,94,28,0.16)] hover:shadow-[0_20px_44px_-12px_rgba(241,94,28,0.24)] transition-all duration-300 hover:-translate-y-1">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                  {/* Left Text */}
-                  <div className="md:col-span-7 flex flex-col">
-                    <span className="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold font-mono uppercase tracking-wider bg-[#2e936f]/12 text-[#2e936f] border border-[#2e936f]/25 mb-3">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2e936f] animate-pulse" />
-                      {flagship.badge || "LIVE PLATFORM"}
-                    </span>
+          {/* Left Arrow */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous product"
+            className="hidden sm:flex absolute left-0 lg:left-2 z-40 w-10 h-10 rounded-full bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] shadow-md items-center justify-center text-[#f15e1c] hover:bg-[#f15e1c] hover:text-white transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
 
-                    <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-                      <h3 className="text-2xl sm:text-[26px] font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors">
-                        {flagship.name}
-                      </h3>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/60 text-[#1b2823] border border-[#f15e1c]/25">
-                        FLAGSHIP GRC
-                      </span>
-                    </div>
+          {/* Cards Stage */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            {FEATURED_PRODUCTS.map((product, idx) => {
+              const offset = getRelativeOffset(idx, activeIndex, total);
+              const isActive = offset === 0;
+              const absOffset = Math.abs(offset);
+              const isGreen = product.accent === "green";
 
-                    <p className="text-xs sm:text-sm font-semibold text-[#f15e1c] mb-2">
-                      {flagship.tagline}
-                    </p>
+              const translateX = offset * 285;
+              const scale = isActive ? 1.05 : absOffset === 1 ? 0.89 : 0.76;
+              const rotateY = offset * -10;
+              const zIndex = 30 - absOffset * 10;
+              const opacity = isActive ? 1 : absOffset === 1 ? 0.94 : 0.78;
 
-                    <p className="text-xs sm:text-[13px] text-[#1b2823]/75 dark:text-[#ffffff]/80 leading-relaxed mb-4">
-                      {flagship.description}
-                    </p>
-
-                    {flagship.features && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-[#f7d7b0]/60 dark:border-[#ffffff]/10">
-                        {flagship.features.slice(0, 4).map((feat, fIdx) => (
-                          <div
-                            key={fIdx}
-                            className="flex items-center gap-2 text-xs text-[#1b2823]/85 dark:text-[#ffffff]/85"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#2e936f] shrink-0" />
-                            <span className="truncate">{feat}</span>
-                          </div>
-                        ))}
-                      </div>
+              return (
+                <div
+                  key={product.id}
+                  onClick={() => {
+                    if (!isActive) setActiveIndex(idx);
+                  }}
+                  style={{
+                    transform: `translate3d(${translateX}px, ${isActive ? -6 : 6}px, ${
+                      -absOffset * 70
+                    }px) scale(${scale}) rotateY(${rotateY}deg)`,
+                    zIndex,
+                    opacity,
+                  }}
+                  className={cn(
+                    "absolute w-[290px] sm:w-[330px] lg:w-[365px] xl:w-[385px] transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+                    absOffset >= 2 ? "hidden md:block" : "block"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "group flex flex-col justify-between rounded-[22px] bg-[#ffffff] dark:bg-[#1b2823] p-5 transition-all duration-300",
+                      isActive
+                        ? "border-[1.5px] border-[#f15e1c]/55 shadow-[0_22px_48px_-12px_rgba(241,94,28,0.26)]"
+                        : "border border-[#f7d7b0] dark:border-[#2a3c35] shadow-[0_12px_28px_-12px_rgba(22,34,29,0.14)] hover:border-[#f15e1c]/60"
                     )}
-                  </div>
-
-                  {/* Right Illustration */}
-                  <div className="md:col-span-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
-                    <div className="w-full max-w-[300px] h-[195px] sm:h-[210px] flex items-center justify-center">
-                      {getIllustration(flagship.slug)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* CTAs */}
-                <div className="mt-5 pt-4 border-t border-[#f7d7b0]/60 dark:border-[#ffffff]/10 flex flex-wrap items-center justify-between gap-3">
-                  <Link
-                    href={`/products/${flagship.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:text-[#d94e10] transition-colors"
                   >
-                    <span>View Details</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-
-                  <a
-                    href={flagship.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f15e1c] hover:bg-[#d94e10] text-[#ffffff] text-xs font-semibold shadow-sm transition-colors"
-                  >
-                    <span>Visit {flagship.name}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* TOP ROW — 2. Astrav (Secondary ~40%) */}
-          {secondary && (
-            <motion.div variants={cardVariants} className="lg:col-span-5">
-              <div className="group h-full flex flex-col justify-between p-6 rounded-3xl bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] hover:border-[#f15e1c]/70 shadow-sm hover:shadow-[0_18px_36px_-12px_rgba(241,94,28,0.14)] transition-all duration-300 hover:-translate-y-1">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold font-mono uppercase tracking-wider bg-[#2e936f]/12 text-[#2e936f] border border-[#2e936f]/25">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2e936f] animate-pulse" />
-                      {secondary.badge || "LIVE PLATFORM"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-mono text-[#1b2823]/60 dark:text-[#ffffff]/60">
-                      {secondary.domain}
-                      <ExternalLink className="w-3 h-3" />
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-7 sm:col-span-8">
-                      <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors mb-1">
-                        {secondary.name}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#f15e1c] mb-2">
-                        {secondary.tagline}
-                      </p>
-                      <p className="text-xs text-[#1b2823]/75 dark:text-[#ffffff]/80 leading-relaxed">
-                        {secondary.description}
-                      </p>
-                    </div>
-                    <div className="col-span-5 sm:col-span-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                      <div className="w-[130px] h-[110px] sm:w-[155px] sm:h-[130px] flex items-center justify-center">
-                        {getIllustration(secondary.slug)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#f7d7b0]/60 dark:border-[#ffffff]/10 flex items-center justify-between gap-3">
-                  <Link
-                    href={`/products/${secondary.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:text-[#d94e10] transition-colors"
-                  >
-                    <span>View Details</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-
-                  <a
-                    href={secondary.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f15e1c] hover:text-[#d94e10] transition-colors"
-                  >
-                    <span>Visit {secondary.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* BOTTOM ROW — 3 Equal Cards: AstroBeams AI, AstroBeams, Fash */}
-          {bottomRow.map((product) => (
-            <motion.div key={product.slug} variants={cardVariants} className="lg:col-span-4">
-              <div className="group h-full flex flex-col justify-between p-6 rounded-3xl bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] hover:border-[#f15e1c]/70 shadow-sm hover:shadow-[0_18px_36px_-12px_rgba(241,94,28,0.14)] transition-all duration-300 hover:-translate-y-1">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold font-mono uppercase tracking-wider bg-[#2e936f]/12 text-[#2e936f] border border-[#2e936f]/25">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2e936f] animate-pulse" />
-                      {product.badge || "LIVE"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#1b2823]/60 dark:text-[#ffffff]/60 truncate">
-                      {product.domain}
-                      <ExternalLink className="w-3 h-3 shrink-0" />
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-7">
-                      <h3 className="text-lg sm:text-xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors mb-1">
+                    {/* Title & Bullets */}
+                    <div>
+                      <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#16221d] dark:text-[#ffffff] leading-tight">
                         {product.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#f15e1c] mb-2">
-                        {product.tagline}
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#f15e1c]">
+                        {product.subtitle}
                       </p>
-                      <p className="text-xs text-[#1b2823]/75 dark:text-[#ffffff]/80 leading-relaxed">
-                        {product.description}
-                      </p>
+
+                      <ul className="mt-2.5 space-y-1">
+                        {product.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-1.5 text-[11px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug"
+                          >
+                            <CheckCircle2
+                              className={cn(
+                                "w-3.5 h-3.5 shrink-0 mt-0.5",
+                                isGreen ? "text-[#2e936f]" : "text-[#f15e1c]"
+                              )}
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="col-span-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                      <div className="w-[125px] h-[108px] sm:w-[145px] sm:h-[125px] flex items-center justify-center">
-                        {getIllustration(product.slug)}
-                      </div>
+
+                    {/* Product Visual */}
+                    <div className="relative my-3 w-full h-[175px] sm:h-[195px] lg:h-[215px] rounded-xl overflow-hidden bg-[#fefaf5] dark:bg-[#16221d] border border-[#f7d7b0]/50 dark:border-[#2a3c35]">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 640px) 275px, 320px"
+                        className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105 mix-blend-multiply dark:mix-blend-normal"
+                      />
                     </div>
+
+                    {/* Direct External Website CTA */}
+                    <a
+                      href={product.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${product.ctaLabel} (opens in a new tab)`}
+                      onClick={(e) => e.stopPropagation()}
+                      className={cn(
+                        "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold text-white transition-all duration-200",
+                        isGreen
+                          ? "bg-[#2e936f] hover:bg-[#247a5b] shadow-sm shadow-[#2e936f]/25"
+                          : "bg-[#f15e1c] hover:bg-[#d94e10] shadow-sm shadow-[#f15e1c]/25"
+                      )}
+                    >
+                      <span>{product.ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </a>
                   </div>
                 </div>
+              );
+            })}
+          </div>
 
-                <div className="mt-5 pt-4 border-t border-[#f7d7b0]/60 dark:border-[#ffffff]/10 flex items-center justify-between gap-2">
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f15e1c] hover:text-[#d94e10] transition-colors"
-                  >
-                    <span>View Details</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
+          {/* Right Arrow */}
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next product"
+            className="hidden sm:flex absolute right-0 lg:right-2 z-40 w-10 h-10 rounded-full bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] shadow-md items-center justify-center text-[#f15e1c] hover:bg-[#f15e1c] hover:text-white transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
 
-                  <a
-                    href={product.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#f15e1c] hover:text-[#d94e10] transition-colors"
-                  >
-                    <span>Visit {product.domain || product.name}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        {/* Pagination Dots */}
+        <div className="mt-2.5 flex items-center justify-center gap-2">
+          {FEATURED_PRODUCTS.map((product, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={product.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Show ${product.name}`}
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                  isActive
+                    ? "w-7 bg-[#f15e1c]"
+                    : "w-2 bg-[#f7d7b0] hover:bg-[#f15e1c]/50"
+                )}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );

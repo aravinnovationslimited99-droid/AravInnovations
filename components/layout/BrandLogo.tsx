@@ -16,18 +16,18 @@ export function BrandLogo({ className, variant = "header" }: BrandLogoProps) {
       <Link
         href="/"
         className={cn(
-          "inline-flex items-center gap-3 sm:gap-4 group select-none transition-transform hover:scale-[1.02] shrink-0 text-left",
+          "inline-flex flex-col items-start gap-1.5 group select-none transition-transform hover:scale-[1.01] shrink-0 text-left",
           className
         )}
         aria-label="Arav Innovations - Technology & Digital Transformation"
       >
-        <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center shrink-0 border border-white/60 group-hover:border-white transition-all">
+        <div className="relative w-48 sm:w-60 h-14 sm:h-16 flex items-center justify-center shrink-0">
           <Image
-            src="/logos/arav-logo-footer.png"
+            src="/logos/arav-logo.png"
             alt="Arav Innovations Logo"
             fill
-            sizes="(max-width: 640px) 48px, 64px"
-            className="object-contain p-1"
+            sizes="(max-width: 640px) 192px, 240px"
+            className="object-contain object-left"
           />
         </div>
         <div className="space-y-0.5 sm:space-y-1">

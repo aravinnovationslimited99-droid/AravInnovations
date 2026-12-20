@@ -65,9 +65,9 @@ export default async function CaseStudiesPage({
             actionHref="/contact"
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 overflow-hidden py-2">
             {caseStudies.map((study, idx) => (
-              <ScrollReveal key={study.slug} delay={idx * 0.1} direction="up">
+              <ScrollReveal key={study.slug} delay={idx * 0.14} direction="left">
                 <CaseStudyCard caseStudy={study} />
               </ScrollReveal>
             ))}

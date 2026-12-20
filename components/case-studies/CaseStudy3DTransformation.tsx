@@ -97,18 +97,20 @@ export function CaseStudy3DTransformation() {
 
         {/* Full-Width Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-6">
-          <div className="space-y-3 max-w-4xl lg:max-w-none">
-            <h2 className="text-3xl sm:text-5xl lg:text-[40px] xl:text-[48px] 2xl:text-6xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-[1.1] lg:whitespace-nowrap">
+          <div className="space-y-3 min-w-0 flex-1 max-w-4xl">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[38px] 2xl:text-[44px] font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-[1.12] lg:whitespace-nowrap">
               From Legacy Friction to Modern Acceleration
             </h2>
             <p className="text-base sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-3xl">
               We systematically transition legacy infrastructure into high-performance, compliant, and revenue-accelerating digital platforms across India, UAE, and global enterprise hubs.
             </p>
           </div>
-          <Link href="/case-studies">
-            <Button3D variant="outline" size="lg" rightIcon={<ArrowRight className="w-5 h-5 ml-1" />}>
-              Explore Case Studies
-            </Button3D>
+          <Link
+            href="/case-studies"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap px-7 py-3.5 bg-[#f15e1c] hover:bg-[#d94e10] text-white font-bold text-sm sm:text-base shadow-md shadow-[#f15e1c]/25 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <span>Explore Case Studies</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 

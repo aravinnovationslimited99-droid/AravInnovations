@@ -123,12 +123,15 @@ export default async function HomePage({
       {/* 06 — HOW WE WORK: 4 STEPS */}
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16" id="process">
         <section className="max-w-[1760px] mx-auto py-3 sm:py-4 md:py-5 px-4 sm:px-8 lg:px-10 rounded-2xl md:rounded-[2.5rem] bg-transparent md:bg-[#fefaf5] md:dark:bg-[#0a0a0a] border-0 md:border md:border-[#f7d7b0] md:dark:border-[#1a1a1a] shadow-none md:shadow-2xl transition-all duration-300">
-          <div className="text-center w-full max-w-3xl lg:max-w-5xl mx-auto mb-3 sm:mb-4 space-y-2 px-2">
+          <div className="text-center w-full max-w-3xl lg:max-w-5xl mx-auto mb-5 sm:mb-6 space-y-2 px-2">
             <ScrollTextFlip>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] lg:whitespace-nowrap">
                 From Challenge to Business Outcome
               </h2>
             </ScrollTextFlip>
+            <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
+              From understanding your needs to delivering measurable business results.
+            </p>
           </div>
 
           <Process3DPathway />

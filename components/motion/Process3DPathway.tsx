@@ -1,249 +1,142 @@
 "use client";
 
 import * as React from "react";
-import { useReducedMotion } from "framer-motion";
-import {
-  Compass,
-  Search,
-  Code2,
-  TrendingUp,
-  Rocket,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Target, Blocks, Rocket, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ProcessStep {
   number: string;
   title: string;
-  subtitle: string;
   description: string;
-  deliverables: string[];
-  icon: React.ReactNode;
-  color: string;
+  accent: "orange" | "green";
+  Icon: React.ComponentType<{ className?: string }>;
 }
 
-const steps: ProcessStep[] = [
+const STEPS: ProcessStep[] = [
   {
     number: "01",
     title: "Discover & Strategize",
-    subtitle: "Audit, Systems Inspection & Roadmap",
-    description: "Deep-dive audit of current technology architecture, security risk matrix, performance bottlenecks, and custom execution roadmaps.",
-    deliverables: ["Systems & Architecture Audit", "Security & Risk Matrix", "Phased Execution Roadmap"],
-    icon: <Search className="w-4 h-4" />,
-    color: "#f15e1c",
+    description:
+      "Understand business challenges, define objectives and create a clear roadmap.",
+    accent: "orange",
+    Icon: Target,
   },
   {
     number: "02",
     title: "Build & Implement",
-    subtitle: "High-Performance Engineering",
-    description: "Full-stack Next.js engineering, microservices API implementation, custom AI workflows, and strict TypeScript pipelines.",
-    deliverables: ["Production Codebase", "TypeScript Strict Build", "AI & Workflow Pipelines"],
-    icon: <Code2 className="w-4 h-4" />,
-    color: "#2e936f",
+    description:
+      "Develop the right technology solutions and bring the strategy to life.",
+    accent: "green",
+    Icon: Blocks,
   },
   {
     number: "03",
     title: "Launch & Verify",
-    subtitle: "Production Deployment & Security",
-    description: "Streamlined production deployment, infrastructure monitoring, security hardening, and end-to-end verification.",
-    deliverables: ["Production Launch", "Infrastructure Telemetry", "Security Hardening"],
-    icon: <Rocket className="w-4 h-4" />,
-    color: "#fab60a",
+    description:
+      "Deploy solutions, test performance and ensure everything works as expected.",
+    accent: "orange",
+    Icon: Rocket,
   },
   {
     number: "04",
     title: "Optimize & Scale",
-    subtitle: "Performance, Growth & SLA",
-    description: "Subsecond load optimization, programmatic SEO, cloud FinOps cost reduction, IP handover, and ongoing 24/7 SLA support.",
-    deliverables: ["Subsecond Load Performance", "FinOps Cloud Cost Reduction", "Full IP Ownership & SLA"],
-    icon: <ShieldCheck className="w-4 h-4" />,
-    color: "#2e936f",
+    description:
+      "Continuously improve performance and support sustainable business growth.",
+    accent: "green",
+    Icon: TrendingUp,
   },
 ];
 
 export function Process3DPathway() {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const stepRefs = React.useRef<(HTMLDivElement | null)[]>([]);
-  const [activeStep, setActiveStep] = React.useState<number>(0);
-
-  // IntersectionObserver updates active step naturally during scroll without main thread thrashing
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idxStr = entry.target.getAttribute("data-step-idx");
-            if (idxStr !== null) {
-              setActiveStep(parseInt(idxStr, 10));
-            }
-          }
-        });
-      },
-      { root: null, rootMargin: "-25% 0px -35% 0px", threshold: [0.25] }
-    );
-
-    stepRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToStep = (idx: number) => {
-    setActiveStep(idx);
-    const targetEl = stepRefs.current[idx];
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
-
-  const activePct = (activeStep / (steps.length - 1)) * 100;
-
   return (
-    <div ref={containerRef} className="relative w-full py-2 sm:py-4">
-      {/* DESKTOP & TABLET CONNECTED TOP TIMELINE NAVIGATION (md:block hidden) */}
-      <div className="hidden md:block sticky top-20 z-30 mb-8 bg-[#FFFDF9]/95 dark:bg-[#0a0a0a]/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs">
-        <div className="relative w-full px-4 sm:px-8 py-1">
-          {/* Background Track Line */}
-          <div className="absolute left-8 right-8 top-5 h-1 bg-[#f7d7b0]/50 dark:bg-[#1a1a1a] rounded-full z-0" />
-          
-          {/* Active Progress Fill Line */}
-          <div
-            className="absolute left-8 top-5 h-1 bg-gradient-to-r from-[#f15e1c] via-[#2e936f] to-[#fab60a] rounded-full z-0 transition-all duration-300"
-            style={{ width: `calc(${activePct}% * (100% - 64px) / 100)` }}
-          />
+    <div className="relative w-full py-2">
+      {/* Subtle horizontal connecting line (desktop) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute top-1/2 left-8 right-8 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#f15e1c]/20 via-[#f7d7b0] to-[#2e936f]/25 z-0"
+      />
 
-          {/* 6 Step Nodes Header Strip */}
-          <div className="relative z-10 flex items-center justify-between">
-            {steps.map((step, idx) => {
-              const isActive = activeStep === idx;
-              const isPassed = activeStep > idx;
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+        {STEPS.map((step, idx) => {
+          const isGreen = step.accent === "green";
+          const Icon = step.Icon;
 
-              return (
-                <button
-                  key={step.number}
-                  type="button"
-                  onClick={() => scrollToStep(idx)}
-                  className="flex flex-col items-center gap-1.5 focus:outline-hidden cursor-pointer group transition-all"
-                  aria-label={`Jump to stage ${step.number}: ${step.title}`}
-                >
-                  {/* Step Circular Node */}
-                  <div
+          return (
+            <motion.div
+              key={step.number}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative flex"
+            >
+              <div
+                className={cn(
+                  "group w-full h-[330px] sm:h-[345px] rounded-[22px] bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] p-6 sm:p-7 flex flex-col justify-between shadow-[0_12px_30px_-12px_rgba(22,34,29,0.1)] hover:shadow-[0_20px_42px_-12px_rgba(241,94,28,0.18)] hover:border-[#f15e1c]/60 transition-all duration-300 hover:-translate-y-1"
+                )}
+              >
+                {/* TOP: Numbered identifier */}
+                <div className="flex items-center justify-between">
+                  <span
                     className={cn(
-                      "w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 border-2",
-                      isActive
-                        ? "bg-[#f15e1c] text-white border-[#f15e1c] ring-4 ring-[#f15e1c]/25 scale-110 shadow-md"
-                        : isPassed
-                        ? "bg-[#2e936f] text-white border-[#2e936f]"
-                        : "bg-white dark:bg-[#121212] text-[#4a5c55] dark:text-[#95baad] border-[#f7d7b0] dark:border-[#1a1a1a] group-hover:border-[#f15e1c]"
+                      "inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono font-bold tracking-[0.14em]",
+                      isGreen
+                        ? "bg-[#2e936f]/12 text-[#2e936f]"
+                        : "bg-[#f15e1c]/12 text-[#f15e1c]"
                     )}
                   >
                     {step.number}
+                  </span>
+                </div>
+
+                {/* MIDDLE: 3D-style icon illustration medallion */}
+                <div className="flex items-center justify-center my-4">
+                  <div
+                    className={cn(
+                      "relative w-24 h-24 rounded-3xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1",
+                      isGreen
+                        ? "bg-gradient-to-br from-[#eaf6f1] via-[#ffffff] to-[#2e936f]/15 border border-[#2e936f]/25 shadow-[0_16px_30px_-10px_rgba(46,147,111,0.28)]"
+                        : "bg-gradient-to-br from-[#fef3eb] via-[#ffffff] to-[#f7d7b0]/45 border border-[#f15e1c]/20 shadow-[0_16px_30px_-10px_rgba(241,94,28,0.28)]"
+                    )}
+                  >
+                    <Icon
+                      className={cn(
+                        "w-11 h-11",
+                        isGreen ? "text-[#2e936f]" : "text-[#f15e1c]"
+                      )}
+                    />
                   </div>
-
-                  {/* Title Label */}
-                  <span
-                    className={cn(
-                      "text-xs font-bold font-display transition-colors",
-                      isActive
-                        ? "text-[#f15e1c] dark:text-[#f15e1c]"
-                        : isPassed
-                        ? "text-[#2e936f] dark:text-[#2e936f]"
-                        : "text-[#4a5c55] dark:text-[#d3eee4] group-hover:text-[#1b2823] dark:group-hover:text-white"
-                    )}
-                  >
-                    {step.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* FULL-WIDTH METHODOLOGY STAGES GRID (100% Usable Content Width) */}
-      <div className="w-full space-y-4 sm:space-y-6">
-        {steps.map((step, idx) => {
-          const isActive = activeStep === idx;
-
-          return (
-            <div
-              key={step.number}
-              ref={(el) => { stepRefs.current[idx] = el; }}
-              data-step-idx={idx}
-              className={cn(
-                "w-full p-5 sm:p-7 rounded-2xl sm:rounded-3xl border transition-all duration-300 relative overflow-hidden",
-                isActive
-                  ? "bg-white dark:bg-[#121212] border-[#f15e1c] shadow-xl ring-1 ring-[#f15e1c]/30"
-                  : "bg-[#fefaf5]/70 dark:bg-[#0a0a0a]/70 border-[#f7d7b0]/60 dark:border-[#1a1a1a] hover:border-[#f15e1c]/40"
-              )}
-            >
-              {/* Header Badge & Icon */}
-              <div className="flex items-center justify-between gap-4 mb-3">
-                <div className="flex items-center gap-3">
-                  <span
-                    className={cn(
-                      "font-mono text-xs font-bold px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0",
-                      isActive
-                        ? "bg-[#f15e1c] text-white"
-                        : "bg-[#f7d7b0]/40 dark:bg-[#1f1f1f] text-[#f15e1c]"
-                    )}
-                  >
-                    Stage {idx + 1}
-                  </span>
-                  <span className="text-xs sm:text-sm font-mono font-medium text-[#4a5c55] dark:text-[#d3eee4]">
-                    {step.subtitle}
-                  </span>
                 </div>
-                <div
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors"
-                  style={{ backgroundColor: `${step.color}15`, color: step.color }}
-                >
-                  {step.icon}
-                </div>
-              </div>
 
-              {/* Title & Description Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start mb-4">
-                <div className="lg:col-span-4">
-                  <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
+                {/* BOTTOM: Heading & description */}
+                <div>
+                  <h3 className="font-display font-extrabold text-lg sm:text-[19px] text-[#16221d] dark:text-[#ffffff] leading-snug mb-1.5 group-hover:text-[#f15e1c] transition-colors">
                     {step.title}
                   </h3>
-                </div>
-                <div className="lg:col-span-8">
-                  <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
               </div>
 
-              {/* Verified Deliverables */}
-              <div className="pt-3 border-t border-[#f7d7b0]/50 dark:border-[#1f1f1f]">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1b2823] dark:text-[#ffffff] block mb-2">
-                  Key Stage Deliverables &amp; Outcomes:
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {step.deliverables.map((item, dIdx) => (
-                    <div
-                      key={dIdx}
-                      className="flex items-center gap-2 p-2 rounded-xl bg-[#fefaf5] dark:bg-[#161616] border border-[#f7d7b0]/40 dark:border-[#262626]"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2e936f] shrink-0" />
-                      <span className="text-xs font-semibold text-[#1b2823] dark:text-[#d3eee4] truncate">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
+              {/* Arrow indicator between cards (desktop) */}
+              {idx < STEPS.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#fefaf5] dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#2a3c35] shadow-xs items-center justify-center text-[#f15e1c]"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </div>
-              </div>
-            </div>
+              )}
+            </motion.div>
           );
         })}
       </div>
     </div>
   );
 }
-

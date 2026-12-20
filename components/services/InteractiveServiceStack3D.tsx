@@ -302,7 +302,7 @@ export function InteractiveServiceStack3D() {
   return (
     <section
       aria-labelledby="what-we-do-heading"
-      className="relative w-full py-6 sm:py-8 lg:py-9 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
+      className="relative w-full pt-1 pb-6 sm:pt-2 sm:pb-8 lg:pt-2 lg:pb-9 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
     >
       {/* Subtle warm ambient glow behind the section */}
       <div
@@ -316,8 +316,8 @@ export function InteractiveServiceStack3D() {
 
       <div className="relative z-10 max-w-[1360px] mx-auto">
         {/* Centered Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6 lg:mb-8">
-          <div className="inline-flex items-center gap-3 mb-3">
+        <div className="text-center max-w-5xl mx-auto mb-4 sm:mb-5">
+          <div className="inline-flex items-center gap-3 mb-1.5">
             <span className="hidden sm:inline-block w-10 h-[1px] bg-[#f15e1c]/40" />
             <span className="px-4 py-1 rounded-full bg-[#f7d7b0]/45 border border-[#f15e1c]/20 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1b2823] dark:text-[#ffffff]">
               OUR SERVICES
@@ -327,12 +327,13 @@ export function InteractiveServiceStack3D() {
 
           <h2
             id="what-we-do-heading"
-            className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-[1.12]"
+            className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] tracking-tight text-[#16221d] dark:text-[#ffffff] leading-[1.1] lg:whitespace-nowrap"
           >
-            What We <span className="text-[#f15e1c]">Do</span>
+            The Expertise Behind{" "}
+            <span className="text-[#f15e1c]">Your Next Move.</span>
           </h2>
 
-          <p className="mt-3 text-sm sm:text-base text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-relaxed">
+          <p className="mt-1.5 text-sm sm:text-base text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-snug lg:whitespace-nowrap">
             We help businesses build, scale and transform with technology, strategy and creative expertise.
           </p>
         </div>

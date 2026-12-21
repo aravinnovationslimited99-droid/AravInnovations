@@ -90,7 +90,7 @@ export const workingWithUsNavigation: NavItem[] = [
 
 export const mainNavigation: NavItem[] = [
   {
-    label: "What We Do",
+    label: "Our Expertise",
     href: "/services",
     children: servicesNavigation,
   },
@@ -103,7 +103,7 @@ export const mainNavigation: NavItem[] = [
     href: "/products",
   },
   {
-    label: "Working With Us",
+    label: "Partner With Us",
     href: "/#process",
     children: workingWithUsNavigation,
   },

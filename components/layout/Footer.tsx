@@ -560,7 +560,7 @@ export function Footer() {
 
             {/* Copyright */}
             <div className="font-mono text-center sm:text-right text-white/90 text-[11px]">
-              &copy; {new Date().getFullYear()} Arav Innovations. All Rights Reserved.
+              &copy; 2024-26 Arav Innovations. All rights reserved.
             </div>
           </div>
 

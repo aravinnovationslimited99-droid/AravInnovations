@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ServicesGlobe3D } from "./ServicesGlobe3D";
+import { renderService3DIcon } from "./ServiceNavIcons3D";
 
 export interface ServiceCategoryGroup {
   groupName: string;
@@ -56,7 +57,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "Digital Marketing & Brand Development",
         shortName: "Digital Marketing & Brand Development",
         description: "Build a stronger digital presence and turn attention into meaningful business opportunities.",
-        image: "/images/homepage-services/digital-marketing-homepage.webp",
+        image: "/images/Homepage/Globe Images/Digital Marketing & Brand Development.png",
         tone: "#f15e1c",
         href: "/services/digital-marketing-brand-development",
         iconName: "TrendingUp",
@@ -74,7 +75,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "SEO Services",
         shortName: "SEO Services",
         description: "Improve search visibility, attract higher-intent visitors and build sustainable organic growth.",
-        image: "/images/homepage-services/seo-homepage.webp",
+        image: "/images/Homepage/Globe Images/SEO Services.png",
         tone: "#2e936f",
         href: "/services/seo-services",
         iconName: "Search",
@@ -98,7 +99,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "IT Strategy & Implementation",
         shortName: "IT Strategy & Implementation",
         description: "Turn technology complexity into a clear, practical roadmap for your business.",
-        image: "/images/homepage-services/it-strategy-homepage.webp",
+        image: "/images/Homepage/Globe Images/IT Strategy and Implementation.png",
         tone: "#f15e1c",
         href: "/services/it-strategy-implementation",
         iconName: "Compass",
@@ -116,7 +117,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "Web & Application Development",
         shortName: "Web & Application Development",
         description: "Build scalable websites, applications and digital platforms around your business workflow.",
-        image: "/images/homepage-services/web-dev-homepage.webp",
+        image: "/images/Homepage/Globe Images/Web & Application Development.png",
         tone: "#fab60a",
         href: "/services/web-app-development",
         iconName: "Code2",
@@ -134,7 +135,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "AI Portfolio / AI Solutions",
         shortName: "AI Solutions",
         description: "Apply AI, intelligent workflows, and RAG (AI that uses relevant information from a knowledge source) to improve business processes.",
-        image: "/images/homepage-services/ai-portfolio-homepage.webp",
+        image: "/images/Homepage/Globe Images/AI Solutions.png",
         tone: "#f15e1c",
         href: "/services/ai-portfolio",
         iconName: "Cpu",
@@ -158,7 +159,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "Risk, Compliance & Governance",
         shortName: "Risk, Compliance & Governance",
         description: "Strengthen governance, manage technology risk and build practical compliance frameworks.",
-        image: "/images/homepage-services/risk-compliance-homepage.webp",
+        image: "/images/Homepage/Globe Images/Risk, Compliance & Governance Dashboard.png",
         tone: "#f15e1c",
         href: "/services/risk-compliance-governance",
         iconName: "ShieldCheck",
@@ -176,7 +177,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "Audit & Improvement",
         shortName: "Audit & Improvement",
         description: "Identify gaps, optimize system performance and cloud spending (FinOps), and strengthen operational foundation.",
-        image: "/images/homepage-services/audit-improvement-homepage.webp",
+        image: "/images/Homepage/Globe Images/Audit and Imprrovement.png",
         tone: "#2e936f",
         href: "/services/audit-improvement",
         iconName: "BarChart3",
@@ -200,7 +201,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
         name: "Training & Staff Augmentation",
         shortName: "Training & Staff Augmentation",
         description: "Extend your team's capabilities with targeted training and skilled technology support.",
-        image: "/images/homepage-services/training-staff-homepage.webp",
+        image: "/images/Homepage/Globe Images/Training & Staff Augmentation.png",
         tone: "#fab60a",
         href: "/services/training-staff-augmentation",
         iconName: "Users2",
@@ -227,27 +228,7 @@ const ORDERED_SERVICES: ServiceItem[] = [
 ];
 
 const renderServiceIcon = (iconName: string, className?: string) => {
-  const props = { className: cn("w-4 h-4 shrink-0", className) };
-  switch (iconName) {
-    case "Compass":
-      return <Compass {...props} />;
-    case "TrendingUp":
-      return <TrendingUp {...props} />;
-    case "Code2":
-      return <Code2 {...props} />;
-    case "ShieldCheck":
-      return <ShieldCheck {...props} />;
-    case "BarChart3":
-      return <BarChart3 {...props} />;
-    case "Users2":
-      return <Users2 {...props} />;
-    case "Search":
-      return <Search {...props} />;
-    case "Cpu":
-      return <Cpu {...props} />;
-    default:
-      return <Sparkles {...props} />;
-  }
+  return renderService3DIcon(iconName, className);
 };
 
 // Semicircular arc offsets (x-indent in px) so items follow a smooth curve around the globe
@@ -401,15 +382,15 @@ export function InteractiveServiceStack3D() {
                         : "hover:bg-[#f7d7b0]/25"
                     )}
                   >
-                    {/* Icon Circle */}
+                    {/* 3D Icon Circle */}
                     <span
                       className={cn(
-                        "flex items-center justify-center w-9 h-9 rounded-full shrink-0 transition-all duration-300 border",
+                        "flex items-center justify-center w-10 h-10 rounded-full shrink-0 transition-all duration-300 border",
                         isActive
-                          ? "bg-[#f15e1c] text-[#ffffff] border-[#f15e1c] shadow-[0_4px_14px_rgba(241,94,28,0.35)] scale-105"
+                          ? "bg-[#F7D7B0]/70 border-[#F15E1C] shadow-[0_4px_14px_rgba(241,94,28,0.3)] scale-110"
                           : isHovered
-                          ? "bg-[#ffffff] text-[#f15e1c] border-[#f15e1c]/60 shadow-sm"
-                          : "bg-[#ffffff] dark:bg-[#1e2d27] text-[#f15e1c] border-[#f7d7b0] dark:border-[#ffffff]/15"
+                          ? "bg-[#FEFAF5] border-[#F15E1C]/60 shadow-sm scale-105"
+                          : "bg-[#FEFAF5] dark:bg-[#1e2d27] border-[#F7D7B0] dark:border-[#ffffff]/15"
                       )}
                     >
                       {renderServiceIcon(service.iconName)}

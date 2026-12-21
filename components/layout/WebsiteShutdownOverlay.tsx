@@ -136,7 +136,7 @@ export function WebsiteShutdownOverlay({ children }: { children: React.ReactNode
 
         {/* Footer */}
         <footer className="relative z-10 text-center text-xs text-[#6B5D53] font-mono max-w-5xl mx-auto w-full pt-6 border-t border-[#221C18]">
-          &copy; {new Date().getFullYear()} Arav Innovations. All rights reserved. &bull; Managed via Control Center
+          &copy; 2024-26 Arav Innovations. All rights reserved. &bull; Managed via Control Center
         </footer>
       </div>
     );

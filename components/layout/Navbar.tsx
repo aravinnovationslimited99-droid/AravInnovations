@@ -206,7 +206,7 @@ export function Navbar() {
 
             {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
-              {/* 1. What We Do Dropdown */}
+              {/* 1. Our Expertise Dropdown */}
               <div
                 className="relative"
                 onMouseEnter={() => setActiveDropdown("services")}
@@ -223,7 +223,7 @@ export function Navbar() {
                   aria-expanded={activeDropdown === "services"}
                 >
                   <span className="relative py-0.5">
-                    What We Do
+                    Our Expertise
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                   </span>
                   <ChevronDown
@@ -305,7 +305,7 @@ export function Navbar() {
                 </span>
               </Link>
 
-              {/* 3. Working With Us Dropdown */}
+              {/* 3. Partner With Us Dropdown */}
               <div
                 className="relative"
                 onMouseEnter={() => setActiveDropdown("working-with-us")}
@@ -322,7 +322,7 @@ export function Navbar() {
                   aria-expanded={activeDropdown === "working-with-us"}
                 >
                   <span className="relative py-0.5">
-                    Working With Us
+                    Partner With Us
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                   </span>
                   <ChevronDown
@@ -404,7 +404,7 @@ export function Navbar() {
                 )}
               >
                 <span className="relative py-0.5">
-                  Insights &amp; Articles
+                  Resources &amp; Insights
                   <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                 </span>
               </Link>
@@ -464,7 +464,7 @@ export function Navbar() {
                   <LanguageSelector />
                 </div>
 
-                {/* Group 1: What We Do */}
+                {/* Group 1: Our Expertise */}
                 <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">
                   <button
                     type="button"
@@ -476,7 +476,7 @@ export function Navbar() {
                     }}
                   >
                     <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
-                      What We Do
+                      Our Expertise
                     </span>
                     <ChevronDown
                       className={cn(
@@ -533,7 +533,7 @@ export function Navbar() {
                   </Link>
                 </div>
 
-                {/* Group 3: Working With Us */}
+                {/* Group 3: Partner With Us */}
                 <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">
                   <button
                     type="button"
@@ -545,7 +545,7 @@ export function Navbar() {
                     }}
                   >
                     <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
-                      Working With Us
+                      Partner With Us
                     </span>
                     <ChevronDown
                       className={cn(

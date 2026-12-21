@@ -2,91 +2,197 @@
 
 import * as React from "react";
 import Image from "next/image";
-import {
-  TrendingUp,
-  Compass,
-  Code2,
-  ShieldCheck,
-  BarChart3,
-  Users2,
-  Search,
-  Cpu,
-} from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface OrbitTile {
+interface ServiceOrbitCard {
   label: string;
-  Icon: React.ComponentType<{ className?: string }>;
-  accent: string;
   angleDeg: number;
+  illustration: React.ReactNode;
 }
 
-const ORBIT_TILES: OrbitTile[] = [
-  { label: "AI Solutions", Icon: Cpu, accent: "#f15e1c", angleDeg: -115 },
-  { label: "Digital Marketing & Brand", Icon: TrendingUp, accent: "#f15e1c", angleDeg: -70 },
-  { label: "IT Strategy & Implementation", Icon: Compass, accent: "#2e936f", angleDeg: -25 },
-  { label: "Web & App Development", Icon: Code2, accent: "#2e936f", angleDeg: 20 },
-  { label: "Risk, Compliance & Governance", Icon: ShieldCheck, accent: "#f15e1c", angleDeg: 65 },
-  { label: "Audit & Improvement", Icon: BarChart3, accent: "#2e936f", angleDeg: 110 },
-  { label: "Training & Staff Augmentation", Icon: Users2, accent: "#f15e1c", angleDeg: 155 },
-  { label: "SEO Services", Icon: Search, accent: "#f15e1c", angleDeg: 200 },
+function SeoIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <rect x="21" y="25" width="4.5" height="9" rx="1.5" fill="#F15E1C" />
+      <rect x="27" y="21" width="4.5" height="13" rx="1.5" fill="#F7D7B0" />
+      <rect x="33" y="16" width="4.5" height="18" rx="1.5" fill="#F15E1C" />
+      <circle cx="15.5" cy="16.5" r="8.5" stroke="#16221D" strokeWidth="2.8" fill="#FFFFFF" />
+      <path d="M9.5 22.5L4.5 28" stroke="#16221D" strokeWidth="3.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function AiIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <path
+        d="M15 4V8M20 4V8M25 4V8M15 32V36M20 32V36M25 32V36M4 15H8M4 20H8M4 25H8M32 15H36M32 20H36M32 25H36"
+        stroke="#F15E1C"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <rect x="10" y="10" width="20" height="20" rx="4.5" fill="#F15E1C" />
+      <text
+        x="20"
+        y="24"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontSize="11.5"
+        fontWeight="800"
+        fontFamily="sans-serif"
+      >
+        AI
+      </text>
+    </svg>
+  );
+}
+
+function MarketingIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <path d="M7 18L26 10V28L7 21V18Z" fill="#F15E1C" />
+      <rect x="11" y="21" width="4.5" height="9" rx="1.5" transform="rotate(14 11 21)" fill="#16221D" />
+      <path d="M30 14L34 11.5M31 19H35.5M30 24L34 26.5" stroke="#F15E1C" strokeWidth="2.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function StrategyIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <path d="M20 22L33 27.5L20 33L7 27.5L20 22Z" fill="#16221D" />
+      <path d="M20 15.5L33 21L20 26.5L7 21L20 15.5Z" fill="#F7D7B0" />
+      <path d="M20 9L33 14.5L20 20L7 14.5L20 9Z" fill="#F15E1C" />
+    </svg>
+  );
+}
+
+function WebAppIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <rect x="5" y="8" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#F15E1C" strokeWidth="2.4" />
+      <path d="M5 12C5 9.8 6.8 8 9 8H31C33.2 8 35 9.8 35 12V15H5V12Z" fill="#16221D" />
+      <circle cx="9.5" cy="11.5" r="1.2" fill="#F7D7B0" />
+      <circle cx="13.5" cy="11.5" r="1.2" fill="#F15E1C" />
+      <path
+        d="M15 21L11.5 24.5L15 28M25 21L28.5 24.5L25 28M21.5 19.5L18.5 29.5"
+        stroke="#F15E1C"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GovernanceIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <path
+        d="M20 5L32 9.8V19.5C32 26.8 26.8 32.5 20 35C13.2 32.5 8 26.8 8 19.5V9.8L20 5Z"
+        fill="#FFFFFF"
+        stroke="#F15E1C"
+        strokeWidth="2.8"
+      />
+      <path
+        d="M14.5 20.5L18.2 24.2L25.5 16.5"
+        stroke="#2E936F"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function AuditIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <rect x="7" y="25" width="5.5" height="9" rx="1.5" fill="#16221D" />
+      <rect x="16" y="20" width="5.5" height="14" rx="1.5" fill="#16221D" />
+      <rect x="25" y="14" width="5.5" height="20" rx="1.5" fill="#16221D" />
+      <path
+        d="M7 19L15 13L21 16L31 8M31 8H25.5M31 8V13.5"
+        stroke="#F15E1C"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function StaffIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" fill="none" aria-hidden="true">
+      <circle cx="10.5" cy="15.5" r="3.5" fill="#F15E1C" />
+      <path d="M5 27.5C5 23.6 7.5 21.5 10.5 21.5C13.5 21.5 16 23.6 16 27.5V29H5V27.5Z" fill="#F15E1C" />
+      <circle cx="29.5" cy="15.5" r="3.5" fill="#F15E1C" />
+      <path d="M24 27.5C24 23.6 26.5 21.5 29.5 21.5C32.5 21.5 35 23.6 35 27.5V29H24V27.5Z" fill="#F15E1C" />
+      <circle cx="20" cy="13.5" r="4.5" fill="#16221D" />
+      <path d="M12.5 28.5C12.5 23.8 15.8 21 20 21C24.2 21 27.5 23.8 27.5 28.5V30H12.5V28.5Z" fill="#16221D" />
+    </svg>
+  );
+}
+
+const SERVICE_CARDS: ServiceOrbitCard[] = [
+  { label: "SEO Services", angleDeg: -112.5, illustration: <SeoIcon /> },
+  { label: "AI Solutions", angleDeg: -67.5, illustration: <AiIcon /> },
+  { label: "Digital Marketing & Brand", angleDeg: -22.5, illustration: <MarketingIcon /> },
+  { label: "IT Strategy & Implementation", angleDeg: 22.5, illustration: <StrategyIcon /> },
+  { label: "Web & App Development", angleDeg: 67.5, illustration: <WebAppIcon /> },
+  { label: "Risk, Compliance & Governance", angleDeg: 112.5, illustration: <GovernanceIcon /> },
+  { label: "Audit & Improvement", angleDeg: 157.5, illustration: <AuditIcon /> },
+  { label: "Training & Staff Augmentation", angleDeg: 202.5, illustration: <StaffIcon /> },
 ];
+
+const NODE_ANGLES = [-90, -45, 0, 45, 90, 135, 180, 225];
 
 export function HeroServicesOrbit3D({ className }: { className?: string }) {
   return (
     <div
       className={cn(
         "relative flex items-center justify-center select-none pointer-events-none",
-        "w-[330px] h-[330px] sm:w-[460px] sm:h-[460px] lg:w-[560px] lg:h-[560px] xl:w-[610px] xl:h-[610px]",
+        "w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] lg:w-[540px] lg:h-[540px] xl:w-[590px] xl:h-[590px]",
         className
       )}
-      style={{ perspective: "1300px" }}
       aria-hidden="true"
     >
-      {/* Rich warm ambient peach/orange aura */}
-      <div className="absolute inset-0 rounded-full bg-radial from-[#f7d7b0]/70 via-[#f15e1c]/18 to-transparent blur-3xl" />
+      {/* Subtle Concentric Depth Rings */}
+      <div className="absolute inset-0 rounded-full bg-radial from-[#F7D7B0]/30 via-[#F7D7B0]/10 to-transparent" />
+      <div className="absolute inset-[4%] rounded-full border border-[#F7D7B0]/45" />
+      <div className="absolute inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
+      <div className="absolute inset-[25%] rounded-full border border-[#F7D7B0]/70" />
 
-      {/* Outer translucent perimeter halo */}
-      <div className="absolute inset-[1%] rounded-full border border-[#f7d7b0]/80 shadow-[0_0_60px_rgba(241,94,28,0.14)]" />
+      {/* Rotating Orbit Track with 8 Nodes & 8 Upright Horizontal Service Cards */}
+      <div className="absolute inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
+        {/* Small Glowing Orange Nodes between cards */}
+        {NODE_ANGLES.map((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          const left = 50 + 50 * Math.cos(rad);
+          const top = 50 + 50 * Math.sin(rad);
+          return (
+            <span
+              key={`node-${deg}`}
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                transform: "translate(-50%, -50%)",
+              }}
+              className="absolute w-2.5 h-2.5 rounded-full bg-[#F15E1C] shadow-[0_0_10px_rgba(241,94,28,0.65)]"
+            />
+          );
+        })}
 
-      {/* Animated glowing orange outer orbital track with traveling nodes */}
-      <div className="absolute inset-[8%] rounded-full border-[2px] border-[#f15e1c]/55 shadow-[0_0_28px_rgba(241,94,28,0.22),inset_0_0_24px_rgba(247,215,176,0.35)] will-change-transform animate-[orbitSpin_34s_linear_infinite] motion-reduce:animate-none">
-        <span className="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ffffff] shadow-[0_0_16px_4px_rgba(241,94,28,0.65)]" />
-        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#ffec69] shadow-[0_0_14px_3px_rgba(250,182,10,0.7)]" />
-        <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-[#ffffff] shadow-[0_0_14px_3px_rgba(241,94,28,0.6)]" />
-        <span className="absolute top-1/2 -right-2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#ffec69] shadow-[0_0_16px_4px_rgba(241,94,28,0.65)]" />
-      </div>
-
-      {/* Inner concentric glowing peach ring */}
-      <div className="absolute inset-[20%] rounded-full border-[1.5px] border-[#f15e1c]/35 shadow-[inset_0_0_40px_rgba(241,94,28,0.18)] animate-[orbitCounterSpin_24s_linear_infinite] motion-reduce:animate-none" />
-
-      {/* Thick translucent 3D orange Saturn-style ribbon (back layer) */}
-      <div
-        className="absolute w-[90%] h-[36%] rounded-full border-[10px] sm:border-[14px] border-[#f15e1c]/35 shadow-[0_0_38px_rgba(241,94,28,0.32),inset_0_0_30px_rgba(255,236,105,0.35)]"
-        style={{
-          background:
-            "linear-gradient(100deg, rgba(241,94,28,0.06) 0%, rgba(250,182,10,0.28) 48%, rgba(241,94,28,0.18) 100%)",
-          transform: "rotate(-18deg) rotateX(64deg)",
-        }}
-      />
-
-      {/* Crisp bright inner orbital edge ribbon */}
-      <div
-        className="absolute w-[74%] h-[30%] rounded-full border-[2px] border-[#ffec69]/75 shadow-[0_0_18px_rgba(250,182,10,0.45)]"
-        style={{ transform: "rotate(-18deg) rotateX(64deg)" }}
-      />
-
-      {/* Continuous 360-degree rotating ring with 8 labeled glass service tiles */}
-      <div className="absolute inset-[7%] rounded-full will-change-transform animate-[orbitSpin_48s_linear_infinite] motion-reduce:animate-none">
-        {ORBIT_TILES.map(({ label, Icon, accent, angleDeg }) => {
-          const rad = (angleDeg * Math.PI) / 180;
-          const radiusPct = 50;
-          const left = 50 + radiusPct * Math.cos(rad);
-          const top = 50 + radiusPct * Math.sin(rad);
+        {/* 8 Horizontal Rounded White Service Cards */}
+        {SERVICE_CARDS.map((card) => {
+          const rad = (card.angleDeg * Math.PI) / 180;
+          const left = 50 + 52 * Math.cos(rad);
+          const top = 50 + 52 * Math.sin(rad);
 
           return (
             <div
-              key={label}
+              key={card.label}
               style={{
                 left: `${left}%`,
                 top: `${top}%`,
@@ -94,13 +200,12 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
               }}
               className="absolute pointer-events-auto"
             >
-              <div className="will-change-transform animate-[orbitCounterSpin_48s_linear_infinite] motion-reduce:animate-none">
-                <div className="w-[88px] h-[74px] sm:w-[108px] sm:h-[86px] rounded-2xl bg-[#ffffff]/94 dark:bg-[#1b2823]/94 backdrop-blur-md border border-[#f7d7b0]/70 dark:border-[#f15e1c]/30 shadow-[0_14px_30px_rgba(241,94,28,0.14),0_2px_6px_rgba(22,34,29,0.06)] flex flex-col items-center justify-center gap-1 px-1.5 text-center transition-transform duration-300 hover:scale-108">
-                  <span style={{ color: accent }}>
-                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                  </span>
-                  <span className="text-[8.5px] sm:text-[9.5px] font-bold leading-tight text-[#16221d] dark:text-[#ffffff]">
-                    {label}
+              {/* Counter-rotation keeps card & text upright at all times */}
+              <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
+                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/80 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[124px] sm:w-[158px] lg:w-[168px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
+                  {card.illustration}
+                  <span className="text-[9.5px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left">
+                    {card.label}
                   </span>
                 </div>
               </div>
@@ -109,21 +214,16 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
         })}
       </div>
 
-      {/* Central Stationary 3D Glass Sphere with Official Arav Innovations Logo */}
-      <div className="relative z-10 w-[150px] h-[150px] sm:w-[192px] sm:h-[192px] rounded-full bg-gradient-to-br from-[#ffffff] via-[#fffaf4] to-[#f7d7b0]/55 dark:from-[#1b2823] dark:to-[#16221d] border-[1.5px] border-[#ffffff] dark:border-[#f15e1c]/40 shadow-[0_24px_56px_rgba(241,94,28,0.24),inset_0_-10px_28px_rgba(241,94,28,0.14),inset_0_8px_20px_rgba(255,255,255,0.95)] flex items-center justify-center p-4 sm:p-5">
-        {/* Specular highlight */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-3 left-5 w-14 h-7 rounded-full bg-white/75 blur-sm rotate-[-24deg]"
-        />
-        <div className="relative w-full h-full z-10">
+      {/* Stationary Central Official Arav Innovations Logo Hub */}
+      <div className="relative z-10 w-[120px] h-[120px] sm:w-[164px] sm:h-[164px] lg:w-[186px] lg:h-[186px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-5 sm:p-6">
+        <div className="relative w-full h-full">
           <Image
             src="/logos/arav-logo.png"
             alt="Arav Innovations"
             fill
             priority
-            sizes="(max-width: 640px) 150px, 192px"
-            className="object-contain scale-[1.08]"
+            sizes="(max-width: 640px) 120px, 186px"
+            className="object-contain"
           />
         </div>
       </div>

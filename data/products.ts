@@ -456,10 +456,10 @@ export const productsData: Product[] = [
     ],
   },
 
-  // 5. Fash (International Luxury Fashion & Events Platform)
+  // 5. FashAI Universal (International Luxury Fashion & Events Platform)
   {
     slug: "fashai-universal",
-    name: "Fash",
+    name: "FashAI Universal",
     domain: "fashaiuniversal.com",
     category: "INTERNATIONAL LUXURY FASHION & EVENTS PLATFORM",
     status: "live",
@@ -542,11 +542,11 @@ export const productsData: Product[] = [
     },
     faqs: [
       {
-        question: "What is Fash?",
+        question: "What is FashAI Universal?",
         answer: "Fash (FashAI Universal) is an international fashion and event production platform powered by Arav Innovation, delivering runway shows, luxury galas, and AI-assisted creative campaigns.",
       },
       {
-        question: "How can brands partner with Fash?",
+        question: "How can brands partner with FashAI Universal?",
         answer: "Visit fashaiuniversal.com to explore upcoming shows, request event production proposals, or connect with our talent network.",
       },
     ],

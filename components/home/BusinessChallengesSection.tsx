@@ -220,7 +220,7 @@ export function BusinessChallengesSection() {
       ref={sectionRef}
       id="solutions"
       aria-labelledby="challenges-heading"
-      className="relative w-full pt-7 pb-3 sm:pt-8 sm:pb-4 lg:pt-9 lg:pb-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#fefaf5] dark:bg-[#16221d] text-[#16221d] dark:text-[#ffffff] overflow-hidden"
+      className="relative w-full py-4 sm:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#fefaf5] dark:bg-[#16221d] text-[#16221d] dark:text-[#ffffff] overflow-hidden"
     >
       {/* Warm peach circular glow */}
       <div

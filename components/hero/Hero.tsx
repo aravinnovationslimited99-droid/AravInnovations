@@ -67,7 +67,7 @@ export function Hero() {
                 : { scale: 1, y: 0 }
             }
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 text-left flex flex-col items-start"
+            className="lg:col-span-6 lg:self-start lg:pt-10 xl:pt-12 text-left flex flex-col items-start"
           >
             <h1 className="w-full text-left font-display font-extrabold text-[40px] sm:text-[58px] lg:text-[68px] xl:text-[78px] 2xl:text-[84px] text-[#16221d] dark:text-[#ffffff] tracking-[-0.03em] leading-[0.99] mb-5">
               <span className="block overflow-hidden py-0.5">

@@ -77,7 +77,7 @@ export function Process3DPathway() {
             >
               <div
                 className={cn(
-                  "group w-full h-[330px] sm:h-[345px] rounded-[22px] bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] p-6 sm:p-7 flex flex-col justify-between shadow-[0_12px_30px_-12px_rgba(22,34,29,0.1)] hover:shadow-[0_20px_42px_-12px_rgba(241,94,28,0.18)] hover:border-[#f15e1c]/60 transition-all duration-300 hover:-translate-y-1"
+                  "group w-full h-[270px] sm:h-[285px] rounded-[20px] bg-[#ffffff] dark:bg-[#1b2823] border border-[#f7d7b0] dark:border-[#2a3c35] p-5 flex flex-col justify-between shadow-[0_10px_26px_-12px_rgba(22,34,29,0.1)] hover:shadow-[0_18px_36px_-12px_rgba(241,94,28,0.18)] hover:border-[#f15e1c]/60 transition-all duration-300 hover:-translate-y-1"
                 )}
               >
                 {/* TOP: Numbered identifier */}
@@ -95,10 +95,10 @@ export function Process3DPathway() {
                 </div>
 
                 {/* MIDDLE: 3D-style icon illustration medallion */}
-                <div className="flex items-center justify-center my-4">
+                <div className="flex items-center justify-center my-2.5">
                   <div
                     className={cn(
-                      "relative w-24 h-24 rounded-3xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1",
+                      "relative w-20 h-20 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-0.5",
                       isGreen
                         ? "bg-gradient-to-br from-[#eaf6f1] via-[#ffffff] to-[#2e936f]/15 border border-[#2e936f]/25 shadow-[0_16px_30px_-10px_rgba(46,147,111,0.28)]"
                         : "bg-gradient-to-br from-[#fef3eb] via-[#ffffff] to-[#f7d7b0]/45 border border-[#f15e1c]/20 shadow-[0_16px_30px_-10px_rgba(241,94,28,0.28)]"
@@ -106,7 +106,7 @@ export function Process3DPathway() {
                   >
                     <Icon
                       className={cn(
-                        "w-11 h-11",
+                        "w-9 h-9",
                         isGreen ? "text-[#2e936f]" : "text-[#f15e1c]"
                       )}
                     />

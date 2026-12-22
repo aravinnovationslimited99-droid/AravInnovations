@@ -105,7 +105,7 @@ export default async function HomePage({
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] space-y-1 sm:space-y-2 md:space-y-2 pb-6 transition-colors duration-300 overflow-x-hidden">
+    <div className="flex flex-col w-full bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] space-y-0 pb-4 transition-colors duration-300 overflow-x-hidden">
       {/* 01 — HERO */}
       <Hero />
 

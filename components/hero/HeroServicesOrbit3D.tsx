@@ -136,24 +136,25 @@ function StaffIcon() {
 }
 
 const SERVICE_CARDS: ServiceOrbitCard[] = [
-  { label: "SEO Services", angleDeg: -112.5, illustration: <SeoIcon /> },
-  { label: "AI Solutions", angleDeg: -67.5, illustration: <AiIcon /> },
-  { label: "Digital Marketing & Brand", angleDeg: -22.5, illustration: <MarketingIcon /> },
-  { label: "IT Strategy & Implementation", angleDeg: 22.5, illustration: <StrategyIcon /> },
-  { label: "Web & App Development", angleDeg: 67.5, illustration: <WebAppIcon /> },
-  { label: "Risk, Compliance & Governance", angleDeg: 112.5, illustration: <GovernanceIcon /> },
-  { label: "Audit & Improvement", angleDeg: 157.5, illustration: <AuditIcon /> },
-  { label: "Training & Staff Augmentation", angleDeg: 202.5, illustration: <StaffIcon /> },
+  { label: "Web & App Development", angleDeg: -90, illustration: <WebAppIcon /> },
+  { label: "Risk, Compliance & Governance", angleDeg: -45, illustration: <GovernanceIcon /> },
+  { label: "Audit & Improvement", angleDeg: 0, illustration: <AuditIcon /> },
+  { label: "Training & Staff Augmentation", angleDeg: 45, illustration: <StaffIcon /> },
+  { label: "SEO Services", angleDeg: 90, illustration: <SeoIcon /> },
+  { label: "AI Solutions", angleDeg: 135, illustration: <AiIcon /> },
+  { label: "Digital Marketing & Brand", angleDeg: 180, illustration: <MarketingIcon /> },
+  { label: "IT Strategy & Implementation", angleDeg: 225, illustration: <StrategyIcon /> },
 ];
 
-const NODE_ANGLES = [-90, -45, 0, 45, 90, 135, 180, 225];
+// Nodes sit exactly halfway between consecutive cards (22.5° offset)
+const NODE_ANGLES = [-67.5, -22.5, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5];
 
 export function HeroServicesOrbit3D({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center select-none pointer-events-none",
-        "w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] lg:w-[540px] lg:h-[540px] xl:w-[590px] xl:h-[590px]",
+        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-visible",
+        "w-[310px] h-[310px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
         className
       )}
       aria-hidden="true"
@@ -184,11 +185,11 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
           );
         })}
 
-        {/* 8 Horizontal Rounded White Service Cards */}
+        {/* 8 Horizontal Rounded White Service Cards — exact 50% radius */}
         {SERVICE_CARDS.map((card) => {
           const rad = (card.angleDeg * Math.PI) / 180;
-          const left = 50 + 52 * Math.cos(rad);
-          const top = 50 + 52 * Math.sin(rad);
+          const left = 50 + 50 * Math.cos(rad);
+          const top = 50 + 50 * Math.sin(rad);
 
           return (
             <div
@@ -202,9 +203,10 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
             >
               {/* Counter-rotation keeps card & text upright at all times */}
               <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
-                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/80 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[124px] sm:w-[158px] lg:w-[168px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
+                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[132px] h-[54px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
                   {card.illustration}
-                  <span className="text-[9.5px] sm:text-[11.5px] lg:text-[12px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left">
+                  <span className="h-7 w-[1px] bg-[#F7D7B0]/80 shrink-0" aria-hidden="true" />
+                  <span className="text-[9px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
                     {card.label}
                   </span>
                 </div>
@@ -215,7 +217,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       </div>
 
       {/* Stationary Central Official Arav Innovations Logo Hub */}
-      <div className="relative z-10 w-[120px] h-[120px] sm:w-[164px] sm:h-[164px] lg:w-[186px] lg:h-[186px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-5 sm:p-6">
+      <div className="relative z-10 w-[132px] h-[132px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-5 sm:p-6">
         <div className="relative w-full h-full">
           <Image
             src="/logos/arav-logo.png"

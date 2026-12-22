@@ -69,7 +69,7 @@ export function FashIllustration({ className }: IllustrationProps) {
     <div className={cn("relative w-full h-full flex items-center justify-center", className)}>
       <Image
         src="/images/platforms/fash.jpg"
-        alt="Fash Runway & Event Production"
+        alt="FashAI Universal Runway & Event Production"
         fill
         sizes="(max-width: 768px) 130px, 160px"
         className="object-contain mix-blend-multiply dark:mix-blend-normal rounded-xl"

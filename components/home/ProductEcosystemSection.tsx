@@ -26,7 +26,7 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
       "AI-powered business intelligence",
       "Enterprise operations & decision support",
     ],
-    image: "/images/platforms/astrav.jpg",
+    image: "/images/Homepage/Featured Products/Astrav Executive Office Dashboard at Sunset.png",
     ctaLabel: "Visit Astrav",
     externalUrl: "https://www.getastrav.com/",
     accent: "orange",
@@ -40,7 +40,7 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
       "Compliance & audit management",
       "Enterprise control & monitoring",
     ],
-    image: "/images/platforms/omnigrc.jpg",
+    image: "/images/Homepage/Featured Products/OMNiGRC GRC Dashboard with Security Cards.png",
     ctaLabel: "Visit OMNiGRC",
     externalUrl: "https://omnigrc.co/",
     accent: "green",
@@ -54,22 +54,22 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
       "Personalized guidance & recommendations",
       "Intelligent user experiences",
     ],
-    image: "/images/platforms/astrobeams-ai.jpg",
+    image: "/images/Homepage/Featured Products/AstroBeams AI Cosmic Guide.png",
     ctaLabel: "Explore AstroBeams AI",
     externalUrl: "https://astrobeams.store",
     accent: "orange",
   },
   {
     id: "fash",
-    name: "Fash",
+    name: "FashAI Universal",
     subtitle: "International Luxury Fashion & Events Platform",
     bullets: [
       "Luxury fashion discovery",
       "Fashion events & experiences",
       "International fashion ecosystem",
     ],
-    image: "/images/platforms/fash.jpg",
-    ctaLabel: "Explore Fash",
+    image: "/images/Homepage/Featured Products/FashAI Universal.png",
+    ctaLabel: "Explore FashAI Universal",
     externalUrl: "https://www.fashaiuniversal.com/",
     accent: "orange",
   },
@@ -82,7 +82,7 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
       "Spiritual insights & guidance",
       "Accessible digital astrology platform",
     ],
-    image: "/images/platforms/astrobeams.jpg",
+    image: "/images/Homepage/Featured Products/Astrobeams.png",
     ctaLabel: "Visit AstroBeams",
     externalUrl: "https://astrobeams.in",
     accent: "green",
@@ -123,7 +123,7 @@ export function ProductEcosystemSection() {
       aria-labelledby="featured-products-heading"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full py-4 sm:py-5 px-4 sm:px-8 lg:px-12 bg-[#fefaf5] dark:bg-[#16221d] text-[#16221d] dark:text-[#ffffff] overflow-hidden"
+      className="relative w-full py-3 sm:py-4 px-4 sm:px-8 lg:px-12 bg-[#fefaf5] dark:bg-[#16221d] text-[#16221d] dark:text-[#ffffff] overflow-hidden"
     >
       {/* Subtle decorative corner glow */}
       <div
@@ -241,13 +241,13 @@ export function ProductEcosystemSection() {
                     </div>
 
                     {/* Product Visual */}
-                    <div className="relative my-3 w-full h-[175px] sm:h-[195px] lg:h-[215px] rounded-xl overflow-hidden bg-[#fefaf5] dark:bg-[#16221d] border border-[#f7d7b0]/50 dark:border-[#2a3c35]">
+                    <div className="relative my-2.5 w-full h-[180px] sm:h-[200px] lg:h-[220px] rounded-xl overflow-hidden bg-[#fefaf5] dark:bg-[#16221d] border border-[#f7d7b0]/50 dark:border-[#2a3c35]">
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
-                        sizes="(max-width: 640px) 275px, 320px"
-                        className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105 mix-blend-multiply dark:mix-blend-normal"
+                        sizes="(max-width: 640px) 290px, (max-width: 1024px) 330px, 385px"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </div>
 

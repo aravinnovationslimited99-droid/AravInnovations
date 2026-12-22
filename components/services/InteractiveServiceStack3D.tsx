@@ -283,7 +283,7 @@ export function InteractiveServiceStack3D() {
   return (
     <section
       aria-labelledby="what-we-do-heading"
-      className="relative w-full pt-1 pb-6 sm:pt-2 sm:pb-8 lg:pt-2 lg:pb-9 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
+      className="relative w-full py-3 sm:py-4 lg:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
     >
       {/* Subtle warm ambient glow behind the section */}
       <div

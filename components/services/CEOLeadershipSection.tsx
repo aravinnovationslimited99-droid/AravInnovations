@@ -34,12 +34,46 @@ export function CEOLeadershipSection({
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "0px" });
 
-  const fullStatement = ceoConfig.statement || "Technology should create progress, not complexity.";
+  const fullStatement = "Technology should create progress, not Complexity.";
+  const fullSupportingText =
+    ceoConfig.statementSupportingLine ||
+    ceoConfig.biographyParagraph1 ||
+    "";
 
-  // Baseline visible state for zero layout blanking / zero JS wait
-  const [displayedText, setDisplayedText] = useState(fullStatement);
-  const [isTypingComplete, setIsTypingComplete] = useState(true);
+  const [typedSupporting, setTypedSupporting] = useState("");
+  const [isTypingComplete, setIsTypingComplete] = useState(false);
   const [showDetails, setShowDetails] = useState(true);
+
+  useEffect(() => {
+    if (!isInView || !fullSupportingText) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      setTypedSupporting(fullSupportingText);
+      setIsTypingComplete(true);
+      return;
+    }
+
+    const totalDurationMs = 5500;
+    const totalChars = fullSupportingText.length;
+    const intervalMs = Math.max(18, Math.floor(totalDurationMs / totalChars));
+    let idx = 0;
+
+    setTypedSupporting("");
+    setIsTypingComplete(false);
+
+    const timer = setInterval(() => {
+      idx += 1;
+      setTypedSupporting(fullSupportingText.slice(0, idx));
+      if (idx >= totalChars) {
+        clearInterval(timer);
+        setIsTypingComplete(true);
+      }
+    }, intervalMs);
+
+    return () => clearInterval(timer);
+  }, [isInView, fullSupportingText]);
 
   if (ceoConfig && !ceoConfig.visible) {
     return null;
@@ -48,7 +82,7 @@ export function CEOLeadershipSection({
   return (
     <section
       ref={containerRef}
-      className={`relative py-5 sm:py-6 lg:py-7 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-y border-[#f7d7b0]/60 dark:border-[#2e936f]/20 bg-gradient-to-b from-[#fefaf5] via-white to-[#fefaf5] dark:from-[#16221d] dark:via-[#1b2823] dark:to-[#16221d] overflow-hidden select-none ${className}`}
+      className={`relative py-4 sm:py-5 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-y border-[#f7d7b0]/60 dark:border-[#2e936f]/20 bg-gradient-to-b from-[#fefaf5] via-white to-[#fefaf5] dark:from-[#16221d] dark:via-[#1b2823] dark:to-[#16221d] overflow-hidden select-none ${className}`}
     >
       {/* Subtle Ambient Decorative Glows */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#f15e1c]/5 dark:bg-[#f15e1c]/10 rounded-full blur-3xl pointer-events-none" />
@@ -145,24 +179,20 @@ export function CEOLeadershipSection({
                 </div>
               </div>
 
-              {/* Character Reveal / Typing Text */}
-              <div className="text-xl sm:text-2xl lg:text-3xl font-display font-semibold text-[#1b2823] dark:text-[#ffffff] leading-snug tracking-tight min-h-[3.5rem] sm:min-h-[4rem]">
-                &ldquo;{displayedText}
-                {!isTypingComplete && (
-                  <span className="inline-block w-0.5 h-6 sm:h-7 ml-1 bg-[#f15e1c] animate-pulse align-middle" />
-                )}
-                &rdquo;
+              {/* Fixed Lead Line */}
+              <div className="text-xl sm:text-2xl lg:text-3xl font-display font-semibold text-[#1b2823] dark:text-[#ffffff] leading-snug tracking-tight">
+                &ldquo;{fullStatement}&rdquo;
               </div>
 
-              {/* Supporting Line below principle */}
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={showDetails ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#a0b8b0] font-sans font-medium italic pt-3 border-t border-[#f7d7b0]/50 dark:border-[#1a1a1a]"
-              >
-                {ceoConfig.statementSupportingLine}
-              </motion.p>
+              {/* Smooth ~5.5s Typing Effect for Remaining Description */}
+              {fullSupportingText && (
+                <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#a0b8b0] font-sans font-medium italic pt-3 border-t border-[#f7d7b0]/50 dark:border-[#1a1a1a] min-h-[3.2rem]">
+                  {typedSupporting}
+                  {!isTypingComplete && (
+                    <span className="inline-block w-0.5 h-4 ml-0.5 bg-[#f15e1c] animate-pulse align-middle" />
+                  )}
+                </p>
+              )}
             </motion.div>
 
             {/* Biography & Service Context (Fades in smoothly) */}

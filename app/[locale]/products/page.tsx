@@ -27,130 +27,43 @@ export const metadata: Metadata = {
   },
 };
 
-import Link from "next/link";
-import { ExternalLink, Globe, Smartphone, ShieldCheck, Sparkles, Code2, ArrowRight } from "lucide-react";
-
 export default async function ProductsListingPage() {
   const products = await getProducts();
+  const productOrder = ["getastrav", "omnigrc", "astrobeams-ai", "fashai-universal", "astrobeams"];
+  const orderedProducts = productOrder
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is (typeof products)[number] => Boolean(product));
 
   return (
-    <div className="w-full py-6 sm:py-10 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#fefaf5] dark:bg-[#0a0a0a] transition-colors duration-300">
+    <div className="w-full bg-[#fefaf5] px-4 py-6 transition-colors duration-300 dark:bg-[#16221d] sm:px-6 sm:py-8 lg:px-8 xl:px-12">
       <BreadcrumbSchema items={[{ name: "Products", url: "/products" }]} />
-      <div className="max-w-[1760px] mx-auto w-full space-y-10 sm:space-y-12">
+      <div className="mx-auto w-full max-w-[1760px] space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="space-y-3 text-left">
+        <header className="space-y-3 text-left">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Products" }]} />
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display text-[#2e936f] dark:text-[#2e936f] tracking-tight">
-              Our Products &amp; Platforms
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#1b2823] dark:text-white sm:text-5xl">
+              Our Products &amp; <span className="text-[#f15e1c]">Platforms</span>
             </h1>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.15}>
-            <p className="text-base sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] max-w-3xl">
+            <p className="max-w-3xl text-base leading-7 text-[#4a5c55] dark:text-[#d3eee4] sm:text-lg">
               Arav Innovations builds and delivers real digital products combining AI intelligence, enterprise risk governance, and scalable consumer platforms.
             </p>
           </ScrollReveal>
-        </div>
+        </header>
 
-        {/* Responsive Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          {products.map((product, idx) => (
-            <ScrollReveal key={product.slug} delay={idx * 0.1} direction="up" className="h-full">
+        <section className="flex flex-col gap-5" aria-label="Arav Innovations products">
+          {orderedProducts.map((product, idx) => (
+            <ScrollReveal key={product.slug} delay={idx * 0.05} direction="up" className="h-full">
               <ProductCard product={product} index={idx} />
             </ScrollReveal>
           ))}
-        </div>
-
-        {/* Device & Platform Access Section */}
-        <ScrollReveal direction="up" delay={0.3}>
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#1a1a1a] space-y-6 text-left shadow-md">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-bold font-display text-[#1b2823] dark:text-[#ffffff]">
-                  Platform Capabilities &amp; Access Channels
-                </h3>
-                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5">
-                  Explore supported channels, web platforms, and integration frameworks across our products.
-                </p>
-              </div>
-
-              <span className="text-xs font-mono font-bold text-[#2e936f] flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#2e936f]" /> Enterprise Verified SLA
-              </span>
-            </div>
-
-            {/* Functional Device Link Pills */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="https://omnigrc.co/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#2e936f] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#2e936f] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <ShieldCheck className="w-4 h-4 text-[#2e936f]" />
-                <span>Enterprise GRC Platform (omnigrc.co)</span>
-                <ExternalLink className="w-3 h-3 text-[#2e936f]" />
-              </a>
-
-              <a
-                href="https://www.getastrav.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#f15e1c] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#f15e1c] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4 text-[#f15e1c]" />
-                <span>Executive Command OS (Astrav.com)</span>
-                <ExternalLink className="w-3 h-3 text-[#f15e1c]" />
-              </a>
-
-              <a
-                href="https://www.astrobeams.store/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#2e936f] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#2e936f] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <Globe className="w-4 h-4 text-[#2e936f]" />
-                <span>Spiritual Guidance Platform (AstroBeams AI)</span>
-                <ExternalLink className="w-3 h-3 text-[#2e936f]" />
-              </a>
-
-              <a
-                href="https://astrobeams.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#f15e1c] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#f15e1c] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4 text-[#f15e1c]" />
-                <span>Live Platform (AstroBeams)</span>
-                <ExternalLink className="w-3 h-3 text-[#f15e1c]" />
-              </a>
-
-              <a
-                href="https://www.fashaiuniversal.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#f15e1c] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#f15e1c] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4 text-[#f15e1c]" />
-                <span>Global Fashion Platform (FashAIUniversal.com)</span>
-                <ExternalLink className="w-3 h-3 text-[#f15e1c]" />
-              </a>
-
-              <Link
-                href="/contact?intent=setup-call"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] text-[#f15e1c] text-xs font-bold font-mono hover:bg-[#fefaf5] hover:border-[#f15e1c] hover:-translate-y-0.5 transition-all shadow-xs cursor-pointer"
-              >
-                <Smartphone className="w-4 h-4 text-[#f15e1c]" />
-                <span>Mobile App &amp; API Integration</span>
-                <ArrowRight className="w-3 h-3 text-[#f15e1c]" />
-              </Link>
-            </div>
-          </div>
-        </ScrollReveal>
+        </section>
       </div>
     </div>
   );

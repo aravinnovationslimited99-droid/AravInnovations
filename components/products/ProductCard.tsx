@@ -1,268 +1,100 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { Product } from "@/data/products";
-import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck, CheckCircle2, ExternalLink, ChevronDown, ChevronUp, Globe } from "lucide-react";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
+import type { Product } from "@/data/products";
 
 interface ProductCardProps {
   product: Product;
   index?: number;
 }
 
-function AstroBeamsLogoIcon({ className = "w-6 h-6" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="16" cy="16" r="14" fill="url(#astrobeams-grad)" opacity="0.15" />
-      <circle cx="16" cy="16" r="14" stroke="url(#astrobeams-grad)" strokeWidth="1.5" />
-      {/* Crescent Moon & Star Beam Mark */}
-      <path
-        d="M17.5 7.5C14 7.5 11 10.5 11 14.5C11 18.5 14 21.5 17.5 21.5C16 21.5 13.5 20.5 12.5 19C11.5 17.5 11.5 15.5 12.5 14C13.5 12.5 15.5 11.5 17.5 11.5C18.5 11.5 19.5 11.8 20.2 12.3C19.5 9.5 18.5 7.5 17.5 7.5Z"
-        fill="url(#astrobeams-grad)"
-      />
-      <path d="M16 4V6M16 26V28M4 16H6M26 16H28M7.5 7.5L9 9M23 23L24.5 24.5M24.5 7.5L23 9M9 23L7.5 24.5" stroke="#f15e1c" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="2.5" fill="#fab60a" />
-      <defs>
-        <linearGradient id="astrobeams-grad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f15e1c" />
-          <stop offset="1" stopColor="#fab60a" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
-function FashAILogoIcon({ className = "w-6 h-6" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="8" fill="#1b2823" />
-      <path d="M8 8H24M8 15H19M8 22H14" stroke="url(#fashai-grad)" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M21 16L24 19L27 16L24 13L21 16Z" fill="#fab60a" stroke="#f15e1c" strokeWidth="1" />
-      <defs>
-        <linearGradient id="fashai-grad" x1="8" y1="8" x2="24" y2="22" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f15e1c" />
-          <stop offset="1" stopColor="#fab60a" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
-function GetAstravLogoIcon({ className = "w-6 h-6" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="8" fill="#1b2823" />
-      <path d="M7 23L16 9L25 23L16 18L7 23Z" fill="url(#getastrav-grad)" />
-      <circle cx="16" cy="9" r="2.5" fill="#ffec69" />
-      <defs>
-        <linearGradient id="getastrav-grad" x1="7" y1="9" x2="25" y2="23" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f15e1c" />
-          <stop offset="1" stopColor="#fab60a" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
 export function ProductCard({ product }: ProductCardProps) {
-  const isLive = product.status === "live";
-  const [showAllCapabilities, setShowAllCapabilities] = React.useState(false);
-
-  // Clean heading without appended .store string
   const displayTitle = product.name.replace(/\.store$/i, "");
 
-  // Icon selector: render product.iconUrl if provided, else fallback to standard icon selector
-  const icon = product.iconUrl ? (
-    <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
-      <Image
-        src={product.iconUrl}
-        alt={displayTitle}
-        width={36}
-        height={36}
-        unoptimized
-        className="w-full h-full object-contain object-center rounded-lg"
-      />
-    </div>
-  ) : product.slug === "fashai-universal" || product.iconName === "FashAILogo" ? (
-    <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
-      <Image
-        src="/images/fashai-logo.png"
-        alt={displayTitle}
-        width={36}
-        height={36}
-        unoptimized
-        className="w-full h-full object-contain object-center rounded-lg"
-      />
-    </div>
-  ) : product.slug === "getastrav" || product.iconName === "GetAstravLogo" ? (
-    <div className="flex items-center gap-1.5 px-0.5">
-      <GetAstravLogoIcon className="w-6 h-6" />
-      <span className="font-extrabold font-display text-xs sm:text-sm text-[#f15e1c] tracking-tight">
-        Astrav
-      </span>
-    </div>
-  ) : product.iconName === "ShieldCheck" ? (
-    <ShieldCheck className="w-6 h-6 text-[#f15e1c]" />
-  ) : product.slug.includes("astrobeams") || product.iconName === "Orbit" ? (
-    <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
-      <Image
-        src="/images/astrobeams-icon.png"
-        alt={displayTitle}
-        width={36}
-        height={36}
-        unoptimized
-        className="w-full h-full object-contain object-center rounded-lg"
-      />
-    </div>
-  ) : (
-    <Sparkles className="w-6 h-6 text-[#f15e1c]" />
-  );
-
-  const visibleFeatures = showAllCapabilities ? product.features : product.features.slice(0, 6);
-
   return (
-    <div className="group relative h-full rounded-3xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] p-6 sm:p-8 shadow-md hover:shadow-2xl hover:shadow-[#f15e1c]/15 hover:border-[#f15e1c] dark:hover:border-[#f15e1c] hover:bg-[#fefaf5] dark:hover:bg-[#121212] transition-all duration-300 flex flex-col justify-between overflow-hidden">
-      {/* Top Accent Line */}
-      <div
-        className="absolute top-0 inset-x-0 h-1.5 transition-opacity opacity-80 group-hover:opacity-100"
-        style={{ backgroundColor: product.badgeColor }}
-      />
-
-      <div className="space-y-5">
-        {/* Top Row: Restored Product Logo & Status Badge */}
+    <article className="group grid grid-cols-1 gap-5 rounded-3xl border border-[#f7d7b0] bg-white p-4 shadow-[var(--shadow-warm-md)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f15e1c] hover:shadow-[0_18px_38px_-18px_rgba(241,94,28,0.28)] dark:border-[#2a3c35] dark:bg-[#16221d] sm:p-5 lg:h-[390px] lg:grid-cols-[minmax(220px,0.85fr)_minmax(260px,1.15fr)_minmax(290px,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-6 lg:gap-y-3 lg:p-6">
+      <header className="order-1 min-w-0 lg:order-2 lg:col-start-2 lg:row-start-1">
         <div className="flex items-center justify-between gap-3">
-          <div className="p-2 sm:p-2.5 rounded-2xl bg-white dark:bg-[#161616] border border-[#f7d7b0] dark:border-[#262626] shadow-xs flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
-            {icon}
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap justify-end">
-            {product.domain && (
-              product.externalUrl ? (
-                <a
-                  href={product.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold text-[#2e936f] bg-[#2e936f]/10 border border-[#2e936f]/30 hover:bg-[#2e936f]/20 transition-colors cursor-pointer"
-                  aria-label={`Visit ${product.domain} in a new tab`}
-                >
-                  <Globe className="w-3 h-3 text-[#2e936f]" />
-                  <span>{product.domain}</span>
-                  <ExternalLink className="w-2.5 h-2.5 text-[#2e936f]" />
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold text-[#2e936f] bg-[#2e936f]/10 border border-[#2e936f]/30">
-                  <Globe className="w-3 h-3 text-[#2e936f]" />
-                  <span>{product.domain}</span>
-                </span>
-              )
-            )}
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white shadow-xs"
-              style={{ backgroundColor: product.badgeColor }}
-            >
-              {isLive && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
-              {product.badge}
-            </span>
-          </div>
-        </div>
-
-
-        {/* Product Heading & Category */}
-        <div className="space-y-1.5 text-left">
-          <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors">
-            {product.externalUrl ? (
-              <a
-                href={product.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline inline-flex items-center gap-2"
-                aria-label={`Visit ${displayTitle} external platform`}
-              >
-                <span>{displayTitle}</span>
-                <ExternalLink className="w-4 h-4 opacity-70 group-hover:opacity-100 text-[#f15e1c]" />
-              </a>
-            ) : (
-              displayTitle
-            )}
-          </h3>
-          <p className="text-xs font-bold font-mono text-[#f15e1c] uppercase tracking-wider">
-            {product.category}
-          </p>
-          <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-            {product.description}
-          </p>
-        </div>
-
-        {/* Capabilities List with Compact View Details toggle */}
-        <div className="space-y-3 pt-3 border-t border-[#f7d7b0] dark:border-[#1a1a1a] text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-[#1b2823] dark:text-[#ffffff]">
-              Key Capabilities
-            </span>
-            {product.features.length > 6 && (
-              <button
-                type="button"
-                onClick={() => setShowAllCapabilities(!showAllCapabilities)}
-                className="text-xs font-bold text-[#f15e1c] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
-              >
-                <span>{showAllCapabilities ? "Show Less" : "View All"}</span>
-                {showAllCapabilities ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {visibleFeatures.map((feature, fIdx) => (
-              <div key={fIdx} className="flex items-center gap-2 p-1.5 rounded-xl bg-[#fefaf5] dark:bg-[#141414] border border-[#f7d7b0]/50 dark:border-[#222222] text-xs text-[#1b2823] dark:text-[#ffffff] font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2e936f] shrink-0" />
-                <span className="leading-tight line-clamp-1">{feature}</span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            {product.iconUrl ? (
+              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#f7d7b0] bg-white p-1">
+                <Image src={product.iconUrl} alt="" fill sizes="44px" className="object-contain p-1" />
               </div>
-            ))}
+            ) : (
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#f7d7b0] bg-[#fefaf5] text-[#f15e1c]">
+                <Sparkles className="h-5 w-5" />
+              </div>
+            )}
+            <h2 className="truncate font-display text-xl font-extrabold text-[#1b2823] dark:text-white sm:text-2xl">
+              {displayTitle}
+            </h2>
           </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2e936f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            Live Platform
+          </span>
         </div>
+      </header>
+
+      <div className="relative order-2 h-[220px] w-full overflow-hidden rounded-2xl border border-[#f7d7b0] bg-[#fefaf5] sm:h-[280px] lg:order-1 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-full">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={`${displayTitle} product preview`}
+            fill
+            sizes="(max-width: 1023px) 100vw, 28vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-[#f15e1c]">
+            <Sparkles className="h-10 w-10" />
+          </div>
+        )}
       </div>
 
-      {/* Footer & Actions */}
-      <div className="mt-6 pt-4 border-t border-[#f7d7b0] dark:border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="order-3 min-w-0 lg:order-3 lg:col-start-2 lg:row-start-2">
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#f15e1c]">
+          {product.category}
+        </p>
+        <p className="text-sm leading-6 text-[#4a5c55] dark:text-[#d3eee4]">{product.description}</p>
+      </div>
+
+      <section className="order-4 min-w-0 lg:order-4 lg:col-start-3 lg:row-span-3 lg:row-start-1" aria-labelledby={`${product.slug}-capabilities`}>
+        <h3 id={`${product.slug}-capabilities`} className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1b2823] dark:text-white">
+          Key Capabilities
+        </h3>
+        <div className="grid grid-cols-2 gap-2">
+          {product.features.map((feature) => (
+            <div key={feature} className="flex min-h-[58px] items-start gap-2 rounded-xl border border-[#f7d7b0] bg-[#fefaf5] px-3 py-3 text-xs font-semibold leading-4 text-[#1b2823] dark:border-[#2a3c35] dark:bg-[#1b2823] dark:text-white">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2e936f]" />
+              <span>{feature}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="order-5 flex flex-col gap-2.5 sm:flex-row lg:order-5 lg:col-start-2 lg:row-start-3 lg:flex-row lg:items-end">
         <Link
           href={`/products/${product.slug}`}
-          className="text-xs font-bold text-[#4a5c55] dark:text-[#d3eee4] hover:text-[#f15e1c] transition-colors"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-[#f7d7b0] px-4 text-sm font-bold text-[#1b2823] transition-colors duration-200 hover:border-[#f15e1c] hover:text-[#f15e1c] dark:border-[#2a3c35] dark:text-white"
         >
-          View Details &rarr;
+          View Details
         </Link>
-
-        {product.externalUrl ? (
+        {product.externalUrl && (
           <a
             href={product.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto"
-            aria-label={`Explore ${displayTitle} external platform in a new browser tab`}
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#f15e1c] px-4 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#d8480d]"
+            aria-label={`Visit ${displayTitle} in a new tab`}
           >
-            <Button
-              variant="primary"
-              size="md"
-              className="w-full sm:w-auto shadow-md group-hover:shadow-lg bg-[#f15e1c] hover:bg-[#d8480d] text-white"
-              rightIcon={<ExternalLink className="w-4 h-4 ml-1" />}
-            >
-              {product.ctaText}
-            </Button>
+            Visit Product
+            <ExternalLink className="h-4 w-4" />
           </a>
-        ) : (
-          <Button
-            variant="outline"
-            size="md"
-            disabled
-            className="w-full sm:w-auto opacity-70 cursor-not-allowed border-[#f7d7b0] text-[#4a5c55] dark:text-[#d3eee4]"
-          >
-            {product.ctaText}
-          </Button>
         )}
       </div>
-    </div>
+    </article>
   );
 }
-

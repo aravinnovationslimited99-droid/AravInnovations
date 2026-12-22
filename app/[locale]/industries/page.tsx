@@ -50,11 +50,11 @@ export default function IndustriesPage() {
   }, [activeSlug]);
 
   return (
-    <div className="pt-20 sm:pt-24 pb-12 sm:pb-16 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Industries", url: "/industries" }]} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+      <div className="w-full px-4 sm:px-8 lg:px-10 xl:px-12 space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="space-y-3 sm:space-y-4 max-w-3xl">
+        <div className="w-full space-y-2.5 sm:space-y-3">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Industries" }]} />
           </ScrollReveal>
@@ -66,12 +66,12 @@ export default function IndustriesPage() {
             </div>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-extrabold font-display text-[#16221D] dark:text-[#ffffff] tracking-tight leading-tight lg:whitespace-nowrap">
               Technology &amp; Growth Solutions Aligned With Your Sector
             </h1>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-sm sm:text-base md:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-5xl">
               We apply enterprise engineering, governance, and digital growth capabilities to solve specific operational, regulatory, and scalability demands across 10 core industries.
             </p>
           </ScrollReveal>

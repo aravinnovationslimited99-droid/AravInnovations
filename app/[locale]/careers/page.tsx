@@ -68,11 +68,11 @@ export default function CareersPage() {
   ];
 
   return (
-    <div className="pt-28 pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Careers & Culture", url: "/careers" }]} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div className="w-full px-4 sm:px-8 lg:px-10 xl:px-12 space-y-10 sm:space-y-12">
         {/* Header */}
-        <div className="max-w-3xl space-y-4">
+        <div className="w-full space-y-3">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Careers & Culture" }]} />
           </ScrollReveal>
@@ -82,12 +82,12 @@ export default function CareersPage() {
             </Badge>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold font-display text-[#16221D] dark:text-[#FAF5EE] tracking-tight lg:whitespace-nowrap">
               Build High-Impact Digital Systems With Us
             </h1>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-lg text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-4xl">
               At Arav Innovations, we believe in high agency, engineering craftsmanship, transparent communication, and rapid career acceleration across cross-border projects.
             </p>
           </ScrollReveal>
@@ -165,26 +165,25 @@ export default function CareersPage() {
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {openings.map((job, idx) => (
-              <ScrollReveal key={idx} delay={idx * 0.08} direction="up">
-                <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#16221d] border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-sm hover:shadow-xl hover:border-[#f15e1c]/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                  <div className="space-y-2">
+              <ScrollReveal key={idx} delay={idx * 0.08} direction="up" className="h-full">
+                <div className="h-full p-6 rounded-3xl bg-white dark:bg-[#16221d] border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-sm hover:shadow-xl hover:border-[#f15e1c]/40 transition-all flex flex-col justify-between gap-5">
+                  <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="secondary" size="sm">
                         {job.department}
                       </Badge>
-                      <span className="text-[11px] font-semibold text-[#7A6A5F] dark:text-[#B8ACA0]">
-                        {job.type}
-                      </span>
-                      <span className="text-[11px] text-[#7A6A5F] dark:text-[#B8ACA0]">
-                        &bull; {job.experience}
-                      </span>
                     </div>
-                    <h3 className="text-lg font-bold font-display text-[#3A2E27] dark:text-[#FAF5EE]">
+                    <h3 className="text-base sm:text-lg font-bold font-display text-[#3A2E27] dark:text-[#FAF5EE] leading-snug">
                       {job.title}
                     </h3>
-                    <p className="text-xs text-[#7A6A5F] dark:text-[#B8ACA0]">{job.location}</p>
+                    <p className="text-xs text-[#7A6A5F] dark:text-[#B8ACA0]">
+                      {job.type} &bull; {job.experience}
+                    </p>
+                    <p className="text-xs font-medium text-[#4a5c55] dark:text-[#d3eee4]">
+                      {job.location}
+                    </p>
                   </div>
 
                   <a

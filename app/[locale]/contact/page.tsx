@@ -46,12 +46,12 @@ export default async function ContactPage({
   const t = await getTranslations("ContactPage");
 
   return (
-    <div className="pt-4 sm:pt-8 pb-12 sm:pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Contact Us", url: "/contact" }]} />
       <LocalBusinessSchema location="both" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="w-full px-4 sm:px-8 lg:px-10 xl:px-12 space-y-8 sm:space-y-10">
         {/* Header */}
-        <div className="max-w-3xl space-y-4">
+        <div className="w-full space-y-3">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: t("badge") }]} />
           </ScrollReveal>
@@ -61,12 +61,12 @@ export default async function ContactPage({
             </Badge>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[44px] font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight lg:whitespace-nowrap">
               {t("title")}
             </h1>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-lg text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed lg:whitespace-nowrap">
               {t("description")}
             </p>
           </ScrollReveal>
@@ -127,17 +127,10 @@ export default async function ContactPage({
           </a>
         </div>
 
-        {/* Main Grid: Form + Info */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Service-Aware Form */}
-          <div className="lg:col-span-7">
-            <ScrollReveal direction="up" delay={0.1}>
-              <LeadForm source="contact_page" initialService={initialService} />
-            </ScrollReveal>
-          </div>
-
-          {/* Right Column: Office Hubs & Direct Channels */}
-          <div className="lg:col-span-5 space-y-8">
+        {/* Main Grid: Left (Info & Offices) | Right (Enquiry Form) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Office Hubs & Direct Channels */}
+          <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
             <ScrollReveal direction="left" delay={0.2}>
               <TiltCard maxTilt={4}>
                 <div className="p-8 rounded-3xl bg-[#FBF3EA] dark:bg-[#1A1613] border border-[#EFE2D6] dark:border-[#1f1f1f] space-y-6 shadow-xl">
@@ -231,6 +224,13 @@ export default async function ContactPage({
                   All inquiries submitted during standard business hours (IST / GST) receive an executive acknowledgment and preliminary review within 4 business hours.
                 </p>
               </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column: Service-Aware Enquiry Form */}
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <ScrollReveal direction="up" delay={0.1}>
+              <LeadForm source="contact_page" initialService={initialService} />
             </ScrollReveal>
           </div>
         </div>

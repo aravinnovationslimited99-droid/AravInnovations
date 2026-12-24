@@ -549,12 +549,6 @@ export function CareersClient({
                     {tPhrase("Submit General Application")}
                   </Button>
                 </a>
-                <a
-                  href={`mailto:${companyContactInfo.careersEmail}`}
-                  className="text-sm font-semibold text-[#16221D] dark:text-white hover:text-[#f15e1c] underline underline-offset-4"
-                >
-                  {companyContactInfo.careersEmail}
-                </a>
               </div>
             </div>
           ) : (
@@ -652,10 +646,7 @@ export function CareersClient({
             <div role="alert" className="mb-6 p-4 rounded-2xl bg-[#f7d7b0]/40 dark:bg-[#f15e1c]/10 border border-[#f15e1c]/40 flex items-start gap-3 text-sm text-[#16221D] dark:text-white">
               <AlertCircle className="w-5 h-5 text-[#f15e1c] shrink-0 mt-0.5" />
               <p>
-                {tPhrase("Online resume storage is awaiting final environment configuration. If submission is unavailable, you may email your application directly to")}{" "}
-                <a href={`mailto:${companyContactInfo.careersEmail}`} className="font-bold text-[#f15e1c] underline">
-                  {companyContactInfo.careersEmail}
-                </a>.
+                {tPhrase("Online resume storage is awaiting final environment configuration. Please check back shortly or contact our team via the contact page.")}
               </p>
             </div>
           )}

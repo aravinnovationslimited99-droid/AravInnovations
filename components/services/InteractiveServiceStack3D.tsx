@@ -254,6 +254,16 @@ export function InteractiveServiceStack3D() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // Preload all 8 service detail images once on mount for instant switching
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    ORDERED_SERVICES.forEach((service) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = service.image;
+    });
+  }, []);
+
   // Single managed 4.5-second round-robin timer; pauses on manual selection
   React.useEffect(() => {
     if (!isAutoRotating || prefersReducedMotion) return;
@@ -306,7 +316,7 @@ export function InteractiveServiceStack3D() {
         className="pointer-events-none absolute -bottom-24 right-1/4 w-[440px] h-[440px] rounded-full bg-[#ffec69]/15 blur-3xl"
       />
 
-      <div className="relative z-10 max-w-[1360px] mx-auto">
+      <div className="relative z-10 max-w-[1480px] mx-auto">
         {/* Centered Heading */}
         <div className="text-center max-w-5xl mx-auto mb-4 sm:mb-5">
           <div className="inline-flex items-center gap-3 mb-1.5">
@@ -479,14 +489,14 @@ export function InteractiveServiceStack3D() {
             </svg>
 
             {/* Central 3D Globe */}
-            <div className="relative z-10 lg:ml-6 xl:ml-8 flex items-center justify-center">
+            <div className="relative z-10 lg:ml-6 xl:ml-8 flex items-center justify-center lg:scale-110 xl:scale-115 transition-transform">
               <ServicesGlobe3D isPaused={!isAutoRotating} />
             </div>
           </div>
 
           {/* RIGHT: Service-Detail Panel */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl bg-[#ffffff] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-[#ffffff]/10 shadow-[0_20px_50px_rgba(27,40,35,0.08)] p-6 sm:p-8 overflow-hidden">
+            <div className="relative rounded-3xl bg-[#ffffff] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-[#ffffff]/10 shadow-[0_20px_50px_rgba(27,40,35,0.08)] p-6 sm:p-8 lg:p-10 xl:p-11 overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
@@ -549,7 +559,10 @@ export function InteractiveServiceStack3D() {
                         src={activeService.image}
                         alt={activeService.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 260px"
+                        priority
+                        loading="eager"
+                        decoding="async"
+                        sizes="(max-width: 768px) 100vw, 320px"
                         className="object-cover"
                       />
                     </div>

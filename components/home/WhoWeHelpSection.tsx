@@ -302,9 +302,9 @@ const audienceCards: AudienceCardItem[] = [
   {
     id: "scaling-enterprises",
     number: "01",
-    title: "Growing &\nScaling Enterprises",
-    businessNeed: "Standardizing technology operations and eliminating architectural roadblocks.",
-    aravSupport: "Strategic IT roadmaps, cloud architecture tuning, and guided technical governance.",
+    title: "Growing & Scaling Enterprises",
+    businessNeed: "Standardizing tech operations & removing blockers.",
+    aravSupport: "IT roadmaps, cloud tuning & governance.",
     illustration: <GrowthChartIllustration />,
     businessNeedIcon: <BarChart3 className="w-3.5 h-3.5 text-[#f15e1c] shrink-0 stroke-[2]" />,
     aravSupportIcon: <Settings className="w-3.5 h-3.5 text-[#2e936f] shrink-0 stroke-[2]" />,
@@ -312,9 +312,9 @@ const audienceCards: AudienceCardItem[] = [
   {
     id: "tech-leaders",
     number: "02",
-    title: "Enterprise\nTechnology Leaders",
-    businessNeed: "Modernizing legacy infrastructure and maintaining data privacy compliance.",
-    aravSupport: "Next.js microservices refactoring, SOC-2 audit readiness, and DPDP governance.",
+    title: "Enterprise Technology Leaders",
+    businessNeed: "Modernizing legacy systems & privacy compliance.",
+    aravSupport: "Microservices, SOC-2 readiness & DPDP.",
     illustration: <InfrastructureStackIllustration />,
     businessNeedIcon: <Database className="w-3.5 h-3.5 text-[#f15e1c] shrink-0 stroke-[2]" />,
     aravSupportIcon: <ShieldCheck className="w-3.5 h-3.5 text-[#2e936f] shrink-0 stroke-[2]" />,
@@ -322,9 +322,9 @@ const audienceCards: AudienceCardItem[] = [
   {
     id: "saas-teams",
     number: "03",
-    title: "Software & SaaS\nProduct Teams",
-    businessNeed: "Accelerating release velocity, securing APIs, and integrating AI automation.",
-    aravSupport: "Dedicated senior engineering squads, full-stack React/Next.js engineering, and AI workflows.",
+    title: "Software & SaaS Product Teams",
+    businessNeed: "Faster releases, secure APIs & AI automation.",
+    aravSupport: "Senior squads, Next.js & AI workflows.",
     illustration: <SoftwareWindowIllustration />,
     businessNeedIcon: <Code2 className="w-3.5 h-3.5 text-[#f15e1c] shrink-0 stroke-[2]" />,
     aravSupportIcon: <Box className="w-3.5 h-3.5 text-[#2e936f] shrink-0 stroke-[2]" />,
@@ -332,9 +332,9 @@ const audienceCards: AudienceCardItem[] = [
   {
     id: "digital-commerce",
     number: "04",
-    title: "Digital & Commerce\nPlatforms",
-    businessNeed: "Building organic search authority and maximizing conversion rates.",
-    aravSupport: "Technical SEO audits, programmatic indexing, and conversion funnel optimization.",
+    title: "Digital & Commerce Platforms",
+    businessNeed: "Growing organic search & conversions.",
+    aravSupport: "Technical SEO, indexing & funnel tuning.",
     illustration: <CommerceGrowthIllustration />,
     businessNeedIcon: <ShoppingCart className="w-3.5 h-3.5 text-[#f15e1c] shrink-0 stroke-[2]" />,
     aravSupportIcon: <TrendingUp className="w-3.5 h-3.5 text-[#2e936f] shrink-0 stroke-[2]" />,
@@ -363,11 +363,11 @@ const industriesList = [
 export function WhoWeHelpSection() {
   const { tPhrase } = useI18n();
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 my-2 sm:my-3 md:my-4 select-none" id="who-we-help">
-      <section className="py-6 sm:py-8 md:py-9 px-4 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
+    <div className="w-full px-3 sm:px-8 lg:px-12 xl:px-16 my-1.5 sm:my-3 md:my-4 select-none" id="who-we-help">
+      <section className="py-4 sm:py-8 md:py-9 px-3 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
         
         {/* Centered Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">
+        <div className="text-center max-w-3xl mx-auto mb-3 sm:mb-6 space-y-1.5 sm:space-y-2">
           {/* Eyebrow Label with dashes on either side */}
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />
@@ -377,9 +377,10 @@ export function WhoWeHelpSection() {
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />
           </div>
 
-          {/* Main Heading: "Help" highlighted in Arav Orange */}
-          <h2 className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] tracking-tight leading-tight">
-            {tPhrase("Who We")} <span className="text-[#f15e1c]">{tPhrase("Help")}</span>
+          {/* Main Heading: "What's Next" highlighted in Arav Orange */}
+          <h2 className="text-2xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] tracking-tight leading-tight">
+            {tPhrase("Built for the People Shaping")}{" "}
+            <span className="text-[#f15e1c]">{tPhrase("What’s Next")}</span>
           </h2>
 
           {/* Subtitle */}
@@ -389,67 +390,67 @@ export function WhoWeHelpSection() {
         </div>
 
         {/* 4 Equal-Width Cards Grid (1 Row on Desktop) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-5 lg:gap-6 items-stretch">
           {audienceCards.map((card) => (
             <motion.div
               key={card.id}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.28, ease: "easeOut" }}
-              className="group h-full rounded-[22px] bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#222222] hover:border-[#f15e1c] dark:hover:border-[#f15e1c] p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.05),0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_32px_-6px_rgba(241,94,28,0.14)] transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+              className="group h-full rounded-2xl sm:rounded-[22px] bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#222222] hover:border-[#f15e1c] dark:hover:border-[#f15e1c] p-2.5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.05),0_2px_6px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_32px_-6px_rgba(241,94,28,0.14)] transition-all duration-300 flex flex-col justify-between relative"
             >
               <div>
                 {/* Top Row: Sequential Number + Upper-Right 3D Illustration */}
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div>
+                <div className="flex items-start justify-between gap-2 mb-1 sm:mb-3">
+                  <div className="min-w-0">
                     {/* Number with dash */}
-                    <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-[#f15e1c] tracking-widest mb-2.5">
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-bold text-[#f15e1c] tracking-widest mb-1 sm:mb-2.5">
                       <span>{card.number}</span>
                       <span className="w-3.5 h-[1.5px] bg-[#f15e1c]" />
                     </div>
 
                     {/* Left-Aligned Card Heading */}
-                    <h3 className="text-base sm:text-[18px] lg:text-[19px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors duration-300 leading-snug tracking-tight whitespace-pre-line">
+                    <h3 className="text-[14px] sm:text-[18px] lg:text-[19px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors duration-300 leading-tight sm:leading-snug tracking-tight whitespace-pre-line">
                       {card.title}
                     </h3>
                   </div>
 
                   {/* Upper-Right Illustration Container */}
-                  <div className="shrink-0 w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24 -mr-1 -mt-1 group-hover:scale-105 transition-transform duration-500 ease-out">
+                  <div className="shrink-0 w-12 h-12 sm:w-22 sm:h-22 lg:w-24 lg:h-24 flex items-center justify-center sm:-mr-1 sm:-mt-1 [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
                     {card.illustration}
                   </div>
                 </div>
 
                 {/* Business Need Block */}
-                <div className="space-y-1.5 mt-3 sm:mt-4">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#555555] dark:text-[#a0aec0]">
+                <div className="space-y-1 sm:space-y-1.5 mt-2 sm:mt-4">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#555555] dark:text-[#a0aec0]">
                     {card.businessNeedIcon}
                     <span>BUSINESS NEED</span>
                   </div>
-                  <p className="text-xs sm:text-[12.5px] lg:text-[13px] text-[#555555] dark:text-[#a0aec0] leading-relaxed font-normal">
+                  <p className="text-xs sm:text-[12.5px] lg:text-[13px] text-[#555555] dark:text-[#a0aec0] leading-snug sm:leading-relaxed font-normal">
                     {card.businessNeed}
                   </p>
                 </div>
 
                 {/* Thin Light Peach Divider */}
-                <div className="w-full h-[1px] bg-[#f7d7b0]/60 dark:bg-[#222222] my-3.5 sm:my-4" aria-hidden="true" />
+                <div className="w-full h-[1px] bg-[#f7d7b0]/60 dark:bg-[#222222] my-2 sm:my-4" aria-hidden="true" />
 
                 {/* Arav Support Block */}
-                <div className="space-y-1.5 mb-5 sm:mb-6">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#2e936f]">
+                <div className="space-y-1 sm:space-y-1.5 mb-2 sm:mb-6">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#2e936f]">
                     {card.aravSupportIcon}
                     <span>ARAV SUPPORT</span>
                   </div>
-                  <p className="text-xs sm:text-[12.5px] lg:text-[13px] text-[#221811] dark:text-[#d3eee4] leading-relaxed font-medium">
+                  <p className="text-xs sm:text-[12.5px] lg:text-[13px] text-[#221811] dark:text-[#d3eee4] leading-snug sm:leading-relaxed font-medium">
                     {card.aravSupport}
                   </p>
                 </div>
               </div>
 
               {/* Bottom Wide Pill-Shaped Consultation CTA */}
-              <div className="pt-2 mt-auto">
+              <div className="pt-0 sm:pt-2 mt-auto">
                 <Link
                   href="/contact"
-                  className="group/btn w-full py-2.5 px-4 sm:px-5 rounded-full bg-white dark:bg-[#1a1a1a] border border-[#f7d7b0] hover:border-[#f15e1c] dark:border-[#333333] dark:hover:border-[#f15e1c] text-[#f15e1c] hover:bg-[#f15e1c] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-between cursor-pointer"
+                  className="group/btn w-full py-1.5 sm:py-2.5 px-3 sm:px-5 rounded-full bg-white dark:bg-[#1a1a1a] border border-[#f7d7b0] hover:border-[#f15e1c] dark:border-[#333333] dark:hover:border-[#f15e1c] text-[#f15e1c] hover:bg-[#f15e1c] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-between cursor-pointer"
                   aria-label={`Book a free consultation regarding ${card.title.replace(/\n/g, ' ')}`}
                 >
                   <span className="text-xs sm:text-[13px] font-bold tracking-tight">

@@ -124,11 +124,6 @@ function TestimonialStreamCard({ testimonial }: { testimonial: StreamTestimonial
               ))}
             </div>
 
-            {testimonial.isSampleReview && (
-              <span className="text-[10px] font-mono font-medium text-[#7A6A5F] dark:text-[#999999] uppercase tracking-wider">
-                Sample Review
-              </span>
-            )}
           </div>
         </div>
 

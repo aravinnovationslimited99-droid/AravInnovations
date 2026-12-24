@@ -51,7 +51,7 @@ export async function sendRecruitmentNotifications(
   }
 
   const fromEmail = process.env.EMAIL_FROM || "noreply@aravinnovations.com";
-  const recruitmentEmail = process.env.RECRUITMENT_EMAIL || process.env.ADMIN_EMAIL || "careers@aravinnovations.com";
+  const recruitmentEmail = process.env.RECRUITMENT_EMAIL || process.env.ADMIN_EMAIL || "Info@aravinnovations.com";
 
   let candidateSent = false;
   let recruiterSent = false;

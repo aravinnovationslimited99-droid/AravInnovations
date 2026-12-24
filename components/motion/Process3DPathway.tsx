@@ -212,19 +212,35 @@ export function Process3DPathway() {
       </div>
 
       <div className="process-mobile" aria-label="Four-stage business process journey">
-        <div className="process-mobile-line" aria-hidden="true" />
-        <span className="process-mobile-arrow" aria-hidden="true" />
-        {STEPS.map((step, index) => (
-          <article className="process-mobile-card" key={step.number}>
-            <span className="process-mobile-node" aria-hidden="true" />
-            <span className="process-number">{step.number}</span>
-            <div className="process-mobile-content">
+        <div className="process-mobile-grid">
+          {STEPS.map((step, index) => (
+            <article className={`process-mobile-card process-mobile-card-${index + 1}`} key={step.number}>
+              <div className="process-mobile-top">
+                <span className="process-number">{step.number}</span>
+                <div className="process-mobile-icon" aria-hidden="true">
+                  {ILLUSTRATIONS[index]}
+                </div>
+              </div>
               <h3>{tPhrase(step.title)}</h3>
               <p>{step.description}</p>
-              <div className="process-illustration">{ILLUSTRATIONS[index]}</div>
-            </div>
-          </article>
-        ))}
+              {index === 0 && (
+                <span className="process-connector process-connector-right" aria-hidden="true">
+                  →
+                </span>
+              )}
+              {index === 1 && (
+                <span className="process-connector process-connector-down" aria-hidden="true">
+                  ↓
+                </span>
+              )}
+              {index === 2 && (
+                <span className="process-connector process-connector-left" aria-hidden="true">
+                  ←
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
 
       <style jsx>{`
@@ -418,101 +434,176 @@ export function Process3DPathway() {
           }
           .process-mobile {
             display: block;
-            position: relative;
+            width: 100%;
             max-width: 680px;
             margin: 0 auto;
-            padding: 8px 0 8px 32px;
+            padding: 4px 0;
           }
-          .process-mobile-line {
-            position: absolute;
-            left: 11px;
-            top: 26px;
-            bottom: 36px;
-            width: 3px;
-            border-radius: 999px;
-            background: #f7d7b0;
-            box-shadow: 0 0 12px rgba(241, 94, 28, .12);
-          }
-          .process-mobile-arrow {
-            position: absolute;
-            z-index: 3;
-            left: 5px;
-            top: 26px;
-            width: 15px;
-            height: 15px;
-            border-radius: 999px;
-            background: #f15e1c;
-            box-shadow: 0 0 10px rgba(241, 94, 28, .55);
-            animation: processMobileJourney 9s ease-in-out infinite;
+          .process-mobile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            position: relative;
           }
           .process-mobile-card {
             position: relative;
-            display: grid;
-            grid-template-columns: 82px 1fr;
-            min-height: 210px;
-            margin-bottom: 18px;
-            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 12px 12px 14px;
             border: 1.5px solid #f7d7b0;
-            border-radius: 24px;
+            border-radius: 18px;
             background: #ffffff;
-            box-shadow: 0 12px 24px -18px rgba(22, 34, 29, .22);
-          }
-          .process-mobile-card:last-child {
-            margin-bottom: 0;
-          }
-          .process-mobile-node {
-            position: absolute;
-            left: -27px;
-            top: 50%;
-            width: 14px;
-            height: 14px;
-            border: 3px solid #f15e1c;
-            border-radius: 999px;
-            background: #ffffff;
-          }
-          .process-mobile-card .process-number {
-            align-self: start;
-            font-size: 42px;
-          }
-          .process-mobile-content {
+            box-shadow: 0 10px 22px -18px rgba(22, 34, 29, 0.25);
             min-width: 0;
           }
-          .process-mobile-content .process-illustration {
-            width: 180px;
-            height: 118px;
-            margin: 2px 0 -10px auto;
-          }
-        }
-        @media (max-width: 560px) {
-          .process-mobile {
-            padding-left: 24px;
-          }
-          .process-mobile-line {
-            left: 7px;
-          }
-          .process-mobile-arrow {
-            left: 1px;
-          }
-          .process-mobile-card {
-            grid-template-columns: 64px 1fr;
-            min-height: 220px;
-            padding: 16px 12px;
-          }
-          .process-mobile-node {
-            left: -23px;
+          .process-mobile-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
           }
           .process-mobile-card .process-number {
-            font-size: 34px;
+            font-size: 26px;
+            line-height: 1;
+            text-align: left;
+          }
+          .process-mobile-icon {
+            width: 44px;
+            height: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .process-mobile-icon :global(svg) {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
           }
           .process-mobile-card h3 {
-            font-size: 18px;
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #16221d;
           }
           .process-mobile-card p {
+            margin: 0;
+            font-size: 11.5px;
+            line-height: 1.38;
+            color: #4a5c55;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .process-connector {
+            position: absolute;
+            z-index: 4;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #f15e1c;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(241, 94, 28, 0.35);
+            pointer-events: none;
+          }
+          .process-mobile-card-1 {
+            grid-column: 1;
+            grid-row: 1;
+          }
+          .process-mobile-card-2 {
+            grid-column: 2;
+            grid-row: 1;
+          }
+          .process-mobile-card-3 {
+            grid-column: 2;
+            grid-row: 2;
+          }
+          .process-mobile-card-4 {
+            grid-column: 1;
+            grid-row: 2;
+          }
+          .process-connector-right {
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: flowRight 1.6s ease-in-out infinite;
+          }
+          .process-connector-down {
+            left: 50%;
+            bottom: -18px;
+            transform: translateX(-50%);
+            animation: flowDown 1.6s ease-in-out 0.5s infinite;
+          }
+          .process-connector-left {
+            left: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: flowLeft 1.6s ease-in-out 1s infinite;
+          }
+          @keyframes flowRight {
+            0%, 100% { transform: translateY(-50%) translateX(-2px); box-shadow: 0 4px 10px rgba(241, 94, 28, 0.35); }
+            50% { transform: translateY(-50%) translateX(3px); box-shadow: 0 4px 16px rgba(241, 94, 28, 0.65); }
+          }
+          @keyframes flowDown {
+            0%, 100% { transform: translateX(-50%) translateY(-2px); box-shadow: 0 4px 10px rgba(241, 94, 28, 0.35); }
+            50% { transform: translateX(-50%) translateY(3px); box-shadow: 0 4px 16px rgba(241, 94, 28, 0.65); }
+          }
+          @keyframes flowLeft {
+            0%, 100% { transform: translateY(-50%) translateX(2px); box-shadow: 0 4px 10px rgba(241, 94, 28, 0.35); }
+            50% { transform: translateY(-50%) translateX(-3px); box-shadow: 0 4px 16px rgba(241, 94, 28, 0.65); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .process-connector-right,
+            .process-connector-down,
+            .process-connector-left {
+              animation: none;
+            }
+          }
+          :global([dir="rtl"]) .process-connector-right {
+            right: auto;
+            left: -18px;
+            transform: translateY(-50%) scaleX(-1);
+          }
+          :global([dir="rtl"]) .process-connector-left {
+            left: auto;
+            right: -18px;
+            transform: translateY(-50%) scaleX(-1);
+          }
+        }
+        @media (max-width: 360px) {
+          .process-mobile-grid {
+            gap: 10px;
+          }
+          .process-mobile-card {
+            padding: 10px;
+            border-radius: 14px;
+          }
+          .process-mobile-card .process-number {
+            font-size: 22px;
+          }
+          .process-mobile-icon {
+            width: 36px;
+            height: 30px;
+          }
+          .process-mobile-card h3 {
             font-size: 13px;
           }
-          .process-mobile-content .process-illustration {
-            width: 155px;
-            height: 110px;
+          .process-mobile-card p {
+            font-size: 11px;
+          }
+          .process-connector-right {
+            right: -16px;
+          }
+          .process-connector-down {
+            bottom: -16px;
           }
         }
         :global(.dark) .process-card,

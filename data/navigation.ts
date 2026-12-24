@@ -119,7 +119,6 @@ export const companyContactInfo = {
   email: "Info@aravinnovations.com",
   connectEmail: "connect@aravinnovations.com",
   salesEmail: "sales@aravinnovations.com",
-  careersEmail: "careers@aravinnovations.com",
   phoneIndia: "+91 9650625777",
   phoneIndiaRaw: "+919650625777",
   phoneUAE: "+971 521555792",

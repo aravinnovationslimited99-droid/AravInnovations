@@ -205,27 +205,15 @@ export function Footer() {
       {/* Visual Section Boundary Divider */}
       <div className="w-full h-px bg-gradient-to-r from-transparent via-[#f15e1c]/40 to-transparent mb-3 sm:mb-6" />
 
-      {/* Static Enterprise Footer Panel */}
-      <footer className="w-full relative text-white pt-6 sm:pt-10 pb-6 sm:pb-8 overflow-hidden select-none rounded-t-[2rem] sm:rounded-t-[3rem] shadow-[0_-16px_42px_rgba(241,94,28,0.18)] border-t border-white/40 bg-[#e65a1b]">
-        {/* Smooth Animated Orange & White Gradient Background (z-0, behind all text at z-10) */}
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none z-0 select-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(135deg, #d84a0d 0%, #f15e1c 28%, #f58a58 52%, #f9c8b0 72%, #f15e1c 90%, #d84a0d 100%)",
-            backgroundSize: "260% 260%",
-          }}
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                }
-          }
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
-        {/* Subtle Animated White Ambient Highlights */}
+      {/* Static Enterprise Footer Panel — GPU-stable gradient, zero repaint flickering on Android Chrome */}
+      <footer
+        className="w-full relative text-white pt-6 sm:pt-10 pb-6 sm:pb-8 overflow-hidden select-none rounded-t-[2rem] sm:rounded-t-[3rem] shadow-[0_-16px_42px_rgba(241,94,28,0.18)] border-t border-white/40 bg-[#e65a1b] isolate"
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, #d84a0d 0%, #f15e1c 35%, #f58a58 68%, #f8c4aa 100%)",
+        }}
+      >
+        {/* Subtle Animated Orange & White Background (Desktop only — static on mobile to prevent Android Chrome tile flickering) */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
           <div
             className="absolute inset-0"
@@ -236,7 +224,7 @@ export function Footer() {
           />
           <motion.div
             aria-hidden="true"
-            className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-white/[0.07] blur-3xl"
+            className="hidden sm:block absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-white/[0.07] blur-3xl will-change-transform"
             animate={
               shouldReduceMotion
                 ? undefined
@@ -246,7 +234,7 @@ export function Footer() {
           />
           <motion.div
             aria-hidden="true"
-            className="absolute -bottom-28 -right-20 w-[30rem] h-[30rem] rounded-full bg-[#ffec69]/[0.06] blur-3xl"
+            className="hidden sm:block absolute -bottom-28 -right-20 w-[30rem] h-[30rem] rounded-full bg-[#ffec69]/[0.06] blur-3xl will-change-transform"
             animate={
               shouldReduceMotion
                 ? undefined
@@ -266,7 +254,7 @@ export function Footer() {
             <BorderDrawWrapper
               roundedClass="rounded-2xl"
               rx={16}
-              className="p-5 sm:p-8 bg-gradient-to-r from-white/25 via-white/15 to-white/20 border border-white/45 shadow-lg backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 relative overflow-hidden text-white"
+              className="p-5 sm:p-8 bg-gradient-to-r from-white/25 via-white/15 to-white/20 border border-white/45 shadow-lg sm:backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 relative overflow-hidden text-white"
             >
               {/* Soft Ambient Inner Glow */}
               <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />
@@ -299,7 +287,7 @@ export function Footer() {
                 <BorderDrawWrapper roundedClass="rounded-xl" rx={12}>
                   <Link
                     href={footerConfig.ctaSecondaryHref}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/20 hover:bg-white text-white hover:text-[#d84a0d] border border-white/40 backdrop-blur-md text-xs font-mono font-bold uppercase tracking-wider shadow-xs hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-all duration-200 group cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/20 hover:bg-white text-white hover:text-[#d84a0d] border border-white/40 sm:backdrop-blur-md text-xs font-mono font-bold uppercase tracking-wider shadow-xs hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-all duration-200 group cursor-pointer"
                   >
                     <span>{footerConfig.ctaSecondaryHref === "/services" ? "EXPLORE SERVICES" : footerConfig.ctaSecondaryText}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -331,7 +319,7 @@ export function Footer() {
                     <BorderDrawWrapper roundedClass="rounded-lg" rx={8}>
                       <Link
                         href={service.href}
-                        className="group flex items-center justify-between py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        className="group flex items-center justify-between py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 sm:backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                       >
                         <span className="text-xs sm:text-sm font-sans font-semibold text-white/95 group-hover:text-white group-hover:translate-x-1 transition-all duration-200">
                           {service.title}

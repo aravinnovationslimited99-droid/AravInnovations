@@ -330,7 +330,7 @@ export const defaultConfig: SiteConfig = {
   instagramUrl: "https://www.instagram.com/aravinnovations",
   facebookUrl: "https://www.facebook.com/profile.php?id=61566419637071",
   whatsappUrl: "https://wa.me/919650625777",
-  twitterUrl: "https://twitter.com",
+  twitterUrl: "https://x.com/AravInnovations",
   youtubeUrl: "https://www.youtube.com/@AravInnovations",
   serviceStates: {
     "it-strategy-implementation": true,

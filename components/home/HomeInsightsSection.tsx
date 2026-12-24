@@ -1,4 +1,7 @@
+"use client";
+
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import Link from "next/link";
 import Image from "next/image";
 import { BlogPost } from "@/data/insights";
@@ -12,6 +15,7 @@ interface HomeInsightsSectionProps {
 }
 
 export function HomeInsightsSection({ posts }: HomeInsightsSectionProps) {
+  const { tPhrase } = useI18n();
   const displayPosts = posts.slice(0, 3);
 
   if (!displayPosts || displayPosts.length === 0) {
@@ -28,10 +32,10 @@ export function HomeInsightsSection({ posts }: HomeInsightsSectionProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-6 gap-4 relative z-10">
           <div className="space-y-2 sm:space-y-3 max-w-2xl">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-tight">
-              Strategic Perspectives on Technology &amp; Engineering
+              {tPhrase("Strategic Perspectives on Technology & Engineering")}
             </h2>
             <p className="text-xs sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-              Explore operational frameworks, IT strategy checklists, AI automation insights, and compliance guides published by our engineering leads.
+              {tPhrase("Explore operational frameworks, IT strategy checklists, AI automation insights, and compliance guides published by our engineering leads.")}
             </p>
           </div>
 
@@ -39,7 +43,7 @@ export function HomeInsightsSection({ posts }: HomeInsightsSectionProps) {
             href="/insights"
             className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-xs sm:text-sm font-extrabold font-display transition-all shadow-md hover:shadow-xl shrink-0 min-h-[40px] sm:min-h-[44px] justify-center"
           >
-            <span>Explore All Insights</span>
+            <span>{tPhrase("Explore All Insights")}</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         </div>

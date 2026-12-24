@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
+import { getLocalizedBuyerFAQs } from "@/data/localized-faqs";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ScrollTextFlip } from "@/components/motion/ScrollTextFlip";
 import { ChevronDown, HelpCircle } from "lucide-react";
@@ -45,7 +47,12 @@ export const homeFaqs = [
 ];
 
 export function HomeFAQSection() {
+  const { locale, tPhrase } = useI18n();
   const [openIdx, setOpenIdx] = React.useState<number | null>(0);
+  const homeFaqs = React.useMemo(
+    () => getLocalizedBuyerFAQs(locale).map((item) => ({ q: item.question, a: item.answer })),
+    [locale]
+  );
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -70,11 +77,11 @@ export function HomeFAQSection() {
         <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5 space-y-2">
           <ScrollTextFlip>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
-              Frequently Asked Questions
+              {tPhrase("Frequently Asked Questions")}
             </h2>
           </ScrollTextFlip>
           <p className="text-xs sm:text-base text-[#4a5c55] dark:text-[#d3eee4] font-medium">
-            Clear, practical answers about our technology, AI, digital growth, and governance consulting.
+            {tPhrase("Clear, practical answers about our technology, AI, digital growth, and governance consulting.")}
           </p>
         </div>
 

@@ -12,6 +12,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ArrowRight, AlertCircle, ShieldCheck } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { useTranslations } from "next-intl";
 
 interface LeadFormProps {
   initialService?: string;
@@ -23,6 +24,7 @@ export function LeadForm({
   initialService,
   source = "general_form",
 }: LeadFormProps) {
+  const t = useTranslations("LeadForm");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const [submittedLeadId, setSubmittedLeadId] = React.useState<string | null>(null);
@@ -102,7 +104,7 @@ export function LeadForm({
         </div>
         <div className="space-y-1">
           <h3 className="text-2xl font-bold font-display text-[#1b2823] dark:text-[#ffffff]">
-            Requirement Received!
+            {t("successTitle")}
           </h3>
           {submittedLeadId && (
             <p className="text-xs font-mono text-[#f15e1c] font-bold">
@@ -121,7 +123,7 @@ export function LeadForm({
             onClick={() => setIsSubmitted(false)}
             className="cursor-pointer"
           >
-            Submit Another Requirement
+            {t("submitAnother")}
           </Button>
         </div>
       </div>
@@ -135,10 +137,10 @@ export function LeadForm({
     >
       <div className="border-b border-[#f7d7b0]/60 dark:border-[#1f1f1f] pb-3 space-y-1">
         <h3 className="text-xl sm:text-2xl font-bold font-display text-[#1b2823] dark:text-[#ffffff]">
-          Book a Free Consultation
+          {t("title")}
         </h3>
         <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-          Share your current goals or challenges below. Our senior practice leads will review your request.
+          {t("subtitle")}
         </p>
       </div>
 
@@ -151,7 +153,7 @@ export function LeadForm({
 
       {/* Primary Field 1: Name */}
       <Input
-        label="Full Name*"
+        label={`${t("nameLabel")}*`}
         placeholder="e.g. Rahul Sharma / Fatima Al Mansoori"
         required
         {...register("name")}
@@ -162,7 +164,7 @@ export function LeadForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           type="email"
-          label="Work Email*"
+          label={`${t("emailLabel")}*`}
           placeholder="name@company.com"
           required
           {...register("email")}
@@ -170,7 +172,7 @@ export function LeadForm({
         />
         <Input
           type="tel"
-          label="Phone / WhatsApp Number*"
+          label={`${t("phoneLabel")}*`}
           placeholder="+91 96506 25777 or +971 52 155 5792"
           required
           {...register("phone")}
@@ -180,13 +182,13 @@ export function LeadForm({
 
       {/* Primary Field 4: Need / How Can We Help? */}
       <Textarea
-        label="Need / How Can We Help?*"
-        placeholder="Describe your current technology goals, software engineering requirements, digital growth bottlenecks, or compliance challenges..."
+        label={`${t("requirementLabel")}*`}
+        placeholder={t("requirementPlaceholder")}
         required
         rows={4}
         {...register("requirement")}
         error={errors.requirement?.message}
-        helperText="Minimum 10 characters. Strictly confidential."
+        helperText={t("confidentiality")}
       />
 
       {/* Submit Action */}
@@ -199,7 +201,7 @@ export function LeadForm({
           isLoading={isSubmitting}
           rightIcon={<ArrowRight className="w-4 h-4" />}
         >
-          Book a Free Consultation
+          {isSubmitting ? t("submitting") : t("submitButton")}
         </Button>
         <span className="text-xs text-[#4a5c55] dark:text-[#d3eee4] font-medium block">
           Our team will follow up promptly upon receiving your request.
@@ -208,7 +210,7 @@ export function LeadForm({
 
       <div className="flex items-center justify-center gap-2 text-xs text-[#4a5c55] dark:text-[#d3eee4] text-center pt-1 border-t border-[#f7d7b0]/50 dark:border-[#2e936f]/20">
         <ShieldCheck className="w-4 h-4 text-[#2e936f]" />
-        <span>Strict Confidentiality Guaranteed. Strategic Hubs in India &amp; UAE.</span>
+        <span>{t("confidentiality")}</span>
       </div>
     </form>
   );

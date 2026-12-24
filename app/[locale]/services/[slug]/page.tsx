@@ -2,7 +2,8 @@ import * as React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
-import { getServiceBySlug, getAllServiceSlugs } from "@/data/services";
+import { getAllServiceSlugs } from "@/data/services";
+import { getLocalizedServiceBySlug } from "@/data/localized-services";
 import { getBlogPosts } from "@/lib/cms";
 import { caseStudiesData } from "@/data/case-studies";
 import { setRequestLocale } from "next-intl/server";
@@ -41,7 +42,7 @@ import {
 } from "lucide-react";
 
 interface ServicePageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }
 
 export async function generateStaticParams() {
@@ -53,8 +54,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const { slug, locale } = await params;
+  const service = getLocalizedServiceBySlug(locale, slug);
 
   if (!service) {
     return {
@@ -98,9 +99,9 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default async function DynamicServicePage({ params }: ServicePageProps) {
-  const { slug, locale } = (await params) as any;
+  const { slug, locale } = await params;
   setRequestLocale(locale);
-  const service = getServiceBySlug(slug);
+  const service = getLocalizedServiceBySlug(locale, slug);
 
   if (!service) {
     notFound();

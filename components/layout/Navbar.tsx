@@ -35,6 +35,7 @@ import {
   Building2,
   Phone,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { trackEvent } from "@/lib/analytics";
 import { useSiteConfig, defaultNavbarConfig } from "@/lib/site-config";
 import { MobileMenuButton } from "./MobileMenuButton";
@@ -74,6 +75,7 @@ export function Navbar() {
     return null;
   }
 
+  const tNav = useTranslations("Navigation");
   const { config } = useSiteConfig();
   const navConfig = config?.navbarConfig || defaultNavbarConfig;
 
@@ -193,11 +195,12 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-50 w-full ease-in-out border-b transition-all",
           transitionDuration,
           "bg-[var(--nav-bg-light)] dark:bg-[var(--nav-bg-dark)] border-[var(--nav-border-light)] dark:border-[var(--nav-border-dark)]",
-          isScrolled ? "py-2.5" : "py-3",
+          "h-[80px] sm:h-auto flex items-center sm:block",
+          isScrolled ? "sm:py-2.5" : "sm:py-3",
           shadowClass
         )}
       >
-        <div className="max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="w-full max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="shrink-0">
@@ -223,7 +226,7 @@ export function Navbar() {
                   aria-expanded={activeDropdown === "services"}
                 >
                   <span className="relative py-0.5">
-                    Our Expertise
+                    {tNav("whatWeDo")}
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                   </span>
                   <ChevronDown
@@ -240,14 +243,14 @@ export function Navbar() {
                     <div className="rounded-3xl bg-[#FFFDF9]/98 dark:bg-[#0a0a0a]/98 backdrop-blur-2xl border-2 border-[#EFE2D6] dark:border-[#262626] p-4 shadow-2xl grid grid-cols-1 gap-1">
                       <div className="px-3 py-1.5 border-b border-[#EFE2D6] dark:border-[#1f1f1f] mb-1 flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[#5A4A3F] dark:text-[#D4C8BC]">
-                          Our Core Services
+                          {tNav("sevenServices")}
                         </span>
                         <Link
                           href="/services"
                           className="text-xs font-semibold text-[#f15e1c] hover:underline inline-flex items-center gap-1"
                           onClick={() => setActiveDropdown(null)}
                         >
-                          View All Services <ArrowRight className="w-3 h-3" />
+                          {tNav("viewAllServices")} <ArrowRight className="w-3 h-3" />
                         </Link>
                       </div>
 
@@ -300,7 +303,7 @@ export function Navbar() {
                 )}
               >
                 <span className="relative py-0.5">
-                  Products
+                  {tNav("products")}
                   <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                 </span>
               </Link>
@@ -322,7 +325,7 @@ export function Navbar() {
                   aria-expanded={activeDropdown === "working-with-us"}
                 >
                   <span className="relative py-0.5">
-                    Partner With Us
+                    {tNav("workingWithUs")}
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                   </span>
                   <ChevronDown
@@ -359,7 +362,7 @@ export function Navbar() {
 
                       <div className="pt-1.5 pb-1 px-3 border-b border-[#EFE2D6] dark:border-[#1f1f1f]">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#5A4A3F] dark:text-[#D4C8BC]">
-                          Company & Engagements
+                          {tNav("companyEngagements")}
                         </span>
                       </div>
 
@@ -404,7 +407,7 @@ export function Navbar() {
                 )}
               >
                 <span className="relative py-0.5">
-                  Resources &amp; Insights
+                  {tNav("insights")}
                   <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
                 </span>
               </Link>
@@ -417,7 +420,7 @@ export function Navbar() {
             </div>
 
             {/* Mobile Header Right Bar */}
-            <div className="flex lg:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2.5 sm:gap-2">
               <div className="hidden sm:block">
                 <LanguageSelector />
               </div>
@@ -442,7 +445,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="lg:hidden fixed inset-0 top-[65px] z-40 bg-[#16221d]/50 dark:bg-[#16221d]/80 backdrop-blur-md pointer-events-auto"
+              className="lg:hidden fixed inset-0 top-[80px] sm:top-[65px] z-40 bg-[#16221d]/50 dark:bg-[#16221d]/80 backdrop-blur-md pointer-events-auto"
               onClick={() => setMobileMenuOpen(false)}
               aria-hidden="true"
             />
@@ -453,7 +456,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden fixed inset-x-0 top-[65px] bottom-0 z-50 bg-white/95 dark:bg-[#16221d]/95 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-5 py-6 overflow-y-auto shadow-2xl pointer-events-auto"
+              className="lg:hidden fixed inset-x-0 top-[80px] sm:top-[65px] bottom-0 z-50 bg-white/95 dark:bg-[#16221d]/95 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-5 py-6 overflow-y-auto shadow-2xl pointer-events-auto"
             >
               <div className="space-y-4 max-w-lg mx-auto">
                 {/* Mobile Utility Controls - Preferences */}
@@ -463,6 +466,16 @@ export function Navbar() {
                   </span>
                   <LanguageSelector />
                 </div>
+
+                {/* Prominent Let's Connect CTA */}
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold whitespace-nowrap shadow-md transition-colors min-h-[46px]"
+                >
+                  <span>Let&apos;s Connect</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
 
                 {/* Group 1: Our Expertise */}
                 <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">

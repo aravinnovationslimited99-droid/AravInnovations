@@ -11,6 +11,7 @@ import { GlobalBackgroundMotion } from "@/components/motion/GlobalBackgroundMoti
 import dynamic from "next/dynamic";
 import { SkipToContent } from "@/components/ui/SkipToContent";
 import { NextIntlClientProvider } from "next-intl";
+import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -187,18 +188,20 @@ export default async function RootLayout({
         <OrganizationSchema />
         <SkipToContent />
         <NextIntlClientProvider messages={messages}>
-          <SiteConfigProvider>
-            <SiteContentProvider>
-              <ThemeProvider>
-                <GlobalBackgroundMotion />
-                <ClientOverlays>
-                  <Navbar />
-                  <main id="main-content" className="flex-1 w-full pt-20 sm:pt-24 lg:pt-20">{children}</main>
-                  <Footer />
-                </ClientOverlays>
-              </ThemeProvider>
-            </SiteContentProvider>
-          </SiteConfigProvider>
+          <I18nProvider>
+            <SiteConfigProvider>
+              <SiteContentProvider>
+                <ThemeProvider>
+                  <GlobalBackgroundMotion />
+                  <ClientOverlays>
+                    <Navbar />
+                    <main id="main-content" className="flex-1 w-full pt-20 sm:pt-24 lg:pt-20">{children}</main>
+                    <Footer />
+                  </ClientOverlays>
+                </ThemeProvider>
+              </SiteContentProvider>
+            </SiteConfigProvider>
+          </I18nProvider>
         </NextIntlClientProvider>
       </body>
     </html>

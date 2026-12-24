@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import {
   ArrowUp,
   ArrowDown,
@@ -174,6 +175,7 @@ function TestimonialStreamCard({ testimonial }: { testimonial: StreamTestimonial
  * - Preserves approved 6-color palette without arbitrary stock imagery or unverified metrics.
  */
 export function ClientTestimonialsSection() {
+  const { tPhrase } = useI18n();
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isManuallyPaused, setIsManuallyPaused] = React.useState<boolean>(false);
   const [scrollDirection, setScrollDirection] = React.useState<"up" | "down">("up");
@@ -243,20 +245,20 @@ export function ClientTestimonialsSection() {
           {/* Eyebrow Label */}
           <div className="flex items-center gap-2.5">
             <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
-              CLIENT TESTIMONIALS
+              {tPhrase("CLIENT TESTIMONIALS")}
             </span>
             <span className="w-8 sm:w-12 h-[1.5px] bg-[#f15e1c]" />
           </div>
 
           {/* Main Heading: "Clients" in Arav Orange */}
           <h2 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] leading-[1.12] tracking-tight">
-            What Our <br />
-            <span className="text-[#f15e1c]">Clients</span> Are Saying
+            {tPhrase("What Our")} <br />
+            <span className="text-[#f15e1c]">{tPhrase("Clients")}</span> {tPhrase("Are Saying")}
           </h2>
 
           {/* Supporting Paragraph */}
           <p className="text-sm sm:text-base lg:text-[17px] text-[#4a5c55] dark:text-[#a0aec0] font-normal leading-relaxed max-w-lg">
-            Trusted by businesses looking for practical technology, digital transformation, and measurable improvements.
+            {tPhrase("Trusted by businesses looking for practical technology, digital transformation, and measurable improvements.")}
           </p>
 
           {/* Real Interactive Navigation & Stream Controls */}

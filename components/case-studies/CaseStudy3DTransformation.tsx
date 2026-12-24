@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
@@ -73,6 +74,7 @@ const transformationSteps: TransformationStep[] = [
 ];
 
 export function CaseStudy3DTransformation() {
+  const { tPhrase } = useI18n();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeStep, setActiveStep] = React.useState<number>(0);
@@ -99,7 +101,7 @@ export function CaseStudy3DTransformation() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-6">
           <div className="space-y-3 min-w-0 flex-1 max-w-4xl">
             <h2 className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[38px] 2xl:text-[44px] font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-[1.12] lg:whitespace-nowrap">
-              From Legacy Friction to Modern Acceleration
+              {tPhrase("From Legacy Friction to Modern Acceleration")}
             </h2>
             <p className="text-base sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-3xl">
               We systematically transition legacy infrastructure into high-performance, compliant, and revenue-accelerating digital platforms across India, UAE, and global enterprise hubs.
@@ -109,7 +111,7 @@ export function CaseStudy3DTransformation() {
             href="/case-studies"
             className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap px-7 py-3.5 bg-[#f15e1c] hover:bg-[#d94e10] text-white font-bold text-sm sm:text-base shadow-md shadow-[#f15e1c]/25 transition-all duration-200 hover:-translate-y-0.5"
           >
-            <span>Explore Case Studies</span>
+            <span>{tPhrase("Explore Case Studies")}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
@@ -207,7 +209,7 @@ export function CaseStudy3DTransformation() {
           <div className="flex items-center gap-4 text-sm sm:text-base text-[#1b2823] dark:text-[#ffffff]">
             <BarChart3 className="w-6 h-6 text-[#f15e1c] shrink-0" />
             <span className="font-semibold">
-              Enterprise Transformation Practice: <strong className="text-[#c2410c] dark:text-[#f15e1c]">Architecture Modernization</strong> &amp; <strong className="text-[#1e6b50] dark:text-[#74c4ab]">DPDP Compliance Support</strong>
+              Enterprise Transformation Practice: <strong className="text-[#c2410c] dark:text-[#f15e1c]">Architecture Modernization</strong> &amp; <strong className="text-[#1e6b50] dark:text-[#74c4ab]">Privacy Compliance Support</strong>
             </span>
           </div>
           <Link href="/contact" className="shrink-0 w-full sm:w-auto">

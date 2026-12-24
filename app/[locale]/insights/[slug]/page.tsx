@@ -89,7 +89,7 @@ export default async function InsightPostDetailPage({
   const canonicalUrl = `https://aravinnovations.com/insights/${post.slug}`;
 
   return (
-    <div className="pt-28 pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-24 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
       <BreadcrumbSchema
         items={[
           { name: "Insights", url: "/insights" },
@@ -106,7 +106,7 @@ export default async function InsightPostDetailPage({
         category={post.category}
       />
 
-      <div className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+      <div className="w-full max-w-5xl lg:max-w-6xl xl:max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
         {/* Navigation & Breadcrumb */}
         <div className="space-y-6">
           <ScrollReveal direction="up">
@@ -171,11 +171,11 @@ export default async function InsightPostDetailPage({
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.12}>
-            <div className="my-6">
+            <div className="my-6 rounded-3xl bg-white dark:bg-[#0f1713] p-2 sm:p-4 shadow-md">
               <BlogCardImage
                 post={post}
-                aspectRatio="h-64 sm:h-[400px] lg:h-[480px]"
-                className="rounded-3xl border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-md"
+                aspectRatio="h-60 sm:h-[400px] lg:h-[480px]"
+                className="rounded-2xl"
                 sizes="100vw"
               />
             </div>
@@ -219,8 +219,8 @@ export default async function InsightPostDetailPage({
                 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:my-4
                 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_ol]:my-4
                 [&_li]:pl-1
-                [&_blockquote]:border-l-4 [&_blockquote]:border-[#f15e1c] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:bg-[#FBF3EA] [&_blockquote]:dark:bg-[#1A1613] [&_blockquote]:p-4 [&_blockquote]:rounded-r-2xl [&_blockquote]:my-6
-                [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-2xl [&_img]:my-6 [&_img]:border [&_img]:border-[#EFE2D6] [&_img]:dark:border-[#1f1f1f] [&_img]:shadow-sm
+                [&_blockquote]:italic [&_blockquote]:bg-[#FBF3EA] [&_blockquote]:dark:bg-[#1A1613] [&_blockquote]:p-5 [&_blockquote]:rounded-2xl [&_blockquote]:my-6
+                [&_img]:max-w-full [&_img]:w-auto [&_img]:mx-auto [&_img]:h-auto [&_img]:object-contain [&_img]:rounded-2xl [&_img]:my-6 [&_img]:shadow-sm
                 [&_figure]:my-6 [&_figure]:space-y-2
                 [&_figcaption]:text-xs [&_figcaption]:text-center [&_figcaption]:text-[#7A6A5F] [&_figcaption]:dark:text-[#B8ACA0] [&_figcaption]:italic"
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}

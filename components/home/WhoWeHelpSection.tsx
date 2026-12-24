@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -360,6 +361,7 @@ const industriesList = [
  * - Clean "INDUSTRIES SERVED" horizontal strip with elegant dividers.
  */
 export function WhoWeHelpSection() {
+  const { tPhrase } = useI18n();
   return (
     <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 my-2 sm:my-3 md:my-4 select-none" id="who-we-help">
       <section className="py-6 sm:py-8 md:py-9 px-4 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
@@ -370,19 +372,19 @@ export function WhoWeHelpSection() {
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />
             <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.25em] uppercase text-[#f15e1c]">
-              WHO WE HELP
+              {tPhrase("WHO WE HELP")}
             </span>
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />
           </div>
 
           {/* Main Heading: "Help" highlighted in Arav Orange */}
           <h2 className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] tracking-tight leading-tight">
-            Who We <span className="text-[#f15e1c]">Help</span>
+            {tPhrase("Who We")} <span className="text-[#f15e1c]">{tPhrase("Help")}</span>
           </h2>
 
           {/* Subtitle */}
           <p className="text-xs sm:text-base text-[#555555] dark:text-[#a0aec0] font-normal max-w-2xl mx-auto leading-relaxed">
-            We partner with decision-makers who require practical strategy, dependable engineering, and measurable growth across their technology ecosystem.
+            {tPhrase("We partner with decision-makers who require practical strategy, dependable engineering, and measurable growth across their technology ecosystem.")}
           </p>
         </div>
 

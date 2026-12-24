@@ -20,7 +20,7 @@ export function BlogCardImage({
   className,
   aspectRatio = "aspect-video",
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
-  objectFitClass = "object-cover object-center",
+  objectFitClass = "object-contain object-center",
 }: BlogCardImageProps) {
   const primarySrc = getValidBlogImageUrl(post);
   const fallbackSrc = getBlogCategoryFallback(post.category);

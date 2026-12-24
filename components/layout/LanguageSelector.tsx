@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useRouter, usePathname, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter, usePathname } from "@/i18n/routing";
 import { Globe, ChevronDown, Check } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
@@ -43,15 +44,17 @@ export function LanguageSelector() {
     setIsOpen(false);
     if (langCode === currentLocale) return;
 
-    // Replace locale in path
-    const pathSegments = pathname.split("/").filter(Boolean);
-    if (pathSegments.length > 0 && languages.some((l) => l.code === pathSegments[0])) {
-      pathSegments[0] = langCode;
-    } else {
-      pathSegments.unshift(langCode);
+    const selected = languages.find((l) => l.code === langCode);
+    try {
+      document.cookie = `NEXT_LOCALE=${langCode}; path=/; max-age=31536000; SameSite=Lax`;
+      localStorage.setItem("arav_locale", langCode);
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = selected?.dir || (langCode === "ar" ? "rtl" : "ltr");
+    } catch {
+      // ignore storage errors in restricted environments
     }
-    const newPath = "/" + pathSegments.join("/");
-    router.push(newPath);
+
+    router.replace(pathname, { locale: langCode });
   };
 
   return (

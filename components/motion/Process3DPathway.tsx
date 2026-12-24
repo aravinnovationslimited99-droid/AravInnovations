@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const STEPS = [
   {
@@ -111,6 +112,7 @@ const ILLUSTRATIONS = [
 ] as const;
 
 export function Process3DPathway() {
+  const { tPhrase } = useI18n();
   const pathRef = React.useRef<SVGPathElement | null>(null);
   const progressRef = React.useRef<SVGPathElement | null>(null);
   const arrowRef = React.useRef<SVGGElement | null>(null);
@@ -201,7 +203,7 @@ export function Process3DPathway() {
           >
             <span className="process-number">{step.number}</span>
             <div className="process-copy">
-              <h3>{step.title}</h3>
+              <h3>{tPhrase(step.title)}</h3>
               <p>{step.description}</p>
             </div>
             <div className="process-illustration">{ILLUSTRATIONS[index]}</div>
@@ -217,7 +219,7 @@ export function Process3DPathway() {
             <span className="process-mobile-node" aria-hidden="true" />
             <span className="process-number">{step.number}</span>
             <div className="process-mobile-content">
-              <h3>{step.title}</h3>
+              <h3>{tPhrase(step.title)}</h3>
               <p>{step.description}</p>
               <div className="process-illustration">{ILLUSTRATIONS[index]}</div>
             </div>

@@ -2,7 +2,8 @@ import * as React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
-import { getProductBySlug, getAllProductSlugs } from "@/lib/cms";
+import { getAllProductSlugs } from "@/lib/cms";
+import { getLocalizedProductBySlug } from "@/data/localized-products";
 import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
@@ -35,8 +36,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const { slug, locale } = await params;
+  const product = getLocalizedProductBySlug(locale, slug);
 
   if (!product) {
     return {
@@ -70,7 +71,7 @@ export async function generateMetadata({
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug, locale } = await params;
   setRequestLocale(locale);
-  const product = await getProductBySlug(slug);
+  const product = getLocalizedProductBySlug(locale, slug);
 
   if (!product) {
     notFound();

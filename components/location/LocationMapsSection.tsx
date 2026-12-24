@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { MapPin, Navigation, ExternalLink, Phone, ShieldCheck, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface LocationMapsSectionProps {
   className?: string;
@@ -17,6 +18,7 @@ export function LocationMapsSection({
   showTitle = true,
 }: LocationMapsSectionProps) {
   const [mapErrorState, setMapErrorState] = React.useState<Record<string, boolean>>({});
+  const { tPhrase } = useI18n();
   const [interactiveMap, setInteractiveMap] = React.useState<Record<string, boolean>>({});
 
   const handleMapError = (key: string) => {
@@ -36,12 +38,12 @@ export function LocationMapsSection({
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <ScrollReveal direction="up">
               <Badge variant="secondary" size="md">
-                GLOBAL PRESENCE &amp; REGIONAL HUBS
+                {tPhrase("GLOBAL PRESENCE & REGIONAL HUBS")}
               </Badge>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={0.1}>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight">
-                ARAV INNOVATIONS LOCATIONS
+                {tPhrase("ARAV INNOVATIONS LOCATIONS")}
               </h2>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={0.2}>
@@ -66,20 +68,18 @@ export function LocationMapsSection({
               <ScrollReveal key={office.country} direction="up" delay={idx * 0.15} className="h-full">
                 <div className="h-full rounded-3xl bg-white dark:bg-[#0a0a0a] border-2 border-[#f7d7b0] dark:border-[#262626] shadow-xl hover:border-[#f15e1c] dark:hover:border-[#f15e1c] transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                   {/* Card Top Header */}
-                  <div className="p-6 space-y-3.5 bg-gradient-to-b from-[#fefaf5] to-white dark:from-[#121212] dark:to-[#0a0a0a] border-b border-[#f7d7b0]/60 dark:border-[#262626]">
+                  <div className="p-5 sm:p-6 space-y-3 bg-gradient-to-b from-[#fefaf5] to-white dark:from-[#121212] dark:to-[#0a0a0a] border-b border-[#f7d7b0]/60 dark:border-[#262626]">
+                    <span className="block text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-[0.06em] text-[#2e936f] dark:text-[#74c4ab] sm:whitespace-nowrap">
+                      {tPhrase(office.status)}
+                    </span>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-[#f15e1c]/10 text-[#f15e1c] flex items-center justify-center font-bold shrink-0">
-                          <MapPin className="w-5 h-5" />
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#f15e1c]/10 text-[#f15e1c] flex items-center justify-center font-bold shrink-0">
+                          <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
-                        <div>
-                          <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#2e936f] dark:text-[#74c4ab]">
-                            {office.status}
-                          </span>
-                          <h3 className="text-xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
-                            {office.name || `Arav Innovations — ${office.country}`}
-                          </h3>
-                        </div>
+                        <h3 className="text-lg sm:text-xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] truncate">
+                          Arav Innovations
+                        </h3>
                       </div>
 
                       <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#f15e1c]/10 text-[#f15e1c] border border-[#f15e1c]/20 shrink-0">
@@ -91,7 +91,7 @@ export function LocationMapsSection({
                     <div className="p-3.5 rounded-2xl bg-white dark:bg-[#161616] border border-[#f7d7b0]/80 dark:border-[#262626] space-y-1">
                       <div className="text-xs font-bold text-[#1b2823] dark:text-[#ffffff] flex items-center gap-2">
                         <MapPin className="w-3.5 h-3.5 text-[#f15e1c] shrink-0" />
-                        <span>Official Address:</span>
+                        <span>{tPhrase("Official Address:")}</span>
                       </div>
                       <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-relaxed pl-5 select-text">
                         {office.address}

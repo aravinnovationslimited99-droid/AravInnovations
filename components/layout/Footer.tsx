@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useSiteConfig } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import { BrandLogo } from "./BrandLogo";
 import { cn } from "@/lib/utils";
 
@@ -192,6 +193,7 @@ const legalLinks = [
 export function Footer() {
   const pathname = usePathname();
   const { config } = useSiteConfig();
+  const { tPhrase } = useI18n();
   const footerConfig = config.footerConfig;
   const shouldReduceMotion = useReducedMotion();
 
@@ -263,7 +265,7 @@ export function Footer() {
               <div className="space-y-1.5 sm:space-y-2 text-left max-w-2xl relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 border border-white/40 text-[11px] font-mono font-bold text-white shadow-xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#ffec69]" />
-                  <span>START YOUR TRANSFORMATION</span>
+                  <span>{tPhrase("START YOUR TRANSFORMATION")}</span>
                 </div>
                 <h2 className="text-base sm:text-2xl lg:text-3xl font-extrabold font-display tracking-tight text-white leading-tight sm:leading-snug">
                   {footerConfig.ctaHeading}
@@ -306,7 +308,7 @@ export function Footer() {
             <div className="lg:col-span-5 space-y-4">
               <div className="space-y-1">
                 <h3 className="text-xs font-mono font-black text-[#ffec69] uppercase tracking-widest">
-                  SERVICES
+                  {tPhrase("SERVICES")}
                 </h3>
                 <p className="text-[11px] text-white/90 font-mono">
                   Enterprise Technology &amp; Growth Practices
@@ -336,7 +338,7 @@ export function Footer() {
             {/* COLUMN 2: COMPANY (2 Cols) */}
             <div className="lg:col-span-2 space-y-4">
               <h3 className="text-xs font-mono font-black text-[#ffec69] uppercase tracking-widest">
-                COMPANY
+                {tPhrase("COMPANY")}
               </h3>
               <ul className="space-y-2 text-xs font-semibold text-white/95">
                 {companyLinks.map((item) => (
@@ -357,7 +359,7 @@ export function Footer() {
             {/* COLUMN 3: EXPLORE (2 Cols) */}
             <div className="lg:col-span-2 space-y-4">
               <h3 className="text-xs font-mono font-black text-[#ffec69] uppercase tracking-widest">
-                EXPLORE
+                {tPhrase("EXPLORE")}
               </h3>
               <ul className="space-y-2 text-xs font-semibold text-white/95">
                 {exploreLinks.map((item) => (
@@ -378,7 +380,7 @@ export function Footer() {
             {/* COLUMN 4: CONNECT (3 Cols) */}
             <div className="lg:col-span-3 space-y-4">
               <h3 className="text-xs font-mono font-black text-[#ffec69] uppercase tracking-widest">
-                CONNECT
+                {tPhrase("CONNECT")}
               </h3>
               
               <ul className="space-y-2 text-xs font-medium text-white/95">
@@ -388,7 +390,7 @@ export function Footer() {
                       href="/contact"
                       className="w-full py-1.5 px-2.5 rounded-md bg-white/15 hover:bg-white/25 inline-flex items-center justify-between font-bold text-white transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
-                      <span>Start a Conversation</span>
+                      <span>{tPhrase("Start a Conversation")}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#ffec69]" />
                     </Link>
                   </BorderDrawWrapper>
@@ -431,7 +433,7 @@ export function Footer() {
               {/* Social Media Row with Perimeter Border Draw */}
               <div className="pt-2 space-y-2">
                 <span className="text-[10px] font-mono text-white/90 uppercase tracking-wider block">
-                  FOLLOW US
+                  {tPhrase("FOLLOW US")}
                 </span>
                 <div className="flex items-center gap-2">
                   {[
@@ -470,7 +472,15 @@ export function Footer() {
               {/* BRAND STATEMENT (4 Cols) */}
               <div className="lg:col-span-4 flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
-                  <BrandLogo variant="footer" />
+                  <div className="relative w-44 sm:w-52 h-14 sm:h-16">
+                    <Image
+                      src="/logos/Arav'sLogo.png"
+                      alt="Arav Innovations"
+                      fill
+                      sizes="(max-width: 640px) 176px, 208px"
+                      className="object-contain object-left"
+                    />
+                  </div>
                   <p className="text-xs sm:text-sm text-white/95 leading-relaxed font-sans max-w-sm font-medium">
                     {footerConfig.brandStatement}
                   </p>
@@ -484,7 +494,7 @@ export function Footer() {
               {/* REGIONAL PRESENCE (8 Cols - Office Cards with White Perimeter Border Draw) */}
               <div className="lg:col-span-8 space-y-3">
                 <h3 className="text-xs font-mono font-black text-[#ffec69] uppercase tracking-widest">
-                  REGIONAL PRESENCE
+                  {tPhrase("Our Office Locations")}
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
@@ -505,7 +515,7 @@ export function Footer() {
                             <span>INDIA HQ</span>
                           </div>
                           <span className="text-[10px] font-mono text-white/80 group-hover/link:text-[#ffec69] flex items-center gap-0.5 opacity-90 group-hover/link:opacity-100 transition-all font-semibold">
-                            <span>View Map</span>
+                            <span>{tPhrase("View Map")}</span>
                             <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                           </span>
                         </div>
@@ -541,7 +551,7 @@ export function Footer() {
                             <span>DUBAI – SILICON OASIS</span>
                           </div>
                           <span className="text-[10px] font-mono text-white/80 group-hover/link:text-[#ffec69] flex items-center gap-0.5 shrink-0 font-semibold">
-                            <span>View Map</span>
+                            <span>{tPhrase("View Map")}</span>
                             <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                           </span>
                         </div>
@@ -577,7 +587,7 @@ export function Footer() {
                             <span>DUBAI – DIFC</span>
                           </div>
                           <span className="text-[10px] font-mono text-white/80 group-hover/link:text-[#ffec69] flex items-center gap-0.5 shrink-0 font-semibold">
-                            <span>View Map</span>
+                            <span>{tPhrase("View Map")}</span>
                             <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                           </span>
                         </div>

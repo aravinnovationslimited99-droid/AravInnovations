@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import * as React from "react";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
@@ -18,6 +19,20 @@ interface FeaturedProductItem {
 
 const FEATURED_PRODUCTS: FeaturedProductItem[] = [
   {
+    id: "omnigrc",
+    name: "OMNiGRC",
+    subtitle: "Governance, Risk & Compliance Platform",
+    bullets: [
+      "Integrated governance & risk management",
+      "Compliance & audit management",
+      "Enterprise control & monitoring",
+    ],
+    image: "/images/Homepage/Featured Products/OMNiGRC GRC Dashboard with Security Cards.png",
+    ctaLabel: "Visit OMNiGRC",
+    externalUrl: "https://omnigrc.co/",
+    accent: "green",
+  },
+  {
     id: "astrav",
     name: "Astrav",
     subtitle: "Executive Command & Enterprise AI Platform",
@@ -32,17 +47,17 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
     accent: "orange",
   },
   {
-    id: "omnigrc",
-    name: "OMNiGRC",
-    subtitle: "Governance, Risk & Compliance Platform",
+    id: "astrobeams",
+    name: "AstroBeams",
+    subtitle: "AI-Powered Astrology & Spiritual Guidance",
     bullets: [
-      "Integrated governance & risk management",
-      "Compliance & audit management",
-      "Enterprise control & monitoring",
+      "Personalized astrology experiences",
+      "Spiritual insights & guidance",
+      "Accessible digital astrology platform",
     ],
-    image: "/images/Homepage/Featured Products/OMNiGRC GRC Dashboard with Security Cards.png",
-    ctaLabel: "Visit OMNiGRC",
-    externalUrl: "https://omnigrc.co/",
+    image: "/images/Homepage/Featured Products/Astrobeams.png",
+    ctaLabel: "Visit AstroBeams",
+    externalUrl: "https://astrobeams.in",
     accent: "green",
   },
   {
@@ -73,20 +88,6 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
     externalUrl: "https://www.fashaiuniversal.com/",
     accent: "orange",
   },
-  {
-    id: "astrobeams",
-    name: "AstroBeams",
-    subtitle: "AI-Powered Astrology & Spiritual Guidance",
-    bullets: [
-      "Personalized astrology experiences",
-      "Spiritual insights & guidance",
-      "Accessible digital astrology platform",
-    ],
-    image: "/images/Homepage/Featured Products/Astrobeams.png",
-    ctaLabel: "Visit AstroBeams",
-    externalUrl: "https://astrobeams.in",
-    accent: "green",
-  },
 ];
 
 function getRelativeOffset(idx: number, activeIdx: number, total: number): number {
@@ -97,6 +98,7 @@ function getRelativeOffset(idx: number, activeIdx: number, total: number): numbe
 }
 
 export function ProductEcosystemSection() {
+  const { tPhrase } = useI18n();
   const [activeIndex, setActiveIndex] = React.useState<number>(2);
   const [isPaused, setIsPaused] = React.useState<boolean>(false);
   const total = FEATURED_PRODUCTS.length;
@@ -141,7 +143,7 @@ export function ProductEcosystemSection() {
           <div className="inline-flex items-center gap-3 mb-2">
             <span className="w-10 h-[1px] bg-[#f15e1c]/60" />
             <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#f15e1c]">
-              OUR PRODUCTS
+              {tPhrase("Explore Our Product Ecosystem")}
             </span>
             <span className="w-10 h-[1px] bg-[#f15e1c]/60" />
           </div>
@@ -150,11 +152,11 @@ export function ProductEcosystemSection() {
             id="featured-products-heading"
             className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#16221d] dark:text-[#ffffff] tracking-tight leading-[1.08]"
           >
-            Featured <span className="text-[#f15e1c]">Products</span>
+            {tPhrase("Featured")} <span className="text-[#f15e1c]">{tPhrase("Products")}</span>
           </h2>
 
           <p className="mt-1.5 text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-            Explore our flagship products built by Arav Innovations
+            {tPhrase("Explore our flagship products built by Arav Innovations")}
           </p>
         </div>
 

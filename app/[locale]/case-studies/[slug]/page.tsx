@@ -1,7 +1,8 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getCaseStudyBySlug, caseStudiesData } from "@/data/case-studies";
+import { caseStudiesData } from "@/data/case-studies";
+import { getLocalizedCaseStudyBySlug } from "@/data/localized-case-studies";
 import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 
 interface CaseStudyPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }
 
 export async function generateStaticParams() {
@@ -31,8 +32,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: CaseStudyPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const caseStudy = getCaseStudyBySlug(slug);
+  const { slug, locale } = await params;
+  const caseStudy = getLocalizedCaseStudyBySlug(locale, slug);
 
   if (!caseStudy) {
     return { title: "Case Study Not Found" };
@@ -64,9 +65,9 @@ export async function generateMetadata({
 export default async function CaseStudyDetailPage({
   params,
 }: CaseStudyPageProps) {
-  const { slug, locale } = (await params) as any;
+  const { slug, locale } = await params;
   setRequestLocale(locale);
-  const caseStudy = getCaseStudyBySlug(slug);
+  const caseStudy = getLocalizedCaseStudyBySlug(locale, slug);
 
   if (!caseStudy) {
     notFound();

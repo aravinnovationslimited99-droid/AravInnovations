@@ -78,6 +78,11 @@ export function ChatbotWidget() {
 
   const [shouldShowLauncher, setShouldShowLauncher] = React.useState(true);
   const [isOpen, setIsOpen] = React.useState(false);
+  const [showAttentionCue, setShowAttentionCue] = React.useState(false);
+  const [attentionDismissed, setAttentionDismissed] = React.useState(false);
+  const lastCueTimeRef = React.useRef<number>(0);
+  const scrollIdleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hideCueTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isTyping, setIsTyping] = React.useState(false);
   const [isListening, setIsListening] = React.useState(false);
   const [isSpeaking, setIsSpeaking] = React.useState(false);
@@ -948,6 +953,46 @@ export function ChatbotWidget() {
     ]
   );
 
+  // Scroll-inactivity attention cue: after 2.5s of no scrolling, show a subtle nudge (with 30s cooldown)
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (isOpen) {
+      setShowAttentionCue(false);
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
+      if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
+      return;
+    }
+    if (attentionDismissed || !shouldShowLauncher) return;
+
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const COOLDOWN_MS = 30000;
+    const IDLE_DELAY_MS = 2500;
+    const AUTO_HIDE_MS = 7000;
+
+    const handleScroll = () => {
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
+      scrollIdleTimerRef.current = setTimeout(() => {
+        const now = Date.now();
+        if (now - lastCueTimeRef.current < COOLDOWN_MS) return;
+        lastCueTimeRef.current = now;
+        setShowAttentionCue(true);
+        if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
+        hideCueTimerRef.current = setTimeout(() => {
+          setShowAttentionCue(false);
+        }, AUTO_HIDE_MS);
+      }, IDLE_DELAY_MS);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
+      if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
+    };
+  }, [isOpen, attentionDismissed, shouldShowLauncher]);
+
   // Free-text user input handler & natural language processing
   const handleCustomSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -957,6 +1002,19 @@ export function ChatbotWidget() {
     setInputText("");
     processUserMessage(userText, false);
   };
+
+  const attentionText =
+    locale === "hi"
+      ? "कोई प्रश्न है? आइए बात करें।"
+      : locale === "ar"
+      ? "هل لديك سؤال؟ لنتحدث."
+      : locale === "de"
+      ? "Haben Sie eine Frage? Sprechen wir."
+      : locale === "fr"
+      ? "Une question ? Parlons-en."
+      : locale === "es"
+      ? "¿Tienes alguna pregunta? Hablemos."
+      : "Have a question? Let's talk.";
 
   return (
     <>
@@ -971,25 +1029,71 @@ export function ChatbotWidget() {
             className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 sm:gap-3 motion-reduce:transition-none"
             style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
           >
+            {/* Scroll-Inactivity Attention Cue Pill (Mobile & Desktop) */}
+            <AnimatePresence>
+              {showAttentionCue && (
+                <motion.div
+                  initial={{ opacity: 0, x: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 10, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-[#0a0a0a] text-[#3A2E27] dark:text-[#FAF5EE] text-xs font-semibold border border-[#f15e1c]/40 shadow-xl motion-reduce:transition-none"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAttentionCue(false);
+                      handleOpen();
+                    }}
+                    className="cursor-pointer whitespace-nowrap hover:text-[#f15e1c] transition-colors"
+                  >
+                    {attentionText}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAttentionCue(false);
+                      setAttentionDismissed(true);
+                    }}
+                    aria-label="Dismiss chat prompt"
+                    className="text-[#7A6A5F] hover:text-[#f15e1c] cursor-pointer p-0.5 rounded-full"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Rounded Pill Badge */}
-            <button
-              type="button"
-              onClick={handleOpen}
-              className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0a0a0a] text-[#3A2E27] dark:text-[#FAF5EE] text-xs sm:text-sm font-semibold border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-xl hover:shadow-2xl hover:border-[#f15e1c] dark:hover:border-[#f15e1c] transition-all duration-200 cursor-pointer"
-            >
-              <span>{locale === "hi" ? "हमसे बात करें" : locale === "de" ? "Mit uns sprechen" : locale === "ar" ? "تحدث معنا" : "Strategy & AI Assistant"}</span>
-              <span className="text-sm">👋</span>
-            </button>
+            {!showAttentionCue && (
+              <button
+                type="button"
+                onClick={handleOpen}
+                className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0a0a0a] text-[#3A2E27] dark:text-[#FAF5EE] text-xs sm:text-sm font-semibold border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-xl hover:shadow-2xl hover:border-[#f15e1c] dark:hover:border-[#f15e1c] transition-all duration-200 cursor-pointer"
+              >
+                <span>{locale === "hi" ? "हमसे बात करें" : locale === "de" ? "Mit uns sprechen" : locale === "ar" ? "تحدث معنا" : "Strategy & AI Assistant"}</span>
+                <span className="text-sm">👋</span>
+              </button>
+            )}
 
             {/* Circular Launcher Button */}
             <button
               type="button"
-              onClick={handleOpen}
+              onClick={() => {
+                setShowAttentionCue(false);
+                handleOpen();
+              }}
               className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#f15e1c] text-white flex items-center justify-center shadow-2xl shadow-[#f15e1c]/40 hover:bg-[#d4581f] hover:scale-105 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 shrink-0"
               aria-label="Open Arav Assistant Chat"
             >
-              <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2e936f] text-white text-[11px] font-bold flex items-center justify-center border-2 border-white dark:border-[#16221d] shadow-xs">
+              {showAttentionCue && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[#f15e1c]/40 animate-ping motion-reduce:hidden pointer-events-none"
+                />
+              )}
+              <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 fill-current relative z-10" />
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2e936f] text-white text-[11px] font-bold flex items-center justify-center border-2 border-white dark:border-[#16221d] shadow-xs z-10">
                 1
               </span>
             </button>

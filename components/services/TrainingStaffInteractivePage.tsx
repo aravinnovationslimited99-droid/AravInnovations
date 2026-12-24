@@ -40,6 +40,7 @@ import {
   Compass,
 } from "lucide-react";
 import { Service } from "@/data/services";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import { BlogPost } from "@/data/insights";
 import { wordpressPostsData } from "@/data/wordpress-posts";
 import { Button3D } from "@/components/ui/button-3d";
@@ -285,6 +286,7 @@ const internalServices = [
 ];
 
 export function TrainingStaffInteractivePage({ service, relatedPosts }: TrainingStaffPageProps) {
+  const { tPhrase } = useI18n();
   const [activeStageIdx, setActiveStageIdx] = React.useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = React.useState<number | null>(0);
 
@@ -329,8 +331,8 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
               <AnimatedSection delay={0.05} className="space-y-2">
                 <Breadcrumb
                   items={[
-                    { label: "Services", href: "/services" },
-                    { label: "Training & Staff Augmentation" },
+                    { label: tPhrase("SERVICES"), href: "/services" },
+                    { label: service.title },
                   ]}
                 />
                 <motion.div
@@ -338,13 +340,13 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
                   className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fef5d9] dark:bg-[#0a0a0a] border border-[#fab60a]/40 text-xs font-mono font-bold text-[#d89b00] dark:text-[#fab60a] shadow-2xs cursor-default transition-all duration-300"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#fab60a] animate-pulse" />
-                  <span>TEAM UPSKILLING &amp; SPECIALIST STAFF AUGMENTATION</span>
+                  <span>{service.eyebrow}</span>
                 </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight leading-[1.15] text-[#1b2823] dark:text-[#ffffff]">
-                  Training &amp; Staff <span className="text-[#fab60a]">Augmentation</span>
+                  {service.title}
                 </h1>
               </AnimatedSection>
 

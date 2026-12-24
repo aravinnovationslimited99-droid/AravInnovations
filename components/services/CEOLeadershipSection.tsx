@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { Sparkles, ArrowUpRight, CheckCircle2, Quote } from "lucide-react";
 import { useSiteConfig } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -28,13 +29,14 @@ export function CEOLeadershipSection({
   className = "",
 }: CEOLeadershipSectionProps) {
   const { config } = useSiteConfig();
+  const { tPhrase } = useI18n();
   const ceoConfig = config.ceoSectionConfig;
 
   // Ref & InView detector for scroll triggering
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "0px" });
 
-  const fullStatement = "Technology should create progress, not Complexity.";
+  const fullStatement = tPhrase("Technology should create progress, not Complexity.");
   const fullSupportingText =
     ceoConfig.statementSupportingLine ||
     ceoConfig.biographyParagraph1 ||

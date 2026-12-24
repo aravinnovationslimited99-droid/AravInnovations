@@ -49,6 +49,7 @@ import {
 } from "lucide-react";
 import { BlogCardImage } from "@/components/insights/BlogCardImage";
 import { Service } from "@/data/services";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import { BlogPost } from "@/data/insights";
 import { Button3D } from "@/components/ui/button-3d";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -627,6 +628,7 @@ function ITStrategyHeroBackgroundVideo() {
 }
 
 export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStrategyPageProps) {
+  const { tPhrase } = useI18n();
   const [activeJourneyIdx, setActiveJourneyIdx] = React.useState<number>(0);
   const [activeFaqIdx, setActiveFaqIdx] = React.useState<number | null>(0);
   const [activeTechCat, setActiveTechCat] = React.useState<number>(0);
@@ -697,8 +699,8 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
               <AnimatedSection delay={0.05} className="space-y-4">
                 <Breadcrumb
                   items={[
-                    { label: "Services", href: "/services" },
-                    { label: "IT Strategy & Implementation" },
+                    { label: tPhrase("SERVICES"), href: "/services" },
+                    { label: service.title },
                   ]}
                 />
                 
@@ -713,7 +715,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
                       </svg>
                     </div>
                     <span className="text-xs sm:text-sm font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
-                      IT Strategy &amp; Implementation
+                      {service.title}
                     </span>
                   </div>
                   <div className="h-px bg-gradient-to-r from-[#f15e1c]/60 via-[#fab60a]/40 to-transparent flex-1 min-w-[40px]" />

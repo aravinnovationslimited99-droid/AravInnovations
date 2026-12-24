@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,6 +111,7 @@ const CHALLENGES: ChallengeCardData[] = [
 ];
 
 export function BusinessChallengesSection() {
+  const { tPhrase } = useI18n();
   const sectionRef = React.useRef<HTMLElement | null>(null);
   const wrappersRef = React.useRef<(HTMLDivElement | null)[]>([]);
   const flippersRef = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -232,19 +234,19 @@ export function BusinessChallengesSection() {
         {/* Section Heading */}
         <div className="text-center max-w-5xl mx-auto mb-4 sm:mb-5">
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#f7d7b0]/50 border border-[#f15e1c]/20 text-[11px] font-bold tracking-[0.2em] uppercase text-[#16221d] dark:text-[#ffffff] mb-1.5">
-            HOW WE HELP
+            {tPhrase("HOW WE HELP")}
           </span>
 
           <h2
             id="challenges-heading"
             className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] text-[#16221d] dark:text-[#ffffff] tracking-tight leading-[1.1] lg:whitespace-nowrap"
           >
-            Big Goals.{" "}
-            <span className="text-[#f15e1c]">Smarter Technology.</span>
+            {tPhrase("Big Goals.")}{" "}
+            <span className="text-[#f15e1c]">{tPhrase("Smarter Technology.")}</span>
           </h2>
 
           <p className="mt-1.5 text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-snug lg:whitespace-nowrap">
-            Select the area closest to your business priority to see how we can assist.
+            {tPhrase("Select the area closest to your business priority to see how we can assist.")}
           </p>
         </div>
 
@@ -297,7 +299,7 @@ export function BusinessChallengesSection() {
                         {card.number}
                       </span>
                       <h3 className="font-display font-extrabold text-lg text-white leading-snug">
-                        {card.title}
+                        {tPhrase(card.title)}
                       </h3>
                     </div>
                   </div>
@@ -335,11 +337,11 @@ export function BusinessChallengesSection() {
                     <div className="flex-1 flex flex-col justify-between p-4">
                       <div>
                         <h3 className="font-display font-extrabold text-[15.5px] text-[#16221d] dark:text-[#ffffff] leading-tight">
-                          {card.title}
+                          {tPhrase(card.title)}
                         </h3>
 
                         <p className="mt-1 text-[11px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
-                          {card.description}
+                          {tPhrase(card.description)}
                         </p>
 
                         {/* Services List */}
@@ -369,7 +371,7 @@ export function BusinessChallengesSection() {
                             : "bg-[#f15e1c] hover:bg-[#d94e10] text-white shadow-sm shadow-[#f15e1c]/25"
                         }`}
                       >
-                        <span>Explore Approach</span>
+                        <span>{tPhrase("Explore Approach")}</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </Link>
                     </div>

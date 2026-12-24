@@ -7,7 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { BreadcrumbSchema } from "@/components/seo/StructuredData";
-import { getIndustryBySlug, getAllIndustrySlugs, industriesData } from "@/data/industries";
+import { getAllIndustrySlugs, industriesData } from "@/data/industries";
+import { getLocalizedIndustryBySlug } from "@/data/localized-industries";
 import {
   Building2,
   Cpu,
@@ -58,7 +59,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
-  const industry = getIndustryBySlug(resolvedParams.slug);
+  const industry = getLocalizedIndustryBySlug(resolvedParams.locale, resolvedParams.slug);
 
   if (!industry) {
     return { title: "Industry Solution Not Found | Arav Innovations" };
@@ -82,7 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DynamicIndustryPage({ params }: PageProps) {
   const resolvedParams = await params;
-  const industry = getIndustryBySlug(resolvedParams.slug);
+  const industry = getLocalizedIndustryBySlug(resolvedParams.locale, resolvedParams.slug);
 
   if (!industry) {
     notFound();

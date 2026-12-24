@@ -41,6 +41,7 @@ import {
   FileCheck,
 } from "lucide-react";
 import { Service } from "@/data/services";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import { BlogPost } from "@/data/insights";
 import { wordpressPostsData } from "@/data/wordpress-posts";
 import { Button3D } from "@/components/ui/button-3d";
@@ -248,6 +249,7 @@ const internalServices = [
 ];
 
 export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
+  const { tPhrase } = useI18n();
   const [activeStageIdx, setActiveStageIdx] = React.useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = React.useState<number | null>(0);
 
@@ -292,8 +294,8 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
               <AnimatedSection delay={0.05} className="space-y-2">
                 <Breadcrumb
                   items={[
-                    { label: "Services", href: "/services" },
-                    { label: "SEO Services" },
+                    { label: tPhrase("SERVICES"), href: "/services" },
+                    { label: service.title },
                   ]}
                 />
                 <motion.div
@@ -301,13 +303,13 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
                   className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#e2f2ec] dark:bg-[#0a0a0a] border border-[#2e936f]/40 text-xs font-mono font-bold text-[#2e936f] shadow-2xs cursor-default transition-all duration-300"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#2e936f] animate-pulse" />
-                  <span>TECHNICAL SEO &amp; ANSWER ENGINE OPTIMIZATION</span>
+                  <span>{service.eyebrow}</span>
                 </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight leading-[1.15] text-[#1b2823] dark:text-[#ffffff]">
-                  Technical SEO &amp; <span className="text-[#2e936f]">Search Visibility</span>
+                  {service.title}
                 </h1>
               </AnimatedSection>
 

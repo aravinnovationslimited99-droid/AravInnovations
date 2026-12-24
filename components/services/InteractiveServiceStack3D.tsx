@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -235,6 +236,8 @@ const renderServiceIcon = (iconName: string, className?: string) => {
 const ARC_OFFSETS_PX = [48, 22, 6, 0, 0, 6, 22, 48];
 
 export function InteractiveServiceStack3D() {
+  const { tPhrase } = useI18n();
+  const sectionRef = React.useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = React.useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
   const [isAutoRotating, setIsAutoRotating] = React.useState<boolean>(true);
@@ -251,21 +254,28 @@ export function InteractiveServiceStack3D() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Single managed 3-second round-robin timer; stops on manual selection
+  // Single managed 4.5-second round-robin timer; pauses on manual selection
   React.useEffect(() => {
     if (!isAutoRotating || prefersReducedMotion) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalServices);
-    }, 3000);
+    }, 4500);
     return () => clearInterval(timer);
   }, [totalServices, isAutoRotating, prefersReducedMotion]);
 
+  // Resume automatic rotation when clicking outside the Services interactive section
+  React.useEffect(() => {
+    if (isAutoRotating) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (sectionRef.current && !sectionRef.current.contains(event.target as Node)) {
+        setIsAutoRotating(true);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [isAutoRotating]);
+
   const handleSelect = (idx: number) => {
-    if (idx === activeIndex && !isAutoRotating) {
-      // Clicking the already-selected service again explicitly resumes auto-rotation
-      setIsAutoRotating(true);
-      return;
-    }
     setActiveIndex(idx);
     setIsAutoRotating(false);
   };
@@ -282,6 +292,7 @@ export function InteractiveServiceStack3D() {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="what-we-do-heading"
       className="relative w-full py-3 sm:py-4 lg:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
     >
@@ -301,7 +312,7 @@ export function InteractiveServiceStack3D() {
           <div className="inline-flex items-center gap-3 mb-1.5">
             <span className="hidden sm:inline-block w-10 h-[1px] bg-[#f15e1c]/40" />
             <span className="px-4 py-1 rounded-full bg-[#f7d7b0]/45 border border-[#f15e1c]/20 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1b2823] dark:text-[#ffffff]">
-              OUR SERVICES
+              {tPhrase("OUR SERVICES")}
             </span>
             <span className="hidden sm:inline-block w-10 h-[1px] bg-[#f15e1c]/40" />
           </div>
@@ -310,12 +321,12 @@ export function InteractiveServiceStack3D() {
             id="what-we-do-heading"
             className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] tracking-tight text-[#16221d] dark:text-[#ffffff] leading-[1.1] lg:whitespace-nowrap"
           >
-            The Expertise Behind{" "}
-            <span className="text-[#f15e1c]">Your Next Move.</span>
+            {tPhrase("The Expertise Behind")}{" "}
+            <span className="text-[#f15e1c]">{tPhrase("Your Next Move.")}</span>
           </h2>
 
           <p className="mt-1.5 text-sm sm:text-base text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-snug lg:whitespace-nowrap">
-            We help businesses build, scale and transform with technology, strategy and creative expertise.
+            {tPhrase("We help businesses build, scale and transform with technology, strategy and creative expertise.")}
           </p>
         </div>
 
@@ -469,7 +480,7 @@ export function InteractiveServiceStack3D() {
 
             {/* Central 3D Globe */}
             <div className="relative z-10 lg:ml-6 xl:ml-8 flex items-center justify-center">
-              <ServicesGlobe3D />
+              <ServicesGlobe3D isPaused={!isAutoRotating} />
             </div>
           </div>
 
@@ -518,7 +529,7 @@ export function InteractiveServiceStack3D() {
                         href={activeService.href}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f15e1c] hover:bg-[#d94e10] text-[#ffffff] text-xs sm:text-sm font-semibold shadow-sm transition-colors duration-200"
                       >
-                        <span>Explore Service</span>
+                        <span>{tPhrase("Explore Service")}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
 
@@ -526,7 +537,7 @@ export function InteractiveServiceStack3D() {
                         href="/contact"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#1b2823]/20 dark:border-[#ffffff]/25 hover:border-[#f15e1c] text-[#1b2823] dark:text-[#ffffff] hover:text-[#f15e1c] text-xs sm:text-sm font-semibold transition-colors duration-200"
                       >
-                        <span>Book a Consultation</span>
+                        <span>{tPhrase("Book a Consultation")}</span>
                       </Link>
                     </div>
                   </div>

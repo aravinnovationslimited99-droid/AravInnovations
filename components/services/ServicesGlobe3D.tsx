@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 interface ServicesGlobe3DProps {
   className?: string;
   activeIndex?: number;
+  isPaused?: boolean;
 }
 
 interface GlobeNode {
@@ -55,9 +56,15 @@ function degToRad(deg: number): number {
 
 export const ServicesGlobe3D = React.memo(function ServicesGlobe3D({
   className,
+  isPaused = false,
 }: ServicesGlobe3DProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
+  const isPausedRef = React.useRef(isPaused);
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
+
+  React.useEffect(() => {
+    isPausedRef.current = isPaused;
+  }, [isPaused]);
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -111,7 +118,7 @@ export const ServicesGlobe3D = React.memo(function ServicesGlobe3D({
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && !isPausedRef.current) {
         rotation += dt * 0.22;
       }
 

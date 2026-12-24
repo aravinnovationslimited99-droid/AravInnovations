@@ -8,6 +8,7 @@ import { CinematicBrandIntro } from "./CinematicBrandIntro";
 import { HeroServicesOrbit3D } from "./HeroServicesOrbit3D";
 import { HeroFluidWaves } from "./HeroFluidWaves";
 import { ArrowRight, Rocket, TrendingUp, Layers } from "lucide-react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const lineVariants: Variants = {
   hidden: { y: "110%", opacity: 0 },
@@ -36,6 +37,7 @@ const fadeUpVariants: Variants = {
 };
 
 export function Hero() {
+  const { tPhrase } = useI18n();
   const [introPopped, setIntroPopped] = React.useState<boolean>(false);
 
   const handleIntroComplete = React.useCallback(() => {
@@ -78,7 +80,7 @@ export function Hero() {
                   variants={lineVariants}
                   className="block whitespace-nowrap"
                 >
-                  Turning Business
+                  {tPhrase("Turning Business")}
                 </motion.span>
               </span>
               <span className="block overflow-hidden py-0.5">
@@ -89,7 +91,7 @@ export function Hero() {
                   variants={lineVariants}
                   className="block whitespace-nowrap"
                 >
-                  Goals into Real
+                  {tPhrase("Goals into Real")}
                 </motion.span>
               </span>
               <span className="block overflow-hidden py-0.5">
@@ -100,7 +102,7 @@ export function Hero() {
                   variants={lineVariants}
                   className="block text-[#f15e1c] whitespace-nowrap"
                 >
-                  Digital Impact.
+                  {tPhrase("Digital Impact.")}
                 </motion.span>
               </span>
             </h1>
@@ -112,7 +114,7 @@ export function Hero() {
               variants={fadeUpVariants}
               className="text-left text-base sm:text-lg lg:text-[20px] xl:text-[21px] text-[#4a5c55] dark:text-[#d3eee4] max-w-[620px] leading-[1.5] mb-8"
             >
-              We build, scale and modernize businesses with technology, AI and digital solutions.
+              {tPhrase("We build, scale and modernize businesses with technology, AI and digital solutions.")}
             </motion.p>
 
             {/* CTAs */}
@@ -132,7 +134,7 @@ export function Hero() {
                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                   }
                 >
-                  Talk to Our Experts
+                  {tPhrase("Talk to Our Experts")}
                 </Button>
               </Link>
 
@@ -140,7 +142,7 @@ export function Hero() {
                 href="/services"
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold bg-white/95 dark:bg-[#1b2823]/90 border-[1.5px] border-[#f15e1c]/50 text-[#16221d] dark:text-[#ffffff] hover:bg-[#fef3eb] hover:text-[#f15e1c] hover:border-[#f15e1c] dark:hover:bg-[#f15e1c]/15 dark:hover:text-[#ffffff] shadow-xs transition-all duration-200 hover:-translate-y-0.5 min-h-[52px]"
               >
-                Explore Our Services
+                {tPhrase("Explore Our Services")}
               </Link>
             </motion.div>
 
@@ -156,10 +158,10 @@ export function Hero() {
                 <Rocket className="w-8 h-8 text-[#f15e1c] shrink-0" />
                 <div className="text-left">
                   <span className="block text-base sm:text-lg font-extrabold text-[#16221d] dark:text-[#ffffff] leading-tight">
-                    Build
+                    {tPhrase("Build")}
                   </span>
                   <span className="block text-xs sm:text-[13px] font-medium text-[#4a5c55] dark:text-[#d3eee4]">
-                    Modern Solutions
+                    {tPhrase("Modern Solutions")}
                   </span>
                 </div>
               </div>
@@ -168,10 +170,10 @@ export function Hero() {
                 <TrendingUp className="w-8 h-8 text-[#f15e1c] shrink-0" />
                 <div className="text-left">
                   <span className="block text-base sm:text-lg font-extrabold text-[#16221d] dark:text-[#ffffff] leading-tight">
-                    Grow
+                    {tPhrase("Grow")}
                   </span>
                   <span className="block text-xs sm:text-[13px] font-medium text-[#4a5c55] dark:text-[#d3eee4]">
-                    Business Value
+                    {tPhrase("Business Value")}
                   </span>
                 </div>
               </div>
@@ -180,10 +182,10 @@ export function Hero() {
                 <Layers className="w-8 h-8 text-[#f15e1c] shrink-0" />
                 <div className="text-left">
                   <span className="block text-base sm:text-lg font-extrabold text-[#16221d] dark:text-[#ffffff] leading-tight">
-                    Scale
+                    {tPhrase("Scale")}
                   </span>
                   <span className="block text-xs sm:text-[13px] font-medium text-[#4a5c55] dark:text-[#d3eee4]">
-                    with Technology
+                    {tPhrase("with Technology")}
                   </span>
                 </div>
               </div>

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface ServiceOrbitCard {
   label: string;
@@ -150,11 +151,12 @@ const SERVICE_CARDS: ServiceOrbitCard[] = [
 const NODE_ANGLES = [-67.5, -22.5, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5];
 
 export function HeroServicesOrbit3D({ className }: { className?: string }) {
+  const { tPhrase } = useI18n();
   return (
     <div
       className={cn(
         "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-hidden sm:overflow-visible",
-        "w-[290px] h-[290px] xs:w-[320px] xs:h-[320px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
+        "w-[320px] h-[320px] xs:w-[356px] xs:h-[356px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
         className
       )}
       aria-hidden="true"
@@ -162,11 +164,11 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       {/* Subtle Concentric Depth Rings */}
       <div className="absolute inset-0 rounded-full bg-radial from-[#F7D7B0]/30 via-[#F7D7B0]/10 to-transparent" />
       <div className="absolute inset-[4%] rounded-full border border-[#F7D7B0]/45" />
-      <div className="absolute inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
-      <div className="absolute inset-[25%] rounded-full border border-[#F7D7B0]/70" />
+      <div className="absolute inset-[18%] sm:inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
+      <div className="absolute inset-[27%] sm:inset-[25%] rounded-full border border-[#F7D7B0]/70" />
 
       {/* Rotating Orbit Track with 8 Nodes & 8 Upright Horizontal Service Cards */}
-      <div className="absolute inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
+      <div className="absolute inset-[18%] sm:inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
         {/* Small Glowing Orange Nodes between cards */}
         {NODE_ANGLES.map((deg) => {
           const rad = (deg * Math.PI) / 180;
@@ -203,13 +205,13 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
             >
               {/* Counter-rotation keeps card & text upright at all times */}
               <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
-                <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[108px] h-[46px] xs:w-[116px] xs:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[108px] h-[46px] xs:w-[116px] xs:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
                   <div className="w-6 h-6 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
                     {card.illustration}
                   </div>
                   <span className="h-5 sm:h-7 w-[1px] bg-[#F7D7B0]/80 shrink-0" aria-hidden="true" />
-                  <span className="text-[8px] xs:text-[8.5px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
-                    {card.label}
+                  <span className="text-[8.5px] xs:text-[9px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
+                    {tPhrase(card.label)}
                   </span>
                 </div>
               </div>
@@ -219,7 +221,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       </div>
 
       {/* Stationary Central Official Arav Innovations Logo Hub */}
-      <div className="relative z-10 w-[104px] h-[104px] xs:w-[116px] xs:h-[116px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-3.5 sm:p-6">
+      <div className="relative z-10 w-[116px] h-[116px] xs:w-[128px] xs:h-[128px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-3.5 sm:p-6">
         <div className="relative w-full h-full">
           <Image
             src="/logos/arav-logo.png"

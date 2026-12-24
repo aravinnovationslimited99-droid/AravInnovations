@@ -153,8 +153,8 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-visible",
-        "w-[310px] h-[310px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
+        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-hidden sm:overflow-visible",
+        "w-[290px] h-[290px] xs:w-[320px] xs:h-[320px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
         className
       )}
       aria-hidden="true"
@@ -203,10 +203,12 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
             >
               {/* Counter-rotation keeps card & text upright at all times */}
               <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
-                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[132px] h-[54px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
-                  {card.illustration}
-                  <span className="h-7 w-[1px] bg-[#F7D7B0]/80 shrink-0" aria-hidden="true" />
-                  <span className="text-[9px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[108px] h-[46px] xs:w-[116px] xs:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
+                  <div className="w-6 h-6 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+                    {card.illustration}
+                  </div>
+                  <span className="h-5 sm:h-7 w-[1px] bg-[#F7D7B0]/80 shrink-0" aria-hidden="true" />
+                  <span className="text-[8px] xs:text-[8.5px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
                     {card.label}
                   </span>
                 </div>
@@ -217,7 +219,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       </div>
 
       {/* Stationary Central Official Arav Innovations Logo Hub */}
-      <div className="relative z-10 w-[132px] h-[132px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-5 sm:p-6">
+      <div className="relative z-10 w-[104px] h-[104px] xs:w-[116px] xs:h-[116px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-3.5 sm:p-6">
         <div className="relative w-full h-full">
           <Image
             src="/logos/arav-logo.png"

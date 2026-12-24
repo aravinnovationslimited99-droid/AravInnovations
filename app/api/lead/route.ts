@@ -67,7 +67,14 @@ export async function POST(request: Request) {
     const name = sanitizeString(rawBody.name || rawBody.fullName || rawBody.userName || "Website Inquiry");
     const company = sanitizeString(rawBody.company || rawBody.companyName || rawBody.organization || "Independent / Enterprise");
     const email = sanitizeString(rawBody.email || rawBody.workEmail).toLowerCase();
-    const phone = sanitizeString(rawBody.phone || rawBody.phoneNumber || rawBody.whatsapp || "N/A");
+    const source = rawBody.source ? sanitizeString(rawBody.source) : "website_form";
+    const phoneRaw = sanitizeString(rawBody.phone || rawBody.phoneNumber || rawBody.whatsapp);
+    const phone =
+      phoneRaw && phoneRaw.toUpperCase() !== "N/A"
+        ? phoneRaw
+        : source === "chatbot"
+        ? "Not provided"
+        : "N/A";
     const service = sanitizeString(rawBody.service || rawBody.serviceRequired || rawBody.productName || "IT Strategy & Implementation");
     const requirementRaw = sanitizeString(rawBody.requirement || rawBody.message || rawBody.details || rawBody.description);
     const timeline = sanitizeString(rawBody.timeline || rawBody.estimatedTimeline || "1 - 3 Months");
@@ -80,7 +87,6 @@ export async function POST(request: Request) {
           text: sanitizeString(c.text),
         }))
       : undefined;
-    const source = rawBody.source ? sanitizeString(rawBody.source) : "website_form";
 
     // Ensure requirement has min 10 chars as per schema
     const requirement = requirementRaw.length >= 10 

@@ -598,6 +598,12 @@ export function ChatbotWidget() {
           speakMessage(confirmMsg.id, confirmMsg.text);
         }
       } else {
+        const fieldError =
+          Array.isArray(data?.errors) && data.errors.length > 0
+            ? data.errors.map((e: { message?: string }) => e.message).filter(Boolean).join(" ")
+            : "";
+        const serverMessage =
+          fieldError || (typeof data?.message === "string" ? data.message : "");
         const errorText =
           locale === "hi"
             ? "हम अभी आपकी पूछताछ प्रस्तुत नहीं कर सके। कृपया पुनः प्रयास करें।"
@@ -605,7 +611,7 @@ export function ChatbotWidget() {
             ? "Wir konnten Ihre Anfrage derzeit nicht übermitteln. Bitte versuchen Sie es erneut."
             : locale === "ar"
             ? "لم نتمكن من تقديم استفسارك الآن. يرجى المحاولة مرة أخرى."
-            : "We couldn't submit your inquiry right now. Please try again.";
+            : serverMessage || "We couldn't submit your inquiry right now. Please try again.";
 
         const errorMsg: ChatMessage = {
           id: `bot-error-${Date.now()}`,

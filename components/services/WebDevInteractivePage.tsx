@@ -44,6 +44,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Service } from "@/data/services";
+import { getWebDevPageCopy } from "@/data/localized-webdev-page";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { BlogPost } from "@/data/insights";
 import { wordpressPostsData } from "@/data/wordpress-posts";
@@ -345,7 +346,8 @@ const internalServices = [
 ];
 
 export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps) {
-  const { tPhrase } = useI18n();
+  const { locale, tPhrase } = useI18n();
+  const copy = React.useMemo(() => getWebDevPageCopy(locale), [locale]);
   const [activeFlowIdx, setActiveFlowIdx] = React.useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = React.useState<number | null>(0);
 
@@ -356,7 +358,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
     return wordpressPostsData.slice(0, 3);
   }, [relatedPosts]);
 
-  const activeFlowStage = architectureFlowStages[activeFlowIdx];
+  const activeFlowStage = copy.architectureFlow.stages[activeFlowIdx];
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] dark:bg-[#16221d] text-[#3A2E27] dark:text-[#FAF5EE] transition-colors duration-300 overflow-x-hidden selection:bg-[#f15e1c]/20 selection:text-[#f15e1c] relative">
@@ -437,7 +439,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                       rightIcon={<ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1.5" />}
                       className="shadow-md shadow-[#f15e1c]/20 hover:-translate-y-0.5 transition-all duration-300"
                     >
-                      Build Digital Product
+                      {copy.hero.ctaPrimary}
                     </Button3D>
                   </MagneticButton>
                 </Link>
@@ -445,7 +447,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                 <Link href="#capabilities">
                   <MagneticButton>
                     <Button3D variant="outline" size="md" className="hover:-translate-y-0.5 transition-all duration-300">
-                      Explore Capabilities
+                      {copy.hero.ctaSecondary}
                     </Button3D>
                   </MagneticButton>
                 </Link>
@@ -453,7 +455,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
 
               <AnimatedSection delay={0.18} className="pt-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  {keywordTags.map((tag, i) => (
+                  {copy.hero.keywordTags.map((tag, i) => (
                     <motion.span
                       key={i}
                       whileHover={{ scale: 1.04, y: -1 }}
@@ -499,26 +501,26 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             <div className="lg:col-span-7 space-y-4 text-left">
               <AnimatedSection delay={0.12} className="space-y-2">
                 <Badge variant="secondary" size="md">
-                  DIGITAL PRODUCT ENGINEERING
+                  {copy.visualBreak.badge}
                 </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
-                  From User Journey to Business-Critical Application
+                  {copy.visualBreak.heading}
                 </h2>
                 <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-relaxed">
-                  Your digital product is the operational backbone your customers use and your team relies on. We unify frontend experience, backend microservices, database architecture, and deployment pipelines into a single development lifecycle.
+                  {copy.visualBreak.description}
                 </p>
               </AnimatedSection>
 
               <AnimatedSection delay={0.16}>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  {experienceAreas.map((area) => (
+                  {copy.visualBreak.experienceAreas.map((area, idx) => (
                     <motion.div
                       key={area.num}
                       whileHover={{ y: -2 }}
                       className="p-3 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] hover:border-[#f15e1c]/40 space-y-1 transition-all duration-200 cursor-default group"
                     >
                       <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-[#f15e1c]">
-                        {area.icon}
+                        {experienceAreas[idx]?.icon}
                         <span>{area.title}</span>
                       </div>
                       <p className="text-[11px] text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-normal">
@@ -543,24 +545,24 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
               <Badge variant="secondary" size="md">
-                ENGINEERING SCOPE
+                {copy.capabilities.badge}
               </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                Product Engineering Capabilities
+                {copy.capabilities.heading}
               </h2>
               <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-normal">
-                End-to-end development services for web platforms, multi-tenant SaaS products, native/cross-platform mobile apps, and integration infrastructure.
+                {copy.capabilities.description}
               </p>
             </div>
           </AnimatedSection>
 
           <ProductBlueprintDiagram
-            items={productCapabilities.map((cap) => ({
+            items={copy.capabilities.items.map((cap, idx) => ({
               num: cap.num,
               title: cap.title,
               badge: cap.techLayer,
               description: cap.description,
-              icon: cap.icon,
+              icon: productCapabilities[idx]?.icon,
             }))}
           />
         </div>
@@ -575,13 +577,13 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <Badge variant="secondary" size="md">
-                CONNECTED ARCHITECTURE
+                {copy.architectureFlow.badge}
               </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
-                8-Stage Product Architecture Lifecycle
+                {copy.architectureFlow.heading}
               </h2>
               <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                Select any stage below to explore how discovery, design, frontend, application logic, data, integrations, and deployment link together.
+                {copy.architectureFlow.description}
               </p>
             </div>
           </AnimatedSection>
@@ -590,7 +592,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             <div className="rounded-2xl sm:rounded-3xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-lg p-4 sm:p-6 lg:p-8 space-y-6">
               
               <div className="grid grid-cols-2 xs:grid-cols-4 lg:grid-cols-8 gap-2 relative">
-                {architectureFlowStages.map((stg, idx) => {
+                {copy.architectureFlow.stages.map((stg, idx) => {
                   const isSelected = activeFlowIdx === idx;
                   return (
                     <button
@@ -624,7 +626,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                 >
                   <div className="lg:col-span-7 space-y-3 text-left">
                     <span className="text-xs font-mono font-bold text-[#f15e1c] uppercase tracking-wider block">
-                      STAGE {activeFlowStage.num} &bull; {activeFlowStage.title}
+                      {copy.architectureFlow.stageLabel} {activeFlowStage.num} &bull; {activeFlowStage.title}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
                       {activeFlowStage.subtitle}
@@ -636,7 +638,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
 
                   <div className="lg:col-span-5 space-y-2.5 text-left border-t lg:border-t-0 lg:border-l border-[#f7d7b0]/60 dark:border-[#1a1a1a] pt-4 lg:pt-0 lg:pl-6">
                     <span className="text-xs font-mono font-bold uppercase text-[#2e936f] block">
-                      Key Deliverables:
+                      {copy.architectureFlow.deliverablesLabel}
                     </span>
                     <div className="space-y-2">
                       {activeFlowStage.deliverables.map((item, i) => (
@@ -663,10 +665,10 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <TechnologyArchitectureSection>
         <div className="pt-6 border-t border-[#f7d7b0]/50 dark:border-[#2e936f]/20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {engineeringPillars.map((plr, idx) => (
+            {copy.pillars.map((plr, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-white dark:bg-[#1B2823] border border-[#f7d7b0] dark:border-[#2E936F]/25 flex items-start gap-3">
                 <div className="p-2 rounded-lg bg-[#fefaf5] dark:bg-[#16221D] border border-[#f7d7b0] dark:border-[#2E936F]/25 shrink-0">
-                  {plr.icon}
+                  {engineeringPillars[idx]?.icon}
                 </div>
                 <div>
                   <h4 className="text-sm font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">{plr.title}</h4>
@@ -687,25 +689,25 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <Badge variant="secondary" size="md">
-                ENGAGEMENT MODELS
+                {copy.engagement.badge}
               </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                Flexible Product Delivery Models
+                {copy.engagement.heading}
               </h2>
               <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                Choose how we collaborate: from end-to-end product builds to legacy application modernization or dedicated developer squads.
+                {copy.engagement.description}
               </p>
             </div>
           </AnimatedSection>
 
           <InteractiveDetailPanel
-            items={engagementModels.map((model) => ({
+            items={copy.engagement.models.map((model, idx) => ({
               title: model.title,
               subtitle: model.subtitle,
               badge: model.title,
               description: model.description,
               tags: model.bestFor,
-              icon: model.icon,
+              icon: engagementModels[idx]?.icon,
             }))}
           />
         </div>
@@ -726,17 +728,17 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
               <div className="space-y-2 text-left">
                 <Badge variant="secondary" size="md">
-                  PRODUCT INSIGHTS
+                  {copy.insights.badge}
                 </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                  Web Engineering &amp; SaaS Insights
+                  {copy.insights.heading}
                 </h2>
               </div>
               <Link
                 href="/insights"
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#f15e1c] hover:underline shrink-0 group"
               >
-                <span>Explore All Insights</span>
+                <span>{copy.insights.exploreAll}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
               </Link>
             </div>
@@ -771,7 +773,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                       href={`/insights/${post.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#f15e1c] group-hover:underline"
                     >
-                      <span>Read Article</span>
+                      <span>{copy.insights.readArticle}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </Link>
                   </div>
@@ -785,7 +787,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* CEO LEADERSHIP */}
-      <CEOLeadershipSection serviceContext="His perspective shapes software architecture that supports long-term growth." />
+      <CEOLeadershipSection serviceContext={copy.ceoContext} />
 
       <SystemScanTransition />
 
@@ -796,16 +798,16 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
           <AnimatedSection>
             <div className="text-center space-y-3">
               <Badge variant="secondary" size="md">
-                QUESTIONS &amp; ANSWERS
+                {copy.faq.badge}
               </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                Frequently Asked Questions
+                {copy.faq.heading}
               </h2>
             </div>
           </AnimatedSection>
 
           <div className="space-y-3">
-            {faqList.map((faq, idx) => {
+            {copy.faq.items.map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
                 <AnimatedSection key={idx} delay={idx * 0.04}>
@@ -855,16 +857,16 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
           <AnimatedSection>
             <div className="space-y-1.5">
               <span className="text-xs font-mono font-bold text-[#f15e1c] uppercase tracking-wider block">
-                ARAV SERVICE ECOSYSTEM
+                {copy.ecosystem.eyebrow}
               </span>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight">
-                Connected Enterprise Services
+                {copy.ecosystem.heading}
               </h3>
             </div>
           </AnimatedSection>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {internalServices.map((item, idx) => (
+            {copy.ecosystem.services.map((item, idx) => (
               <AnimatedSection key={idx} delay={idx * 0.04}>
                 <Link
                   href={item.href}
@@ -872,7 +874,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                 >
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] group-hover:scale-105 transition-all shrink-0">
-                      {item.icon}
+                      {internalServices[idx]?.icon}
                     </div>
                     <span className="text-xs sm:text-sm font-bold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors leading-snug">
                       {item.name}
@@ -895,15 +897,15 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             <div className="relative z-10 max-w-3xl mx-auto space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/40 text-xs font-mono font-bold text-white">
                 <Sparkles className="w-3.5 h-3.5 text-[#ffec69]" />
-                <span>BUILD YOUR DIGITAL PRODUCT WITH ARAV</span>
+                <span>{copy.finalCta.badge}</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
-                Turn Your Product Architecture Into Reality
+                {copy.finalCta.heading}
               </h2>
 
               <p className="text-xs sm:text-sm font-medium text-white/90 leading-relaxed max-w-2xl mx-auto">
-                Discuss your application requirements, technical stack options, and product roadmap with our engineering leads.
+                {copy.finalCta.description}
               </p>
             </div>
 
@@ -916,7 +918,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                     rightIcon={<ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1.5" />}
                     className="w-full sm:w-auto justify-center bg-white text-[#f15e1c] hover:bg-[#f7d7b0] hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    Build My Product
+                    {copy.finalCta.primaryBtn}
                   </Button3D>
                 </MagneticButton>
               </Link>
@@ -924,22 +926,18 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
               <Link href="/services">
                 <MagneticButton>
                   <Button3D variant="outline" size="md" className="w-full sm:w-auto justify-center text-white border-white/60 hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300">
-                    Explore Services
+                    {copy.finalCta.secondaryBtn}
                   </Button3D>
                 </MagneticButton>
               </Link>
             </div>
 
             <div className="relative z-10 pt-4 border-t border-white/20 flex flex-wrap items-center justify-center gap-4 text-xs text-white/90 font-medium">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#ffec69]" /> 100% Source Code &amp; IP Ownership
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#ffec69]" /> Full-Stack Engineering &amp; CI/CD Pipelines
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#ffec69]" /> Strategy &amp; Engineering Teams in Gurgaon &amp; Dubai
-              </span>
+              {copy.finalCta.trustItems.map((item, i) => (
+                <span key={i} className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#ffec69]" /> {item}
+                </span>
+              ))}
             </div>
           </div>
         </AnimatedSection>

@@ -206,9 +206,55 @@ export function Footer() {
       <div className="w-full h-px bg-gradient-to-r from-transparent via-[#f15e1c]/40 to-transparent mb-3 sm:mb-6" />
 
       {/* Static Enterprise Footer Panel */}
-      <footer className="w-full relative bg-gradient-to-b from-[#d84a0d] via-[#f15e1c] to-[#b83e0a] text-white pt-6 sm:pt-10 pb-6 sm:pb-8 overflow-hidden select-none rounded-t-[2rem] sm:rounded-t-[3rem] shadow-[0_-20px_50px_rgba(241,94,28,0.25)] border-t border-white/30">
-        {/* Static Ambient Atmospheric Background (Zero JS, Zero Animation, Zero Scroll Lag) */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none bg-gradient-to-b from-[#d84a0d]/20 via-transparent to-[#b83e0a]/40" />
+      <footer className="w-full relative text-white pt-6 sm:pt-10 pb-6 sm:pb-8 overflow-hidden select-none rounded-t-[2rem] sm:rounded-t-[3rem] shadow-[0_-16px_42px_rgba(241,94,28,0.18)] border-t border-white/40 bg-[#e65a1b]">
+        {/* Smooth Animated Orange & White Gradient Background (z-0, behind all text at z-10) */}
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-0 select-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(135deg, #d84a0d 0%, #f15e1c 28%, #f58a58 52%, #f9c8b0 72%, #f15e1c 90%, #d84a0d 100%)",
+            backgroundSize: "260% 260%",
+          }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                }
+          }
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        />
+        {/* Subtle Animated White Ambient Highlights */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 80% 60% at 88% 100%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0) 75%)",
+            }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-white/[0.07] blur-3xl"
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : { x: [0, 32, 0], y: [0, 16, 0], scale: [1, 1.04, 1] }
+            }
+            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute -bottom-28 -right-20 w-[30rem] h-[30rem] rounded-full bg-[#ffec69]/[0.06] blur-3xl"
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : { x: [0, -28, 0], y: [0, -14, 0], scale: [1, 1.03, 1] }
+            }
+            transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
 
         {/* Main Centered Content Container (STATIC & STABLE Z-10) */}
         <div className="max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 space-y-8 sm:space-y-12">
@@ -220,7 +266,7 @@ export function Footer() {
             <BorderDrawWrapper
               roundedClass="rounded-2xl"
               rx={16}
-              className="p-5 sm:p-8 bg-gradient-to-r from-white/20 via-white/15 to-white/20 border border-white/40 shadow-2xl backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 relative overflow-hidden text-white"
+              className="p-5 sm:p-8 bg-gradient-to-r from-white/25 via-white/15 to-white/20 border border-white/45 shadow-lg backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 relative overflow-hidden text-white"
             >
               {/* Soft Ambient Inner Glow */}
               <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />

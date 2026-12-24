@@ -666,7 +666,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 01 — HERO SECTION (OPTIMIZED COMPOSITION & SPACING)
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 lg:py-16 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-center">
+      <section className="relative py-6 sm:py-8 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-center">
         
         {/* Full-Bleed IT Strategy & Implementation Background Video */}
         <ITStrategyHeroBackgroundVideo />
@@ -896,7 +896,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 05 — CORE CAPABILITIES (WHAT WE HELP YOU SOLVE)
           ========================================================================= */}
-      <section id="capabilities" className="relative py-12 sm:py-14 lg:py-16 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none overflow-hidden">
+      <section id="capabilities" className="relative py-6 sm:py-8 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none overflow-hidden">
         
         {/* Subtle Ambient Background Network Circuit Traces matching Image 2 */}
         <div className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 overflow-hidden">

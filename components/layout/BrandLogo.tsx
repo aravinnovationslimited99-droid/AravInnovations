@@ -51,12 +51,12 @@ export function BrandLogo({ className, variant = "header" }: BrandLogoProps) {
       )}
       aria-label="Arav Innovations - Technology & Digital Transformation"
     >
-      <div className="relative flex items-center w-36 xs:w-44 sm:w-52 md:w-56 h-9 xs:h-10 sm:h-12 md:h-14">
+      <div className="relative flex items-center w-44 xs:w-48 sm:w-52 md:w-56 h-12 xs:h-13 sm:h-12 md:h-14">
         <Image
           src="/logos/arav-logo.png"
           alt="Arav Innovations Logo"
           fill
-          sizes="(max-width: 640px) 160px, 224px"
+          sizes="(max-width: 640px) 192px, 224px"
           className="object-contain object-left"
           priority
         />

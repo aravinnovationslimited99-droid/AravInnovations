@@ -49,7 +49,7 @@ export const siteOrganizationSchema = {
       sameAs: [
         "https://www.linkedin.com/company/aravinnovations/",
         "https://www.instagram.com/aravinnovations",
-        "https://www.facebook.com/people/Arav-Innovations/61566419637071/",
+        "https://www.facebook.com/profile.php?id=61566419637071",
         "https://api.whatsapp.com/send?phone=971521555792",
         "https://x.com/AravInnovations",
         "https://www.youtube.com/@AravInnovations",

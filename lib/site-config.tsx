@@ -328,10 +328,10 @@ export const defaultConfig: SiteConfig = {
   supportEmail: "Info@aravinnovations.com",
   linkedinUrl: "https://www.linkedin.com/company/aravinnovations/",
   instagramUrl: "https://www.instagram.com/aravinnovations",
-  facebookUrl: "https://facebook.com",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61566419637071",
   whatsappUrl: "https://wa.me/919650625777",
   twitterUrl: "https://twitter.com",
-  youtubeUrl: "https://youtube.com",
+  youtubeUrl: "https://www.youtube.com/@AravInnovations",
   serviceStates: {
     "it-strategy-implementation": true,
     "digital-marketing-brand-development": true,

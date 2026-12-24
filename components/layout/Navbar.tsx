@@ -201,7 +201,7 @@ export function Navbar() {
           shadowClass
         )}
       >
-        <div className="w-full max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="w-full max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="shrink-0">
@@ -297,7 +297,7 @@ export function Navbar() {
               <Link
                 href="/products"
                 className={cn(
-                  "relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors group",
+                  "relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors group whitespace-nowrap",
                   isActive("/products")
                     ? "text-[#f15e1c] font-semibold"
                     : "text-[#3A2E27] dark:text-[#FAF5EE] hover:text-[#f15e1c] dark:hover:text-[#f15e1c] hover:bg-[#FCE3D3]/40 dark:hover:bg-[#161616]"
@@ -309,7 +309,39 @@ export function Navbar() {
                 </span>
               </Link>
 
-              {/* 3. Partner With Us Dropdown */}
+              {/* 3. Join Our Team (Careers) */}
+              <Link
+                href="/careers"
+                className={cn(
+                  "relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors group whitespace-nowrap",
+                  isActive("/careers")
+                    ? "text-[#f15e1c] font-semibold"
+                    : "text-[#3A2E27] dark:text-[#FAF5EE] hover:text-[#f15e1c] dark:hover:text-[#f15e1c] hover:bg-[#FCE3D3]/40 dark:hover:bg-[#161616]"
+                )}
+              >
+                <span className="relative py-0.5">
+                  Join Our Team
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
+                </span>
+              </Link>
+
+              {/* 4. Industry Solutions */}
+              <Link
+                href="/industries"
+                className={cn(
+                  "relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors group whitespace-nowrap",
+                  isActive("/industries")
+                    ? "text-[#f15e1c] font-semibold"
+                    : "text-[#3A2E27] dark:text-[#FAF5EE] hover:text-[#f15e1c] dark:hover:text-[#f15e1c] hover:bg-[#FCE3D3]/40 dark:hover:bg-[#161616]"
+                )}
+              >
+                <span className="relative py-0.5">
+                  Industry Solutions
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-0.5 bg-[#f15e1c] transition-all duration-300 ease-out rounded-full" />
+                </span>
+              </Link>
+
+              {/* 5. Partner With Us Dropdown */}
               <div
                 className="relative"
                 onMouseEnter={() => setActiveDropdown("working-with-us")}
@@ -421,24 +453,22 @@ export function Navbar() {
             </div>
 
             {/* Mobile Header Right Bar */}
-            <div className="flex lg:hidden items-center gap-2 min-[375px]:gap-2.5 sm:gap-2">
-              <div className="hidden sm:block">
-                <LanguageSelector />
-              </div>
+            <div className="flex lg:hidden items-center gap-1 min-[390px]:gap-1.5 shrink-0">
               <Link
                 href="/contact"
-                className="sm:hidden inline-flex items-center gap-1.5 px-2.5 min-[375px]:px-3.5 h-11 rounded-full bg-[#FFFDF9] dark:bg-[#0a0a0a] border border-[#f15e1c]/80 text-[#f15e1c] text-xs min-[375px]:text-[13px] font-semibold whitespace-nowrap shadow-xs hover:bg-[#f15e1c]/5 transition-colors shrink-0"
+                className="sm:hidden inline-flex items-center gap-1 px-2 min-[390px]:px-2.5 h-9 rounded-full bg-[#f15e1c] hover:bg-[#d8480d] text-white text-[11px] font-semibold whitespace-nowrap shadow-xs transition-colors shrink-0"
                 aria-label="Connect with Arav Innovations"
               >
-                <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                <PhoneCall className="w-3 h-3 shrink-0" />
                 <span>Connect</span>
               </Link>
-              <ThemeToggle compactMobile />
+              <LanguageSelector />
+              <ThemeToggle className="min-w-[36px] min-h-[36px] w-9 h-9 px-0 sm:w-auto sm:h-auto sm:px-3 sm:py-2 rounded-full sm:rounded-2xl shrink-0" compactMobile />
               <MobileMenuButton
                 isOpen={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 ariaLabel="Toggle navigation menu"
-                className="w-11 h-11 min-[375px]:w-12 min-[375px]:h-12 rounded-2xl sm:w-11 sm:h-11 sm:rounded-xl"
+                className="min-w-[36px] min-h-[36px] w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 rounded-xl sm:w-11 sm:h-11 sm:rounded-xl shrink-0"
               />
             </div>
           </div>
@@ -536,22 +566,30 @@ export function Navbar() {
                   </AnimatePresence>
                 </div>
 
-                {/* Group 2: Industries & Products */}
+                {/* Group 2: Products, Join Our Team & Industry Solutions */}
                 <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3 space-y-2">
-                  <Link
-                    href="/industries"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
-                  >
-                    <span>Industries &amp; Vertical Solutions</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
-                  </Link>
                   <Link
                     href="/products"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
-                    <span>Products &amp; Platforms</span>
+                    <span>Products</span>
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
+                  </Link>
+                  <Link
+                    href="/careers"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                  >
+                    <span>Join Our Team</span>
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
+                  </Link>
+                  <Link
+                    href="/industries"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                  >
+                    <span>Industry Solutions</span>
                     <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
                   </Link>
                 </div>

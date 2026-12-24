@@ -182,6 +182,16 @@ export default async function InsightPostDetailPage({
           </ScrollReveal>
         </div>
 
+        {/* Source Language Notice for Non-English Locales */}
+        {locale && locale !== "en" && (
+          <div
+            role="note"
+            className="p-4 rounded-2xl bg-[#FEFAF5] dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 text-xs text-[#4a5c55] dark:text-[#d3eee4]"
+          >
+            This technical article is currently published in its original source language (English). Navigation and interface labels adapt to your selected language.
+          </div>
+        )}
+
         {/* Key Takeaways Callout Box */}
         <ScrollReveal direction="up" delay={0.15}>
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#16221d] border-2 border-[#f15e1c]/30 dark:border-[#f15e1c]/40 shadow-md space-y-4">

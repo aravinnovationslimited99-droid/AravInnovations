@@ -10,9 +10,9 @@ import {
   Star,
 } from "lucide-react";
 import {
-  streamTestimonialsData,
-  StreamTestimonial,
+  type StreamTestimonial,
 } from "@/data/testimonials";
+import { getLocalizedStreamTestimonials } from "@/data/localized-testimonials";
 import { cn } from "@/lib/utils";
 
 /**
@@ -175,7 +175,8 @@ function TestimonialStreamCard({ testimonial }: { testimonial: StreamTestimonial
  * - Preserves approved 6-color palette without arbitrary stock imagery or unverified metrics.
  */
 export function ClientTestimonialsSection() {
-  const { tPhrase } = useI18n();
+  const { locale, tPhrase } = useI18n();
+  const localizedStream = React.useMemo(() => getLocalizedStreamTestimonials(locale), [locale]);
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isManuallyPaused, setIsManuallyPaused] = React.useState<boolean>(false);
   const [scrollDirection, setScrollDirection] = React.useState<"up" | "down">("up");
@@ -325,7 +326,7 @@ export function ClientTestimonialsSection() {
               }}
             >
               {/* Set A */}
-              {streamTestimonialsData.map((testimonial) => (
+              {localizedStream.map((testimonial) => (
                 <TestimonialStreamCard
                   key={`a-${testimonial.id}`}
                   testimonial={testimonial}
@@ -333,7 +334,7 @@ export function ClientTestimonialsSection() {
               ))}
 
               {/* Set B (Identical duplicate for seamless continuous transition) */}
-              {streamTestimonialsData.map((testimonial) => (
+              {localizedStream.map((testimonial) => (
                 <TestimonialStreamCard
                   key={`b-${testimonial.id}`}
                   testimonial={testimonial}

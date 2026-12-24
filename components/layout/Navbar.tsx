@@ -33,6 +33,7 @@ import {
   Layers,
   GraduationCap,
   Building2,
+  PhoneCall,
   Phone,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -420,15 +421,24 @@ export function Navbar() {
             </div>
 
             {/* Mobile Header Right Bar */}
-            <div className="flex lg:hidden items-center gap-2.5 sm:gap-2">
+            <div className="flex lg:hidden items-center gap-2 min-[375px]:gap-2.5 sm:gap-2">
               <div className="hidden sm:block">
                 <LanguageSelector />
               </div>
-              <ThemeToggle />
+              <Link
+                href="/contact"
+                className="sm:hidden inline-flex items-center gap-1.5 px-2.5 min-[375px]:px-3.5 h-11 rounded-full bg-[#FFFDF9] dark:bg-[#0a0a0a] border border-[#f15e1c]/80 text-[#f15e1c] text-xs min-[375px]:text-[13px] font-semibold whitespace-nowrap shadow-xs hover:bg-[#f15e1c]/5 transition-colors shrink-0"
+                aria-label="Connect with Arav Innovations"
+              >
+                <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                <span>Connect</span>
+              </Link>
+              <ThemeToggle compactMobile />
               <MobileMenuButton
                 isOpen={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 ariaLabel="Toggle navigation menu"
+                className="w-11 h-11 min-[375px]:w-12 min-[375px]:h-12 rounded-2xl sm:w-11 sm:h-11 sm:rounded-xl"
               />
             </div>
           </div>

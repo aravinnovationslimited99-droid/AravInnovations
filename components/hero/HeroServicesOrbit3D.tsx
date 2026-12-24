@@ -155,8 +155,8 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-hidden sm:overflow-visible",
-        "w-[320px] h-[320px] xs:w-[356px] xs:h-[356px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
+        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-visible",
+        "w-[min(calc(100vw-8px),400px)] aspect-square sm:aspect-auto sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
         className
       )}
       aria-hidden="true"
@@ -164,11 +164,11 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       {/* Subtle Concentric Depth Rings */}
       <div className="absolute inset-0 rounded-full bg-radial from-[#F7D7B0]/30 via-[#F7D7B0]/10 to-transparent" />
       <div className="absolute inset-[4%] rounded-full border border-[#F7D7B0]/45" />
-      <div className="absolute inset-[18%] sm:inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
-      <div className="absolute inset-[27%] sm:inset-[25%] rounded-full border border-[#F7D7B0]/70" />
+      <div className="absolute inset-[15%] sm:inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
+      <div className="absolute inset-[25%] rounded-full border border-[#F7D7B0]/70" />
 
       {/* Rotating Orbit Track with 8 Nodes & 8 Upright Horizontal Service Cards */}
-      <div className="absolute inset-[18%] sm:inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
+      <div className="absolute inset-[15%] sm:inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
         {/* Small Glowing Orange Nodes between cards */}
         {NODE_ANGLES.map((deg) => {
           const rad = (deg * Math.PI) / 180;
@@ -205,7 +205,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
             >
               {/* Counter-rotation keeps card & text upright at all times */}
               <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
-                <div className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[108px] h-[46px] xs:w-[116px] xs:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[100px] min-[375px]:w-[108px] min-[414px]:w-[116px] h-[44px] min-[375px]:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
                   <div className="w-6 h-6 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
                     {card.illustration}
                   </div>
@@ -221,7 +221,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
       </div>
 
       {/* Stationary Central Official Arav Innovations Logo Hub */}
-      <div className="relative z-10 w-[116px] h-[116px] xs:w-[128px] xs:h-[128px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-3.5 sm:p-6">
+      <div className="relative z-10 w-[112px] h-[112px] min-[375px]:w-[126px] min-[375px]:h-[126px] sm:w-[178px] sm:h-[178px] lg:w-[204px] lg:h-[204px] rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FEFAF5] to-[#F7D7B0]/35 dark:from-[#1b2823] dark:to-[#16221d] border border-[#F7D7B0]/80 dark:border-[#F15E1C]/40 shadow-[0_20px_48px_-12px_rgba(241,94,28,0.2)] flex items-center justify-center p-3.5 sm:p-6">
         <div className="relative w-full h-full">
           <Image
             src="/logos/arav-logo.png"

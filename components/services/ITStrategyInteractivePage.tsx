@@ -13,6 +13,14 @@ import {
   useSpring,
 } from "framer-motion";
 import {
+  InteractiveTimelineList,
+  NumberedEditorialList,
+} from "@/components/services/ExpertiseLayouts";
+import {
+  EnterpriseTopologyDiagram,
+  OutcomeComparisonBridge,
+} from "@/components/services/ExpertiseVisualDiagrams";
+import {
   Compass,
   ArrowRight,
   Sparkles,
@@ -926,49 +934,17 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
             </p>
           </AnimatedSection>
 
-          {/* 6 Capability Cards — Compact & Naturally Proportioned (No Number Badges & Reduced Gap) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5 sm:gap-5 lg:gap-5.5 items-stretch">
-            {coreSolutions.map((card, idx) => (
-              <AnimatedSection key={card.id} delay={0.04 * idx} className="h-full">
-                <a
-                  href={card.href}
-                  className="group relative block h-full p-5 sm:p-5.5 lg:p-6 rounded-2xl sm:rounded-[20px] bg-gradient-to-br from-[#ffffff] via-[#fffdfb] to-[#fef8f2] dark:from-[#16221d] dark:via-[#182620] dark:to-[#1b2b24] border border-[#f7d7b0] dark:border-[#2a3c35] hover:border-[#f15e1c] hover:bg-gradient-to-br hover:from-[#ffe3d1] hover:via-[#ffd5bd] hover:to-[#ffc69f] dark:hover:from-[#2a1d17] dark:hover:via-[#36251e] dark:hover:to-[#422d24] dark:hover:border-[#f15e1c] shadow-xs hover:shadow-xl hover:shadow-[#f15e1c]/18 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between overflow-hidden cursor-pointer"
-                >
-                  {/* Subtle Layered Corner Curves */}
-                  <div className="absolute right-0 bottom-0 pointer-events-none transition-transform duration-400 ease-out group-hover:scale-105 group-hover:-translate-x-1 group-hover:-translate-y-1">
-                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M100 20 C70 20 20 70 20 100" stroke="#f15e1c" strokeWidth="1.2" strokeOpacity="0.14" className="group-hover:stroke-opacity-35 transition-all duration-300" />
-                      <path d="M100 40 C80 40 40 80 40 100" stroke="#f15e1c" strokeWidth="1.4" strokeOpacity="0.2" className="group-hover:stroke-opacity-45 transition-all duration-300" />
-                      <path d="M100 60 C90 60 60 90 60 100" stroke="#fab60a" strokeWidth="1.2" strokeOpacity="0.22" className="group-hover:stroke-opacity-50 transition-all duration-300" />
-                    </svg>
-                  </div>
-
-                  {/* Card Content: Title & Description (No Number Badge) */}
-                  <div className="space-y-2 text-left relative z-10">
-                    {/* Capability Title */}
-                    <h3 className="text-lg sm:text-[19px] font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#d94f13] dark:group-hover:text-[#ffec69] transition-colors duration-300 leading-snug tracking-tight">
-                      {card.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-[13px] text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-relaxed group-hover:text-[#253630] dark:group-hover:text-[#e5f5ed] transition-colors duration-300">
-                      {card.desc}
-                    </p>
-                  </div>
-
-                  {/* Bottom: Divider & Explore Capability CTA */}
-                  <div className="pt-3 mt-3.5 border-t border-[#f7d7b0]/60 dark:border-white/10 group-hover:border-[#f15e1c]/40 flex items-center justify-between text-xs font-mono font-extrabold uppercase tracking-wider text-[#f15e1c] group-hover:text-[#d94f13] dark:group-hover:text-white transition-colors duration-300 relative z-10">
-                    <span>
-                      EXPLORE CAPABILITY
-                    </span>
-                    <span className="transform transition-transform duration-300 ease-out group-hover:translate-x-1.5 text-sm font-bold">
-                      &rarr;
-                    </span>
-                  </div>
-                </a>
-              </AnimatedSection>
-            ))}
-          </div>
+          {/* 6 Capability Nodes — Connected Enterprise Topology */}
+          <EnterpriseTopologyDiagram
+            items={coreSolutions.map((card, idx) => ({
+              id: card.id,
+              num: `0${idx + 1}`,
+              title: card.title,
+              description: card.desc,
+              icon: card.icon,
+              href: card.href,
+            }))}
+          />
 
         </div>
       </section>
@@ -1162,47 +1138,9 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
             </p>
           </AnimatedSection>
 
-          {/* 5 Compact Phase Cards */}
-          <div className="max-w-5xl mx-auto space-y-3">
-            {approachSteps.map((step, idx) => (
-              <AnimatedSection key={step.num} delay={0.04 * idx}>
-                <div className="p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] hover:border-[#f15e1c] shadow-xs hover:shadow-md transition-all duration-300 space-y-2.5 text-left group">
-                  <div className="flex items-center justify-between border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] pb-2">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-black px-2.5 py-0.5 rounded-full bg-[#fce3d3] dark:bg-[#0a0a0a] text-[#f15e1c]">
-                        {step.num}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors">
-                        {step.name}
-                      </h3>
-                    </div>
-                    <span className="text-xs font-mono font-bold text-[#2e936f]">
-                      PHASE 0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-4 pt-0.5">
-                    <div className="md:col-span-6 space-y-0.5">
-                      <span className="text-[11px] font-mono font-extrabold text-[#f15e1c] uppercase block tracking-wider">
-                        WHAT WE DO:
-                      </span>
-                      <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                        {step.whatWeDo}
-                      </p>
-                    </div>
-
-                    <div className="md:col-span-6 space-y-0.5">
-                      <span className="text-[11px] font-mono font-extrabold text-[#2e936f] uppercase block tracking-wider">
-                        WHAT THE CLIENT GETS:
-                      </span>
-                      <p className="text-xs sm:text-sm text-[#1b2823] dark:text-[#ffffff] font-semibold leading-relaxed">
-                        {step.clientOutcome}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
+          {/* 5 Interactive Timeline Phases */}
+          <div className="max-w-5xl mx-auto">
+            <InteractiveTimelineList steps={approachSteps} />
           </div>
         </div>
       </section>
@@ -1316,34 +1254,14 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-[1440px] mx-auto">
-            {businessOutcomes.map((out, idx) => (
-              <AnimatedSection key={idx} delay={0.04 * idx}>
-                <TiltCard maxTilt={2} scale={1.01}>
-                  <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#16221d] border-2 border-[#f7d7b0] dark:border-[#1a1a1a] hover:border-[#f15e1c] shadow-xs hover:shadow-md transition-all duration-300 space-y-3 text-left flex flex-col justify-between group">
-                    <div className="space-y-2.5">
-                      <div className="p-2.5 rounded-xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] w-fit group-hover:scale-105 transition-transform">
-                        {out.icon}
-                      </div>
-
-                      <h3 className="text-xs font-mono font-extrabold text-[#f15e1c] uppercase tracking-wider">
-                        {out.headline}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                        {out.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-2 border-t border-[#f7d7b0]/60 dark:border-[#1a1a1a] flex items-center gap-1.5 text-xs font-mono font-bold text-[#2e936f]">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>Commercial Value</span>
-                    </div>
-                  </div>
-                </TiltCard>
-              </AnimatedSection>
-            ))}
-          </div>
+          <OutcomeComparisonBridge
+            items={businessOutcomes.map((out, idx) => ({
+              num: `0${idx + 1}`,
+              title: out.headline,
+              description: out.desc,
+              icon: out.icon,
+            }))}
+          />
         </div>
       </section>
 
@@ -1367,28 +1285,14 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-[1440px] mx-auto">
-            {targetScenarios.map((scen, idx) => (
-              <AnimatedSection key={idx} delay={0.04 * idx}>
-                <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] hover:border-[#f15e1c] shadow-xs hover:shadow-md transition-all duration-300 space-y-2.5 text-left flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
-                      {scen.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                      {scen.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-1">
-                    <span className="text-[10px] font-mono font-bold text-[#f15e1c] px-2.5 py-1 rounded-full bg-[#fce3d3] dark:bg-[#0a0a0a] inline-block">
-                      {scen.badge}
-                    </span>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <NumberedEditorialList
+            items={targetScenarios.map((scen, idx) => ({
+              num: `0${idx + 1}`,
+              title: scen.title,
+              description: scen.desc,
+              badge: scen.badge,
+            }))}
+          />
         </div>
       </section>
 

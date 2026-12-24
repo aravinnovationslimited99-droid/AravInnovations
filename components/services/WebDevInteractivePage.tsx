@@ -10,6 +10,12 @@ import {
   useInView,
 } from "framer-motion";
 import { CEOLeadershipSection } from "@/components/services/CEOLeadershipSection";
+import { QualityIndicatorsSection } from "@/components/services/QualityIndicatorsSection";
+import { TechnologyArchitectureSection } from "@/components/services/TechnologyArchitectureSection";
+import {
+  InteractiveDetailPanel,
+} from "@/components/services/ExpertiseLayouts";
+import { ProductBlueprintDiagram } from "@/components/services/ExpertiseVisualDiagrams";
 import { BlogCardImage } from "@/components/insights/BlogCardImage";
 import {
   TrendingUp,
@@ -23,13 +29,10 @@ import {
   Zap,
   Check,
   Activity,
-  Database,
   Lock,
   Cloud,
   RefreshCw,
   Eye,
-  LineChart,
-  FileCode,
   ShieldCheck,
   Search,
   Compass,
@@ -38,8 +41,6 @@ import {
   ChevronDown,
   ArrowUpRight,
   Terminal,
-  Wrench,
-  GitBranch,
   Smartphone,
 } from "lucide-react";
 import { Service } from "@/data/services";
@@ -262,44 +263,6 @@ const productCapabilities = [
   },
 ];
 
-const layeredArchitecture = [
-  {
-    layer: "01",
-    name: "Frontend Layer",
-    tech: "React / Next.js / TypeScript / Tailwind CSS",
-    desc: "Component-driven interfaces engineered for accessibility, speed, and responsive cross-device consistency.",
-    icon: <Layout className="w-5 h-5 text-[#f15e1c]" />,
-  },
-  {
-    layer: "02",
-    name: "Application Layer",
-    tech: "Node.js / Next.js Server Components / REST & GraphQL APIs",
-    desc: "Secure server-side business logic, authentication controllers, and scalable API endpoints.",
-    icon: <Code2 className="w-5 h-5 text-[#2e936f]" />,
-  },
-  {
-    layer: "03",
-    name: "Data Layer",
-    tech: "PostgreSQL / Redis / Prisma ORM",
-    desc: "Optimized relational database schemas, caching layers, and structured data queries.",
-    icon: <Database className="w-5 h-5 text-[#fab60a]" />,
-  },
-  {
-    layer: "04",
-    name: "Integration Layer",
-    tech: "REST Webhooks / GraphQL / Payment Connectors / CRM Sync",
-    desc: "Third-party service connections, asynchronous message queues, and bidirectional API synchronization.",
-    icon: <GitBranch className="w-5 h-5 text-[#2e936f]" />,
-  },
-  {
-    layer: "05",
-    name: "Cloud & Delivery",
-    tech: "AWS / Azure / Vercel / Docker / GitHub Actions",
-    desc: "Cloud infrastructure, automated build pipelines, production deployment, and monitoring.",
-    icon: <Cloud className="w-5 h-5 text-[#f15e1c]" />,
-  },
-];
-
 const engineeringPillars = [
   {
     title: "Performance",
@@ -345,16 +308,6 @@ const engagementModels = [
     bestFor: ["Dedicated Full-Stack Squads", "Feature Backlog Execution", "Technical Support"],
     icon: <Users2 className="w-5 h-5 text-[#fab60a]" />,
   },
-];
-
-const whatWeMeasureList = [
-  { title: "User Experience Quality", desc: "Intuitive user journeys, task completion efficiency, and interface usability.", icon: <Eye className="w-5 h-5 text-[#f15e1c]" /> },
-  { title: "Performance Speed", desc: "Fast client-side rendering, asset delivery, and low page load times.", icon: <Zap className="w-5 h-5 text-[#2e936f]" /> },
-  { title: "Conversion Journeys", desc: "Form completion rates, workflow velocity, and user retention.", icon: <LineChart className="w-5 h-5 text-[#fab60a]" /> },
-  { title: "Application Reliability", desc: "Uptime monitoring, error-free session completion, and platform stability.", icon: <ShieldCheck className="w-5 h-5 text-[#f15e1c]" /> },
-  { title: "Feature Utilization", desc: "User interaction with core tools, portal activity, and feature adoption.", icon: <Activity className="w-5 h-5 text-[#2e936f]" /> },
-  { title: "Codebase Maintainability", desc: "Clean component structure, automated test coverage, and documentation.", icon: <FileCode className="w-5 h-5 text-[#fab60a]" /> },
-  { title: "Operational Efficiency", desc: "Automated business workflows and reduced manual processing steps.", icon: <Wrench className="w-5 h-5 text-[#f15e1c]" /> },
 ];
 
 const faqList = [
@@ -599,33 +552,15 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-            {productCapabilities.map((cap, idx) => (
-              <AnimatedSection key={cap.num} delay={idx * 0.06} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-6 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:shadow-lg hover:border-[#f15e1c] transition-all duration-300 flex flex-col justify-between text-left group relative overflow-hidden"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-black text-[#f15e1c] px-2.5 py-0.5 rounded-md bg-[#fce3d3] dark:bg-[#161616] border border-[#f15e1c]/30">
-                        {cap.num}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors leading-snug">
-                      {cap.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                      {cap.description}
-                    </p>
-                  </div>
-
-                  <div className="h-1 w-0 group-hover:w-full bg-[#f15e1c] transition-all duration-300 rounded-full mt-4" />
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <ProductBlueprintDiagram
+            items={productCapabilities.map((cap) => ({
+              num: cap.num,
+              title: cap.title,
+              badge: cap.techLayer,
+              description: cap.description,
+              icon: cap.icon,
+            }))}
+          />
         </div>
       </section>
 
@@ -723,71 +658,23 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 5. LAYERED ARCHITECTURE & PILLARS */}
-      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
-          <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                TECHNICAL STACK
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                Modern Technology Architecture
-              </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                Clean separation of concerns across frontend, application logic, database, integrations, and cloud infrastructure.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-            {layeredArchitecture.map((lyr, idx) => (
-              <AnimatedSection key={idx} delay={idx * 0.05} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-5 sm:p-6 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#2e936f] hover:shadow-md transition-all duration-300 space-y-2.5 text-left group"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#2e936f] uppercase">
-                      LAYER {lyr.layer}
-                    </span>
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] group-hover:scale-105 transition-transform">
-                      {lyr.icon}
-                    </div>
-                  </div>
-                  <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                    {lyr.name}
-                  </h3>
-                  <p className="text-xs font-mono text-[#f15e1c] font-bold">
-                    {lyr.tech}
-                  </p>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                    {lyr.desc}
-                  </p>
-                </motion.div>
-              </AnimatedSection>
+      <TechnologyArchitectureSection>
+        <div className="pt-6 border-t border-[#f7d7b0]/50 dark:border-[#2e936f]/20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {engineeringPillars.map((plr, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-white dark:bg-[#1B2823] border border-[#f7d7b0] dark:border-[#2E936F]/25 flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-[#fefaf5] dark:bg-[#16221D] border border-[#f7d7b0] dark:border-[#2E936F]/25 shrink-0">
+                  {plr.icon}
+                </div>
+                <div>
+                  <h4 className="text-sm font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">{plr.title}</h4>
+                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-normal">{plr.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
-
-          <div className="pt-4 border-t border-[#f7d7b0]/50 dark:border-[#1a1a1a]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {engineeringPillars.map((plr, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#fefaf5] dark:bg-[#121212] border border-[#f7d7b0] shrink-0">
-                    {plr.icon}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">{plr.title}</h4>
-                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-normal">{plr.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
-      </section>
+      </TechnologyArchitectureSection>
 
       <SystemScanTransition />
 
@@ -809,98 +696,23 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {engagementModels.map((model, idx) => (
-              <AnimatedSection key={idx} delay={idx * 0.06} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-6 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#f15e1c] hover:shadow-md transition-all duration-300 flex flex-col justify-between text-left group"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a]">
-                        {model.icon}
-                      </div>
-                      <span className="text-xs font-mono font-bold text-[#f15e1c]">{model.subtitle}</span>
-                    </div>
-                    <h3 className="text-lg font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#f15e1c] transition-colors">
-                      {model.title}
-                    </h3>
-                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                      {model.description}
-                    </p>
-
-                    <div className="pt-2 space-y-2">
-                      <span className="text-[11px] font-mono font-bold uppercase text-[#2e936f] block">Best For:</span>
-                      {model.bestFor.map((item, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs font-semibold text-[#1b2823] dark:text-[#ffffff]">
-                          <Check className="w-3.5 h-3.5 text-[#2e936f] shrink-0" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-[#f7d7b0]/50 dark:border-[#1a1a1a]">
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#f15e1c] group-hover:underline"
-                    >
-                      <span>Discuss Engagement</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <InteractiveDetailPanel
+            items={engagementModels.map((model) => ({
+              title: model.title,
+              subtitle: model.subtitle,
+              badge: model.title,
+              description: model.description,
+              tags: model.bestFor,
+              icon: model.icon,
+            }))}
+          />
         </div>
       </section>
 
       <SystemScanTransition />
 
       {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
-          <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                ENGINEERING METRICS
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
-                Product Quality &amp; Performance Indicators
-              </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                We measure engineering success through user experience quality, application speed, uptime, and workflow efficiency.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-            {whatWeMeasureList.map((item, idx) => (
-              <AnimatedSection key={idx} delay={idx * 0.04} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-5 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#2e936f] hover:shadow-md transition-all duration-300 space-y-2.5 text-left group"
-                >
-                  <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] w-fit group-hover:scale-105 transition-transform">
-                    {item.icon}
-                  </div>
-                  <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
+      <QualityIndicatorsSection />
 
       <SystemScanTransition />
 

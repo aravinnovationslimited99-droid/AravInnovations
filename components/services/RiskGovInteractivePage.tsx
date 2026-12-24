@@ -10,6 +10,15 @@ import {
   useInView,
 } from "framer-motion";
 import { CEOLeadershipSection } from "@/components/services/CEOLeadershipSection";
+import {
+  ConnectedHubSection,
+  HorizontalDragTrack,
+  NumberedEditorialList,
+} from "@/components/services/ExpertiseLayouts";
+import {
+  ComplianceFrameworkMatrix,
+  GovernanceShieldOrbit,
+} from "@/components/services/ExpertiseVisualDiagrams";
 import { BlogCardImage } from "@/components/insights/BlogCardImage";
 import {
   ShieldCheck,
@@ -581,33 +590,14 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-            {governanceCapabilities.map((cap, idx) => (
-              <AnimatedSection key={cap.num} delay={idx * 0.06} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-6 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:shadow-lg hover:border-[#2e936f] transition-all duration-300 flex flex-col justify-between text-left group relative overflow-hidden"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-black text-[#2e936f] px-2.5 py-0.5 rounded-md bg-[#e2f2ec] dark:bg-[#161616] border border-[#2e936f]/30">
-                        {cap.num}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors leading-snug">
-                      {cap.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                      {cap.description}
-                    </p>
-                  </div>
-
-                  <div className="h-1 w-0 group-hover:w-full bg-[#2e936f] transition-all duration-300 rounded-full mt-4" />
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <GovernanceShieldOrbit
+            items={governanceCapabilities.map((cap) => ({
+              num: cap.num,
+              title: cap.title,
+              description: cap.description,
+              icon: cap.icon,
+            }))}
+          />
 
           {/* OMNiGRC Platform Showcase Banner */}
           <AnimatedSection delay={0.2}>
@@ -764,39 +754,14 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-            {whatWeDoServices.map((svc, idx) => (
-              <AnimatedSection key={svc.num} delay={idx * 0.04} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-5 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#2e936f] hover:shadow-md transition-all duration-300 flex flex-col justify-between text-left group"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-black text-[#2e936f]">
-                        {svc.num}
-                      </span>
-                      <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] group-hover:scale-105 transition-transform">
-                        {svc.icon}
-                      </div>
-                    </div>
-                    <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                      {svc.title}
-                    </h3>
-                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                      {svc.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 mt-2 flex items-center justify-between border-t border-[#f7d7b0]/50 dark:border-[#1a1a1a] text-[11px] font-mono font-bold text-[#2e936f]">
-                    <span>Scope Details</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <HorizontalDragTrack
+            items={whatWeDoServices.map((svc) => ({
+              num: svc.num,
+              title: svc.title,
+              description: svc.description,
+              icon: svc.icon,
+            }))}
+          />
         </div>
       </section>
 
@@ -820,27 +785,14 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-            {supportedFrameworks.map((fw, idx) => (
-              <AnimatedSection key={idx} delay={idx * 0.05} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-5 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#2e936f] hover:shadow-md transition-all duration-300 space-y-2 text-left group"
-                >
-                  <span className="text-[10px] font-mono font-bold text-[#2e936f] uppercase block">
-                    {fw.category}
-                  </span>
-                  <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                    {fw.name}
-                  </h3>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                    {fw.desc}
-                  </p>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <ComplianceFrameworkMatrix
+            items={supportedFrameworks.map((fw, idx) => ({
+              num: `0${idx + 1}`,
+              title: fw.name,
+              badge: fw.category,
+              description: fw.desc,
+            }))}
+          />
         </div>
       </section>
 
@@ -864,30 +816,14 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             </div>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.08}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-              {applicableMarkets.map((mkt, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: 0.2 }}
-                  className="p-4 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] hover:border-[#2e936f] hover:bg-white dark:hover:bg-[#16221d] shadow-xs transition-all duration-200 text-left flex flex-col justify-between space-y-2 group"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#222222] shrink-0 group-hover:scale-105 transition-transform">
-                      {mkt.icon}
-                    </div>
-                    <h3 className="text-sm font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                      {mkt.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-normal pl-0.5">
-                    {mkt.desc}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </AnimatedSection>
+          <NumberedEditorialList
+            items={applicableMarkets.map((mkt, idx) => ({
+              num: `0${idx + 1}`,
+              title: mkt.title,
+              description: mkt.desc,
+              icon: mkt.icon,
+            }))}
+          />
         </div>
       </section>
 
@@ -911,27 +847,15 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-            {whatWeMeasureList.map((item, idx) => (
-              <AnimatedSection key={idx} delay={idx * 0.04} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full p-5 rounded-2xl bg-[#fefaf5] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xs hover:border-[#2e936f] hover:shadow-md transition-all duration-300 space-y-2.5 text-left group"
-                >
-                  <div className="p-2 rounded-xl bg-white dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#1a1a1a] w-fit group-hover:scale-105 transition-transform">
-                    {item.icon}
-                  </div>
-                  <h3 className="text-base font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] group-hover:text-[#2e936f] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <ConnectedHubSection
+            hubTitle="GRC Control Hub"
+            hubSubtitle="Continuous risk reduction & audit readiness"
+            items={whatWeMeasureList.map((item) => ({
+              title: item.title,
+              description: item.desc,
+              icon: item.icon,
+            }))}
+          />
         </div>
       </section>
 

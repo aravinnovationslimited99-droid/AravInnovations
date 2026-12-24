@@ -47,13 +47,13 @@ export default async function ServicesHubPage({
   );
 
   return (
-    <div className="pt-6 sm:pt-10 pb-12 sm:pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300 scroll-mt-24">
+    <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 scroll-mt-24 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Services & Practices", url: "/services" }]} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8 sm:space-y-10">
         
         {/* Services Page Hero */}
         <ScrollReveal direction="up">
-          <div className="max-w-3xl space-y-4">
+          <div className="w-full max-w-5xl space-y-2.5">
             <Breadcrumb items={[{ label: t("badge") }]} />
             <div className="pt-2">
               <Badge variant="secondary" size="md">

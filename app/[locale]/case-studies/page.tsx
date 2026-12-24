@@ -31,26 +31,26 @@ export default async function CaseStudiesPage({
   const caseStudies = await getCaseStudies(locale);
 
   return (
-    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
+    <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Case Studies", url: "/case-studies" }]} />
-      <div className="w-full px-4 sm:px-8 lg:px-10 xl:px-12 space-y-8 sm:space-y-10">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-5 sm:space-y-6">
         {/* Header */}
-        <div className="w-full space-y-3">
+        <div className="w-full space-y-2">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: t("badge") }]} />
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
+          <ScrollReveal direction="up" delay={0.05}>
             <Badge variant="secondary" size="md">
               {t("badge")}
             </Badge>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight lg:whitespace-nowrap">
+          <ScrollReveal direction="up" delay={0.1}>
+            <h1 className="text-[clamp(1.75rem,3.4vw,3rem)] font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight leading-[1.1] xl:whitespace-nowrap">
               {t("title")}
             </h1>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-sm sm:text-base lg:text-lg text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed lg:whitespace-nowrap">
+          <ScrollReveal direction="up" delay={0.15}>
+            <p className="text-sm sm:text-base lg:text-[17px] text-[#7A6A5F] dark:text-[#B8ACA0] leading-snug max-w-5xl xl:whitespace-nowrap">
               {t("description")}
             </p>
           </ScrollReveal>

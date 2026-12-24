@@ -85,16 +85,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   ];
 
   return (
-    <div className="pt-4 sm:pt-8 pb-12 sm:pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "About Us", url: "/about" }]} />
       <LocalBusinessSchema location="both" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8 sm:space-y-12">
         {/* 1. Hero Section */}
-        <section className="space-y-6 max-w-3xl">
+        <section className="w-full space-y-2.5">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "About Us" }]} />
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
+          <ScrollReveal direction="up" delay={0.05}>
             <div className="inline-flex items-center gap-2">
               <Badge variant="secondary" size="md">
                 <span className="w-2 h-2 rounded-full bg-[#f15e1c] animate-pulse" />
@@ -102,13 +102,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </Badge>
             </div>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display text-[#3A2E27] dark:text-[#FAF5EE] tracking-tight leading-[1.12]">
+          <ScrollReveal direction="up" delay={0.1}>
+            <h1 className="text-[clamp(1.8rem,3.4vw,3.1rem)] font-extrabold font-display text-[#16221D] dark:text-[#FAF5EE] tracking-tight leading-[1.1] xl:whitespace-nowrap">
               Shaping Future-Ready Enterprises Globally
             </h1>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-lg sm:text-xl text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed font-normal">
+          <ScrollReveal direction="up" delay={0.15}>
+            <p className="text-sm sm:text-base lg:text-[17px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug max-w-5xl font-normal">
               Arav Innovations is a multidisciplinary technology, strategy, digital growth, governance, and staff augmentation firm. We bridge the gap between high-level management consulting and hands-on technical execution to deliver lasting business impact.
             </p>
           </ScrollReveal>

@@ -40,11 +40,11 @@ export default async function InsightsPage() {
   const categories = await getBlogCategories();
 
   return (
-    <div className="w-full pt-4 sm:pt-8 pb-12 sm:pb-20 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="w-full pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Insights", url: "/insights" }]} />
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-6 sm:space-y-8">
         {/* Insights Hero */}
-        <div className="max-w-3xl space-y-4">
+        <div className="w-full max-w-5xl space-y-2.5">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Insights & Perspectives" }]} />
           </ScrollReveal>

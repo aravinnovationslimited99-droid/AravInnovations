@@ -50,28 +50,28 @@ export default function IndustriesPage() {
   }, [activeSlug]);
 
   return (
-    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
+    <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Industries", url: "/industries" }]} />
-      <div className="w-full px-4 sm:px-8 lg:px-10 xl:px-12 space-y-6 sm:space-y-8">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-5 sm:space-y-6">
         {/* Header */}
-        <div className="w-full space-y-2.5 sm:space-y-3">
+        <div className="w-full space-y-2">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Industries" }]} />
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.1}>
+          <ScrollReveal direction="up" delay={0.05}>
             <div className="inline-flex items-center gap-2">
               <Badge variant="secondary" size="md">
                 Enterprise Sector Solutions
               </Badge>
             </div>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.2}>
-            <h1 className="text-2xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-extrabold font-display text-[#16221D] dark:text-[#ffffff] tracking-tight leading-tight lg:whitespace-nowrap">
+          <ScrollReveal direction="up" delay={0.1}>
+            <h1 className="text-[clamp(1.65rem,3.1vw,2.9rem)] font-extrabold font-display text-[#16221D] dark:text-[#ffffff] tracking-tight leading-[1.1] xl:whitespace-nowrap">
               Technology &amp; Growth Solutions Aligned With Your Sector
             </h1>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={0.3}>
-            <p className="text-sm sm:text-base md:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-5xl">
+          <ScrollReveal direction="up" delay={0.15}>
+            <p className="text-sm sm:text-base lg:text-[17px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug max-w-5xl">
               We apply enterprise engineering, governance, and digital growth capabilities to solve specific operational, regulatory, and scalability demands across 10 core industries.
             </p>
           </ScrollReveal>

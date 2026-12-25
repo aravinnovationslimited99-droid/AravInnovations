@@ -23,6 +23,7 @@ import { HeroAdminPanel } from "@/components/admin/HeroAdminPanel";
 import { AdminVerificationPanel } from "@/components/admin/AdminVerificationPanel";
 import { SubmissionsAdminPanel } from "@/components/admin/SubmissionsAdminPanel";
 import { ChatbotInquiriesAdminPanel } from "@/components/admin/ChatbotInquiriesAdminPanel";
+import { RecruitmentAdminPanel } from "@/components/admin/RecruitmentAdminPanel";
 import {
   Shield,
   MessageSquare,
@@ -2139,6 +2140,13 @@ export default function AdminDashboardPage() {
         {/* ========================================================================= */}
         {activeTab === "chatbot_inquiries" && (
           <ChatbotInquiriesAdminPanel showToast={showToast} />
+        )}
+
+        {/* ========================================================================= */}
+        {/* TAB 11.6: RECRUITMENT & TALENT (APPLICATIONS & NEW JOB OPENINGS) */}
+        {/* ========================================================================= */}
+        {activeTab === "recruitment" && (
+          <RecruitmentAdminPanel locale={locale} adminEmail="admin@aravinnovations.com" />
         )}
 
         {/* ========================================================================= */}

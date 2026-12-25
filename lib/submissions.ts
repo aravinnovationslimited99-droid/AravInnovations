@@ -1,4 +1,4 @@
-import fs from 'fs';
+﻿import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
@@ -29,85 +29,8 @@ export interface FormSubmission {
 const PRIMARY_STORAGE_PATH = path.join(process.cwd(), 'scratch', 'submissions.json');
 const FALLBACK_STORAGE_PATH = path.join(os.tmpdir(), 'arav_submissions.json');
 
-// In-Memory baseline data for local development when Supabase credentials are not yet supplied
-let memorySubmissions: FormSubmission[] = [
-  {
-    id: 'ARAV-1715892000000',
-    name: 'Fatima Al Mansoori',
-    email: 'fatima@apex-global.ae',
-    company: 'Apex Global Enterprises',
-    phone: '+971 50 123 4567',
-    service: 'Risk, Compliance & Governance',
-    industry: 'Financial Services & Banking',
-    requirement: 'DPDP and UAE Data Privacy readiness assessment and ISO27001 roadmap.',
-    originalQuery: 'We need an audit of our data privacy infrastructure for compliance across UAE and India DPDP.',
-    timeline: '1 - 3 Months',
-    budget: '$25k-$50k',
-    source: 'website_form',
-    submittedAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-    status: 'new',
-  },
-  {
-    id: 'ARAV-1715805600000',
-    name: 'Rahul Sharma',
-    email: 'rahul.sharma@fintechpro.in',
-    company: 'FintechPro India',
-    phone: '+91 98765 43210',
-    service: 'IT Strategy & Implementation',
-    industry: 'Fintech & Cloud Architecture',
-    requirement: 'Core banking microservices cloud architecture health check and latency optimization.',
-    originalQuery: 'Looking for expert tech consultants to optimize latency on our Kubernetes cloud core banking backend.',
-    timeline: 'Immediate (within 2 weeks)',
-    budget: 'Enterprise ($50k+)',
-    source: 'website_form',
-    submittedAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-    status: 'contacted',
-  },
-  {
-    id: 'ARAV-1715719200000',
-    name: 'David Miller',
-    email: 'david@nexuslogistics.com',
-    company: 'Nexus Logistics International',
-    phone: '+1 415 555 0199',
-    service: 'AI Portfolio',
-    industry: 'Logistics & Supply Chain',
-    requirement: 'Custom LLM automation for enterprise supply chain documentation processing.',
-    originalQuery: 'I need to create a website and custom AI workflow automation for my logistics company.',
-    conversationContext: [
-      { sender: 'user', text: 'Hi, I need help building an AI pipeline for document extraction.' },
-      { sender: 'bot', text: 'We specialize in enterprise AI & LLM integration! What industry are you in?' },
-      { sender: 'user', text: 'Logistics and supply chain management.' },
-      { sender: 'bot', text: 'Great! David, would you like an Arav specialist to reach out?' },
-      { sender: 'user', text: 'Yes, submit inquiry.' },
-    ],
-    timeline: '3 - 6 Months',
-    budget: '$50k+',
-    source: 'chatbot',
-    submittedAt: new Date(Date.now() - 86400000 * 8).toISOString(),
-    status: 'converted',
-  },
-  {
-    id: 'ARAV-1715632800000',
-    name: 'Elena Rostova',
-    email: 'elena@biotech-innovations.eu',
-    company: 'BioTech Global Solutions',
-    phone: '+49 89 1234 5678',
-    service: 'Web & Application Development',
-    industry: 'Healthcare & Biotech',
-    requirement: 'High-performance web portal with HIPAA/GDPR compliance and real-time dashboard.',
-    originalQuery: 'We require a modern responsive enterprise portal with strict security controls for healthcare data.',
-    conversationContext: [
-      { sender: 'user', text: 'Need a compliant web application built fast.' },
-      { sender: 'bot', text: 'Arav Innovations develops enterprise web platforms with security governance. What timeline do you envision?' },
-      { sender: 'user', text: '1 to 3 months.' },
-    ],
-    timeline: '1 - 3 Months',
-    budget: '$30k-$50k',
-    source: 'chatbot',
-    submittedAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-    status: 'new',
-  },
-];
+// Empty baseline - Admin Panel displays real submitted records only
+let memorySubmissions: FormSubmission[] = [];
 
 let isLoadedFromFile = false;
 

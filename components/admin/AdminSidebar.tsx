@@ -83,6 +83,12 @@ export function AdminSidebar({
       ],
     },
     {
+      groupLabel: "RECRUITMENT & TALENT",
+      items: [
+        { id: "recruitment", label: "Jobs, Applicants & Offers", icon: Briefcase },
+      ],
+    },
+    {
       groupLabel: "DIGITAL PRESENCE",
       items: [
         { id: "socials", label: "Social Media & URLs", icon: Share2 },

@@ -2,35 +2,37 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useI18n } from "@/lib/i18n/I18nProvider";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
+  ArrowLeft,
   ArrowRight,
+  AlertCircle,
+  BookOpen,
   Briefcase,
-  Building2,
   CheckCircle2,
-  Clock,
   Code2,
-  Compass,
-  ExternalLink,
+  FileText,
   FileUp,
-  Globe2,
-  Layers,
+  Heart,
+  Laptop,
   Loader2,
-  MapPin,
+  Mountain,
+  PlayCircle,
+  Rocket,
   Search,
-  Sparkles,
+  Sprout,
+  Star,
+  Target,
+  TrendingUp,
   Users2,
   X,
-  Zap,
-  AlertCircle,
 } from "lucide-react";
 import type { JobListing } from "@/lib/recruitment";
-import { companyContactInfo } from "@/data/navigation";
+import { LocationAutocomplete } from "@/components/careers/LocationAutocomplete";
 
 interface CareersClientProps {
   initialJobs: JobListing[];
@@ -38,7 +40,38 @@ interface CareersClientProps {
   locale: string;
 }
 
-const LINKEDIN_CAREERS_URL = "https://www.linkedin.com/company/arav-innovations/jobs/";
+const CULTURE_IMAGES = [
+  {
+    src: "/images/careers/team-collaboration.jpg",
+    alt: "Arav Innovations engineering team collaborating at a modern office desk",
+    label: "Team Collaboration",
+  },
+  {
+    src: "/images/careers/team-learning.jpg",
+    alt: "Technical knowledge-sharing session at Arav Innovations",
+    label: "Learning & Innovation",
+  },
+  {
+    src: "/images/careers/team-culture.jpg",
+    alt: "Team members enjoying a recreation break together in the office",
+    label: "Team Culture",
+  },
+  {
+    src: "/images/careers/careers-hero.jpg",
+    alt: "Four Arav Innovations professionals working together around a laptop",
+    label: "Working Together",
+  },
+  {
+    src: "/images/careers/team-brainstorming.jpg",
+    alt: "Arav Innovations team brainstorming around a glass whiteboard",
+    label: "Brainstorming & Strategy",
+  },
+  {
+    src: "/images/careers/team-lounge.jpg",
+    alt: "Engineers having a coffee discussion in the sunlit office lounge",
+    label: "Conversations & Culture",
+  },
+];
 
 export function CareersClient({
   initialJobs,
@@ -48,6 +81,7 @@ export function CareersClient({
   const { tPhrase } = useI18n();
   const searchParams = useSearchParams();
   const preselectedSlug = searchParams?.get("job") || "";
+  const galleryRef = React.useRef<HTMLDivElement | null>(null);
 
   // Filters
   const [query, setQuery] = React.useState("");
@@ -55,8 +89,8 @@ export function CareersClient({
   const [employmentType, setEmploymentType] = React.useState("");
   const [workMode, setWorkMode] = React.useState("");
   const [experienceLevel, setExperienceLevel] = React.useState("");
+  const [showFilters, setShowFilters] = React.useState(false);
 
-  // Derived filter options from actual published jobs
   const departments = React.useMemo(
     () => Array.from(new Set(initialJobs.map((j) => j.department).filter(Boolean))),
     [initialJobs]
@@ -124,12 +158,22 @@ export function CareersClient({
     }
   }, [preselectedSlug, initialJobs]);
 
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const handleApplyForJob = (job: JobListing) => {
     setSelectedJobId(job.id);
     setSuccessMsg(null);
     setErrorMsg(null);
-    const el = document.getElementById("apply");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollTo("apply");
+  };
+
+  const scrollGallery = (dir: "prev" | "next") => {
+    if (!galleryRef.current) return;
+    const delta = dir === "next" ? 320 : -320;
+    galleryRef.current.scrollBy({ left: delta, behavior: "smooth" });
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -249,277 +293,235 @@ export function CareersClient({
     }
   };
 
-  const whyWorkItems = [
-    {
-      icon: Code2,
-      title: "Real-World Technology Projects",
-      desc: "Work directly on production systems, enterprise platforms, and scalable digital architectures.",
-    },
-    {
-      icon: Sparkles,
-      title: "AI & Emerging Tech Exposure",
-      desc: "Build and apply practical AI automation, analytics, and modern web engineering capabilities.",
-    },
-    {
-      icon: Users2,
-      title: "Collaborative Engineering",
-      desc: "Partner closely with strategists, designers, and engineers across India and the UAE.",
-    },
-    {
-      icon: Compass,
-      title: "Continuous Learning",
-      desc: "Structured upskilling, technical mentorship, and exposure to modern cloud and governance stacks.",
-    },
-    {
-      icon: Zap,
-      title: "Ownership & Responsibility",
-      desc: "High-agency roles where your architectural and product decisions directly shape outcomes.",
-    },
-    {
-      icon: Globe2,
-      title: "Impactful Solutions",
-      desc: "Deliver measurable business value across fintech, SaaS, healthcare, and enterprise sectors.",
-    },
+  const advantages = [
+    { icon: Rocket, title: "Build & Innovate", desc: "Work on meaningful products with real impact.", color: "text-[#f15e1c]" },
+    { icon: Users2, title: "Collaborative Culture", desc: "Learn, share, and grow with talented peers.", color: "text-[#f15e1c]" },
+    { icon: TrendingUp, title: "Own & Lead", desc: "Take responsibility and drive outcomes.", color: "text-[#f15e1c]" },
+    { icon: Sprout, title: "Continuous Growth", desc: "Upskill with mentorship, resources, and new challenges.", color: "text-[#2e936f]" },
+    { icon: Target, title: "Real-World Impact", desc: "Solve industry problems at scale.", color: "text-[#f15e1c]" },
+  ];
+
+  const perks = [
+    { icon: Laptop, label: "Flexible Work", color: "text-[#f15e1c]" },
+    { icon: BookOpen, label: "Learning & Development", color: "text-[#2e936f]" },
+    { icon: Heart, label: "Health & Wellness", color: "text-[#f15e1c]" },
+    { icon: Mountain, label: "Team Offsites & Events", color: "text-[#2e936f]" },
+    { icon: Star, label: "Performance Rewards", color: "text-[#f15e1c]" },
+  ];
+
+  const hiringSteps = [
+    { num: "1", title: "Apply", desc: "Submit your application for a role that fits you.", icon: FileText },
+    { num: "2", title: "Review", desc: "Our team reviews your profile and experience.", icon: Search },
+    { num: "3", title: "Interview", desc: "Connect with the team and showcase your skills.", icon: Users2 },
+    { num: "4", title: "Join", desc: "Welcome aboard and start building with us!", icon: Rocket },
   ];
 
   const hasFilters = Boolean(query || department || employmentType || workMode || experienceLevel);
 
   return (
-    <div className="pt-2 sm:pt-4 pb-12 sm:pb-20 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-12 sm:space-y-16">
-        {/* A. CAREERS HERO */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2">
-          <div className="lg:col-span-7 space-y-5">
+    <div className="bg-[#FEFAF5] dark:bg-[#16221d] text-[#16221D] dark:text-white transition-colors duration-300 overflow-x-hidden">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-4 sm:pt-6 pb-10 sm:pb-12 space-y-8 sm:space-y-10">
+        {/* SECTION 2 — HERO */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <ScrollReveal direction="up">
-              <Breadcrumb items={[{ label: tPhrase("Careers") }]} />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fcebd7] dark:bg-[#f15e1c]/15 border border-[#f7d7b0] dark:border-[#f15e1c]/30 text-[11px] font-bold uppercase tracking-[0.14em] text-[#16221D] dark:text-[#f7d7b0]">
+                <Users2 className="w-3.5 h-3.5 text-[#f15e1c]" />
+                <span>{tPhrase("CAREERS AT ARAV INNOVATIONS")}</span>
+              </div>
             </ScrollReveal>
+
             <ScrollReveal direction="up" delay={0.05}>
-              <Badge variant="secondary" size="md">
-                {tPhrase("Careers at Arav Innovations")}
-              </Badge>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={0.1}>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-[#16221D] dark:text-white tracking-tight leading-[1.06]">
-                {tPhrase("Build What's Next")} <span className="text-[#f15e1c]">{tPhrase("With Us.")}</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold font-display tracking-tight leading-[1.06] text-[#16221D] dark:text-white">
+                {tPhrase("Join")} <span className="text-[#f15e1c]">{tPhrase("Our Team")}</span>
               </h1>
             </ScrollReveal>
-            <ScrollReveal direction="up" delay={0.15}>
-              <p className="text-base sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] max-w-2xl leading-relaxed">
-                {tPhrase("Join engineers, strategists, and problem-solvers building AI, technology, digital transformation, and governance solutions for ambitious businesses.")}
+
+            <ScrollReveal direction="up" delay={0.1}>
+              <p className="text-base sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] max-w-lg leading-relaxed">
+                {tPhrase("Build impactful products, solve real-world problems, and grow with a team that values innovation, ownership, and impact.")}
               </p>
             </ScrollReveal>
-            <ScrollReveal direction="up" delay={0.2}>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <a href="#open-positions">
-                  <Button variant="primary" size="lg" className="w-full sm:w-auto" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                    {tPhrase("Explore Opportunities")}
-                  </Button>
-                </a>
-                <a href="#apply">
-                  <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                    {tPhrase("Submit Your Application")}
-                  </Button>
-                </a>
+
+            <ScrollReveal direction="up" delay={0.15}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => scrollTo("open-positions")}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold shadow-md shadow-[#f15e1c]/25 transition-all cursor-pointer"
+                >
+                  <span>{tPhrase("Explore Open Roles")}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("culture-gallery")}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 dark:bg-white/5 border border-[#16221D]/25 dark:border-white/25 hover:border-[#f15e1c] text-[#16221D] dark:text-white text-sm font-semibold transition-all cursor-pointer"
+                >
+                  <PlayCircle className="w-4 h-4 text-[#2e936f]" />
+                  <span>{tPhrase("Life at Arav")}</span>
+                </button>
               </div>
             </ScrollReveal>
           </div>
 
-          {/* Right visual panel — brand-consistent architectural grid */}
-          <div className="lg:col-span-5">
-            <ScrollReveal direction="up" delay={0.15}>
-              <div className="relative rounded-3xl bg-[#16221D] text-white p-7 sm:p-9 border border-[#f7d7b0]/20 shadow-xl overflow-hidden">
+          <div className="lg:col-span-6 relative">
+            <ScrollReveal direction="up" delay={0.12}>
+              <div className="relative mx-auto max-w-[580px]">
+                {/* Subtle organic brand accent shapes behind hero image */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#f15e1c]/25 blur-3xl"
+                  className="pointer-events-none absolute -top-3 -start-3 w-28 h-28 rounded-[2.5rem] bg-[#f15e1c]/35 -rotate-12"
                 />
-                <div className="relative space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#f7d7b0] text-xs font-semibold">
-                    <Layers className="w-3.5 h-3.5 text-[#f15e1c]" />
-                    <span>{tPhrase("India • Dubai (UAE) • Remote")}</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <p className="text-2xl font-extrabold font-display text-[#f15e1c]">7+</p>
-                      <p className="text-xs text-white/80 mt-1">{tPhrase("Core Technology Practices")}</p>
-                    </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <p className="text-2xl font-extrabold font-display text-[#f7d7b0]">5</p>
-                      <p className="text-xs text-white/80 mt-1">{tPhrase("Proprietary Products")}</p>
-                    </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 col-span-2">
-                      <p className="text-sm font-bold text-white">{tPhrase("AI • Cloud • Full-Stack • Security • Growth")}</p>
-                      <p className="text-xs text-white/75 mt-1">{tPhrase("Multidisciplinary teams delivering practical, measurable outcomes.")}</p>
-                    </div>
-                  </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-3 -end-3 w-24 h-24 rounded-[2rem] bg-[#2e936f]/45 rotate-12"
+                />
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] sm:rounded-[3rem] rounded-tr-[4.5rem] rounded-bl-[4.5rem] border-4 border-white dark:border-[#1e2d27] shadow-2xl bg-white">
+                  <Image
+                    src="/images/careers/careers-hero.jpg"
+                    alt="Four Arav Innovations technology professionals collaborating around a laptop"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 580px"
+                    className="object-cover object-top"
+                  />
                 </div>
               </div>
             </ScrollReveal>
           </div>
         </section>
 
-        {/* B. WHY WORK WITH ARAV INNOVATIONS */}
-        <section className="space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
-              {tPhrase("Why Join Us")}
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#16221D] dark:text-white tracking-tight">
-              {tPhrase("Why Work With Arav Innovations?")}
-            </h2>
+        {/* SECTION 3 — WHY WORK WITH US? */}
+        <section className="space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+            <div className="lg:col-span-6 space-y-1.5">
+              <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                {tPhrase("THE ARAV ADVANTAGE")}
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight">
+                {tPhrase("Why Work With Us?")}
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:border-s-2 lg:border-[#f15e1c]/50 lg:ps-6">
+              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+                {tPhrase("A culture where ideas turn into products, people grow into leaders, and technology creates real impact.")}
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 border-t border-[#f7d7b0] dark:border-white/10 pt-8">
-            {whyWorkItems.map((item, idx) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+            {advantages.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#f15e1c]/10 text-[#f15e1c] flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold font-display text-[#16221D] dark:text-white">
-                      {tPhrase(item.title)}
-                    </h3>
-                    <p className="text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+                <ScrollReveal key={item.title} direction="up" delay={idx * 0.05}>
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="w-14 h-14 rounded-full bg-[#fcebd7] dark:bg-white/10 flex items-center justify-center transition-transform hover:-translate-y-1">
+                      <Icon className={`w-6 h-6 ${item.color}`} />
+                    </div>
+                    <h3 className="text-sm sm:text-base font-extrabold font-display">{tPhrase(item.title)}</h3>
+                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed max-w-[190px]">
                       {tPhrase(item.desc)}
                     </p>
                   </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
         </section>
 
-        {/* C. LIFE AT ARAV INNOVATIONS */}
-        <section className="rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-6 sm:p-10 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-3">
-              <p className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
-                {tPhrase("Culture & Environment")}
+        {/* SECTION 4 — BENEFITS & PERKS */}
+        <section className="rounded-3xl bg-[#fef1e2] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-white/10 p-6 sm:p-8 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-3 lg:border-e border-[#f15e1c]/35 lg:pe-6 space-y-1">
+              <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                {tPhrase("PEOPLE FIRST")}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#16221D] dark:text-white">
-                {tPhrase("Life at Arav Innovations")}
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display leading-tight">
+                {tPhrase("Benefits & Perks")}
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                {tPhrase("We operate with clarity, craftsmanship, and mutual respect—combining focused engineering sprints with room to learn, experiment, and grow.")}
-              </p>
             </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { label: "Innovation", detail: "Practical experimentation with modern AI, automation, and cloud tooling." },
-                { label: "Collaboration", detail: "Direct teamwork across engineering, product, strategy, and client leadership." },
-                { label: "Growth", detail: "Clear ownership, constructive feedback, and continuous technical development." },
-              ].map((pillar, i) => (
-                <div key={i} className="p-5 rounded-2xl bg-[#FEFAF5] dark:bg-[#16221d] border border-[#f7d7b0]/70 dark:border-white/10 space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#f15e1c]">0{i + 1}</span>
-                  <h3 className="text-base font-bold font-display text-[#16221D] dark:text-white">
-                    {tPhrase(pillar.label)}
-                  </h3>
-                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                    {tPhrase(pillar.detail)}
-                  </p>
-                </div>
-              ))}
+
+            <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+              {perks.map((perk) => {
+                const Icon = perk.icon;
+                return (
+                  <div
+                    key={perk.label}
+                    className="rounded-2xl bg-white dark:bg-[#16221d] border border-[#f7d7b0]/60 dark:border-white/10 p-4 text-center flex flex-col items-center justify-center gap-2.5 shadow-2xs"
+                  >
+                    <Icon className={`w-6 h-6 ${perk.color}`} />
+                    <span className="text-xs font-bold leading-snug">{tPhrase(perk.label)}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* D. OPEN POSITIONS */}
-        <section id="open-positions" className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        {/* SECTION 5 — OPEN POSITIONS */}
+        <section id="open-positions" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
-                {tPhrase("Open Positions")}
+              <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                {tPhrase("JOIN OUR TEAM")}
               </p>
-              <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#16221D] dark:text-white">
-                {tPhrase("Current Opportunities")}
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-display">
+                {tPhrase("Open Positions")}
               </h2>
             </div>
-            <a
-              href={LINKEDIN_CAREERS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f15e1c] hover:underline"
-            >
-              {tPhrase("Follow openings on LinkedIn")}
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            <div className="flex items-center gap-4">
+              {initialJobs.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowFilters((p) => !p)}
+                  className="text-xs font-semibold text-[#4a5c55] dark:text-[#d3eee4] hover:text-[#f15e1c] cursor-pointer"
+                >
+                  {showFilters ? tPhrase("Hide Filters") : tPhrase("Filter Roles")}
+                </button>
+              )}
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#f15e1c] hover:underline"
+              >
+                {tPhrase("View All Roles")} <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          {/* Search & Filters (shown whenever published jobs exist) */}
-          {initialJobs.length > 0 && (
+          {showFilters && initialJobs.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-4 rounded-2xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10">
-              <div className="relative sm:col-span-2 lg:col-span-1">
+              <div className="relative">
                 <Search className="w-4 h-4 text-[#4a5c55] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={tPhrase("Search roles or skills...")}
-                  aria-label={tPhrase("Search job title or keyword")}
-                  className="w-full ps-9 pe-3 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
+                  placeholder={tPhrase("Search roles...")}
+                  className="w-full ps-9 pe-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-xs"
                 />
               </div>
-
-              <select
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
-                aria-label={tPhrase("Filter by department")}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              >
+              <select value={department} onChange={(e) => setDepartment(e.target.value)} className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-xs">
                 <option value="">{tPhrase("All Departments")}</option>
-                {departments.map((d) => (
-                  <option key={d} value={d}>{d}</option>
-                ))}
+                {departments.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
-
-              <select
-                value={employmentType}
-                onChange={(e) => setEmploymentType(e.target.value)}
-                aria-label={tPhrase("Filter by employment type")}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              >
+              <select value={employmentType} onChange={(e) => setEmploymentType(e.target.value)} className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-xs">
                 <option value="">{tPhrase("All Employment Types")}</option>
-                {employmentTypes.map((et) => (
-                  <option key={et} value={et}>{et}</option>
-                ))}
+                {employmentTypes.map((et) => <option key={et} value={et}>{et}</option>)}
               </select>
-
-              <select
-                value={workMode}
-                onChange={(e) => setWorkMode(e.target.value)}
-                aria-label={tPhrase("Filter by work mode")}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              >
+              <select value={workMode} onChange={(e) => setWorkMode(e.target.value)} className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-xs">
                 <option value="">{tPhrase("All Work Modes")}</option>
-                {workModes.map((wm) => (
-                  <option key={wm} value={wm}>{wm}</option>
-                ))}
+                {workModes.map((wm) => <option key={wm} value={wm}>{wm}</option>)}
               </select>
-
-              <select
-                value={experienceLevel}
-                onChange={(e) => setExperienceLevel(e.target.value)}
-                aria-label={tPhrase("Filter by experience level")}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              >
+              <select value={experienceLevel} onChange={(e) => setExperienceLevel(e.target.value)} className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-xs">
                 <option value="">{tPhrase("All Experience Levels")}</option>
-                {experienceLevels.map((el) => (
-                  <option key={el} value={el}>{el}</option>
-                ))}
+                {experienceLevels.map((el) => <option key={el} value={el}>{el}</option>)}
               </select>
-
               {hasFilters && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setQuery("");
-                    setDepartment("");
-                    setEmploymentType("");
-                    setWorkMode("");
-                    setExperienceLevel("");
-                  }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#f15e1c] hover:underline sm:col-span-2 lg:col-span-5 w-fit"
+                  onClick={() => { setQuery(""); setDepartment(""); setEmploymentType(""); setWorkMode(""); setExperienceLevel(""); }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#f15e1c] sm:col-span-2 lg:col-span-5 w-fit"
                 >
                   <X className="w-3.5 h-3.5" /> {tPhrase("Clear filters")}
                 </button>
@@ -527,254 +529,272 @@ export function CareersClient({
             </div>
           )}
 
-          {/* Job Cards or Professional Empty State */}
-          {filteredJobs.length === 0 ? (
-            <div className="rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-8 sm:p-12 text-center space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#f15e1c]/10 text-[#f15e1c] flex items-center justify-center mx-auto">
-                <Briefcase className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold font-display text-[#16221D] dark:text-white">
-                {initialJobs.length === 0
-                  ? tPhrase("No Active Vacancies Right Now")
-                  : tPhrase("No Positions Match Your Filters")}
-              </h3>
-              <p className="text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto">
-                {initialJobs.length === 0
-                  ? tPhrase("We are always glad to hear from talented engineers, consultants, and strategists. Submit a general application below and our recruitment team will keep your profile on file.")
-                  : tPhrase("Try adjusting your search or clearing the active filters, or submit a general application below.")}
-              </p>
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                <a href="#apply">
-                  <Button variant="primary" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
+          <div className="rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0]/80 dark:border-white/10 shadow-sm overflow-hidden divide-y divide-[#f7d7b0]/60 dark:divide-white/10">
+            {filteredJobs.length === 0 ? (
+              <div className="p-8 sm:p-10 text-center space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#fcebd7] dark:bg-white/10 text-[#f15e1c] flex items-center justify-center mx-auto">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold font-display">
+                  {initialJobs.length === 0
+                    ? tPhrase("No Active Vacancies Right Now")
+                    : tPhrase("No Positions Match Your Filters")}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-lg mx-auto">
+                  {tPhrase("Submit a general application below and our recruitment team will review your profile for upcoming opportunities.")}
+                </p>
+                <div className="pt-1">
+                  <Button variant="primary" size="sm" onClick={() => scrollTo("apply")} rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
                     {tPhrase("Submit General Application")}
                   </Button>
-                </a>
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredJobs.map((job) => (
-                <article
+            ) : (
+              filteredJobs.map((job) => (
+                <div
                   key={job.id}
-                  className="rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-6 sm:p-7 shadow-sm hover:shadow-lg hover:border-[#f15e1c]/50 transition-all flex flex-col justify-between gap-5"
+                  className="px-5 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FEFAF5] dark:hover:bg-white/5 transition-colors group"
                 >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="secondary" size="sm">{job.department}</Badge>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FEFAF5] dark:bg-[#16221d] border border-[#f7d7b0] dark:border-white/10 text-[#16221D] dark:text-white">
-                        {job.work_mode}
-                      </span>
-                      <span className="text-xs text-[#4a5c55] dark:text-[#d3eee4]">
-                        {job.employment_type}
-                      </span>
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#fcebd7] dark:bg-white/10 text-[#f15e1c] flex items-center justify-center shrink-0">
+                      <Code2 className="w-4 h-4" />
                     </div>
-
-                    <h3 className="text-xl font-bold font-display text-[#16221D] dark:text-white">
-                      <Link href={`/${locale}/careers/${job.slug}`} className="hover:text-[#f15e1c] transition-colors">
-                        {job.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-sm text-[#4a5c55] dark:text-[#d3eee4] line-clamp-2">
-                      {job.short_description}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4a5c55] dark:text-[#d3eee4]">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#f15e1c]" /> {job.location}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Building2 className="w-3.5 h-3.5 text-[#f15e1c]" /> {job.experience_level}
-                      </span>
-                      {job.application_deadline && (
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#f15e1c]" /> {tPhrase("Apply by")} {job.application_deadline}
-                        </span>
-                      )}
+                    <div className="min-w-0">
+                      <h3 className="text-sm sm:text-base font-bold font-display truncate">
+                        <Link href={`/${locale}/careers/${job.slug}`} className="hover:text-[#f15e1c] transition-colors">
+                          {job.title}
+                        </Link>
+                      </h3>
+                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5">
+                        {job.department} &bull; {job.employment_type} &bull; {job.work_mode} / {job.location}
+                      </p>
                     </div>
-
-                    {job.required_skills.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {job.required_skills.slice(0, 5).map((skill) => (
-                          <span
-                            key={skill}
-                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FEFAF5] dark:bg-[#16221d] text-[#16221D] dark:text-[#d3eee4] border border-[#f7d7b0]/60 dark:border-white/10"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#f7d7b0]/60 dark:border-white/10">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      onClick={() => handleApplyForJob(job)}
-                      rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-                    >
-                      {tPhrase("Apply Now")}
-                    </Button>
-                    <Link href={`/${locale}/careers/${job.slug}`}>
-                      <Button variant="secondary" size="sm">
-                        {tPhrase("View Details")}
-                      </Button>
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+                  <button
+                    type="button"
+                    onClick={() => handleApplyForJob(job)}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:underline shrink-0 cursor-pointer self-start sm:self-center"
+                  >
+                    <span>{tPhrase("Apply Now")}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
         </section>
 
-        {/* E. CANDIDATE APPLICATION FORM */}
-        <section id="apply" className="scroll-mt-24 rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-6 sm:p-10 shadow-md">
-          <div className="max-w-3xl space-y-2 mb-8">
-            <p className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
-              {tPhrase("Apply Now")}
+        {/* SECTION 6 — LIFE AT ARAV / CULTURE GALLERY */}
+        <section id="culture-gallery" className="scroll-mt-24 space-y-6">
+          <div className="flex items-end justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                {tPhrase("LIFE AT ARAV")}
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-display">
+                {tPhrase("A Glimpse of Our Culture")}
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollGallery("prev")}
+                aria-label="Previous culture photo"
+                className="w-10 h-10 rounded-full bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/15 flex items-center justify-center hover:border-[#f15e1c] cursor-pointer transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollGallery("next")}
+                aria-label="Next culture photo"
+                className="w-10 h-10 rounded-full bg-[#f15e1c] hover:bg-[#d8480d] text-white flex items-center justify-center cursor-pointer transition-colors shadow-sm"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={galleryRef}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-none"
+          >
+            {CULTURE_IMAGES.map((img) => (
+              <div
+                key={img.src}
+                className="relative min-w-[82%] sm:min-w-[46%] lg:min-w-[31%] xl:min-w-[24%] aspect-[4/3] rounded-2xl overflow-hidden border border-[#f7d7b0]/70 dark:border-white/10 shadow-sm snap-start bg-white shrink-0"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 25vw"
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 7 — OUR HIRING PROCESS */}
+        <section className="space-y-8">
+          <div className="space-y-1">
+            <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+              {tPhrase("HOW TO JOIN")}
             </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#16221D] dark:text-white">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-display">
+              {tPhrase("Our Hiring Process")}
+            </h2>
+          </div>
+
+          <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-7 start-[12%] end-[12%] border-t-2 border-dashed border-[#f15e1c]/40 z-0"
+            />
+            {hiringSteps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <div key={step.num} className="relative z-10 flex flex-col items-center text-center gap-3">
+                  <div className="w-14 h-14 rounded-full bg-[#fcebd7] dark:bg-[#1e2d27] border-2 border-[#FEFAF5] dark:border-[#16221d] text-[#f15e1c] flex items-center justify-center shadow-xs">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-base font-extrabold font-display">
+                    {step.num}. {tPhrase(step.title)}
+                  </h3>
+                  <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] max-w-[200px] leading-relaxed">
+                    {tPhrase(step.desc)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 8 — FINAL ORANGE CTA BANNER */}
+        <section className="rounded-3xl bg-gradient-to-r from-[#f15e1c] via-[#f46b28] to-[#ff8b42] text-white p-7 sm:p-10 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display leading-tight">
+                {tPhrase("Ready to Build What's Next?")}
+              </h2>
+            </div>
+            <div className="lg:col-span-5 lg:border-s lg:border-white/35 lg:ps-6">
+              <p className="text-sm sm:text-base text-white/95 leading-relaxed">
+                {tPhrase("Explore opportunities, work on impactful products, and grow your career with Arav Innovations.")}
+              </p>
+            </div>
+            <div className="lg:col-span-3 flex lg:justify-end">
+              <button
+                type="button"
+                onClick={() => scrollTo("open-positions")}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#f15e1c] hover:bg-[#fef4e8] text-sm font-bold shadow-md transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>{tPhrase("Explore Open Roles")}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* APPLICATION FORM (Preserves full Phase 2 recruitment backend) */}
+        <section id="apply" className="scroll-mt-24 rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-6 sm:p-10 shadow-sm">
+          <div className="max-w-3xl space-y-2 mb-8">
+            <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+              {tPhrase("APPLY NOW")}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display">
               {tPhrase("Submit Your Application")}
             </h2>
             <p className="text-sm text-[#4a5c55] dark:text-[#d3eee4]">
-              {tPhrase("Complete the form below and attach your resume (PDF, DOC, or DOCX, max 5 MB). All required fields are marked with an asterisk.")}
+              {tPhrase("Complete the form below and attach your resume (PDF, DOC, or DOCX, max 5 MB).")}
             </p>
           </div>
 
           {!storageConfigured && (
-            <div role="alert" className="mb-6 p-4 rounded-2xl bg-[#f7d7b0]/40 dark:bg-[#f15e1c]/10 border border-[#f15e1c]/40 flex items-start gap-3 text-sm text-[#16221D] dark:text-white">
+            <div role="alert" className="mb-6 p-4 rounded-2xl bg-[#f7d7b0]/40 dark:bg-[#f15e1c]/10 border border-[#f15e1c]/40 flex items-start gap-3 text-sm">
               <AlertCircle className="w-5 h-5 text-[#f15e1c] shrink-0 mt-0.5" />
               <p>
-                {tPhrase("Online resume storage is awaiting final environment configuration. Please check back shortly or contact our team via the contact page.")}
+                {tPhrase("Online resume storage is awaiting final environment configuration. Please check back shortly or reach out via our contact page.")}
               </p>
             </div>
           )}
 
           {successMsg && (
-            <div role="status" aria-live="polite" className="mb-6 p-5 rounded-2xl bg-[#2e936f]/10 border border-[#2e936f]/40 flex items-start gap-3 text-sm text-[#16221D] dark:text-white">
+            <div role="status" aria-live="polite" className="mb-6 p-5 rounded-2xl bg-[#2e936f]/10 border border-[#2e936f]/40 flex items-start gap-3 text-sm">
               <CheckCircle2 className="w-5 h-5 text-[#2e936f] shrink-0 mt-0.5" />
               <p className="font-medium leading-relaxed">{successMsg}</p>
             </div>
           )}
 
           {errorMsg && (
-            <div role="alert" aria-live="assertive" className="mb-6 p-4 rounded-2xl bg-[#f15e1c]/10 border border-[#f15e1c]/40 flex items-start gap-3 text-sm text-[#16221D] dark:text-white">
+            <div role="alert" aria-live="assertive" className="mb-6 p-4 rounded-2xl bg-[#f15e1c]/10 border border-[#f15e1c]/40 flex items-start gap-3 text-sm">
               <AlertCircle className="w-5 h-5 text-[#f15e1c] shrink-0 mt-0.5" />
               <p className="font-medium">{errorMsg}</p>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* 1. Full name */}
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="career-full-name" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-full-name" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Full Name")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <input
-                  id="career-full-name"
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <input id="career-full-name" type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
-
-              {/* 2. Email */}
               <div>
-                <label htmlFor="career-email" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-email" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Email Address")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <input
-                  id="career-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <input id="career-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
-
-              {/* 3. Phone */}
               <div>
-                <label htmlFor="career-phone" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-phone" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Phone Number (with country code)")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <input
-                  id="career-phone"
-                  type="tel"
-                  required
-                  placeholder="+91 9876543210"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <input id="career-phone" type="tel" required placeholder="+91 9876543210" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
-
-              {/* 4. Position applied for */}
               <div>
-                <label htmlFor="career-position" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-position" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Position Applied For")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <select
-                  id="career-position"
-                  value={selectedJobId}
-                  onChange={(e) => setSelectedJobId(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                >
-                  <option value="">{tPhrase("General Application")}</option>
-                  {initialJobs.map((j) => (
-                    <option key={j.id} value={j.id}>
-                      {j.title} ({j.department})
-                    </option>
-                  ))}
+                <select id="career-position" required value={selectedJobId} onChange={(e) => setSelectedJobId(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]">
+                  {initialJobs.length === 0 ? (
+                    <option value="">{tPhrase("No active vacancies available")}</option>
+                  ) : (
+                    <>
+                      <option value="" disabled>{tPhrase("Select an available position")}</option>
+                      {initialJobs.map((j) => (
+                        <option key={j.id} value={j.id}>{j.title} ({j.department})</option>
+                      ))}
+                    </>
+                  )}
                 </select>
               </div>
-
-              {/* 5. Current location */}
               <div>
-                <label htmlFor="career-location" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-location" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Current Location")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <input
+                <LocationAutocomplete
                   id="career-location"
-                  type="text"
-                  required
-                  placeholder="City, Country"
                   value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
+                  onChange={(formatted) => setLocation(formatted)}
+                  required
                 />
               </div>
-
-              {/* 6. Experience */}
               <div>
-                <label htmlFor="career-experience" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+                <label htmlFor="career-experience" className="block text-xs font-bold mb-1.5">
                   {tPhrase("Total Experience / Fresher Status")} <span className="text-[#f15e1c]">*</span>
                 </label>
-                <input
-                  id="career-experience"
-                  type="text"
-                  required
-                  placeholder="e.g., Fresher or 4 years"
-                  value={experience}
-                  onChange={(e) => setExperience(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <input id="career-experience" type="text" required placeholder="e.g., Fresher or 4 years" value={experience} onChange={(e) => setExperience(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
             </div>
 
-            {/* 7. Resume upload */}
             <div>
-              <label htmlFor="career-resume" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+              <label htmlFor="career-resume" className="block text-xs font-bold mb-1.5">
                 {tPhrase("Resume Upload (PDF, DOC, DOCX — max 5 MB)")} <span className="text-[#f15e1c]">*</span>
               </label>
-              <label
-                htmlFor="career-resume"
-                className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-4 rounded-2xl border-2 border-dashed border-[#f7d7b0] dark:border-white/20 bg-[#FEFAF5] dark:bg-[#16221d] hover:border-[#f15e1c] transition-colors cursor-pointer"
-              >
+              <label htmlFor="career-resume" className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-4 rounded-2xl border-2 border-dashed border-[#f7d7b0] dark:border-white/20 bg-[#FEFAF5] dark:bg-[#16221d] hover:border-[#f15e1c] transition-colors cursor-pointer">
                 <div className="flex items-center gap-3 text-sm text-[#4a5c55] dark:text-[#d3eee4]">
                   <FileUp className="w-5 h-5 text-[#f15e1c] shrink-0" />
                   <span className="truncate max-w-[260px] sm:max-w-md font-medium">
@@ -785,117 +805,54 @@ export function CareersClient({
                   {tPhrase("Browse File")}
                 </span>
               </label>
-              <input
-                id="career-resume"
-                type="file"
-                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                onChange={handleFileChange}
-                className="sr-only"
-              />
+              <input id="career-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleFileChange} className="sr-only" />
             </div>
 
-            {/* 8. Introduction / Cover letter */}
             <div>
-              <label htmlFor="career-intro" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
+              <label htmlFor="career-intro" className="block text-xs font-bold mb-1.5">
                 {tPhrase("Short Introduction / Cover Letter")} <span className="text-[#f15e1c]">*</span>
               </label>
-              <textarea
-                id="career-intro"
-                required
-                rows={4}
-                value={introduction}
-                onChange={(e) => setIntroduction(e.target.value)}
-                placeholder={tPhrase("Tell us briefly about your experience, strengths, and why you'd like to join Arav Innovations.")}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              />
+              <textarea id="career-intro" required rows={4} value={introduction} onChange={(e) => setIntroduction(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
             </div>
 
-            {/* Optional URLs */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="career-linkedin" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
-                  {tPhrase("LinkedIn Profile URL")}
-                </label>
-                <input
-                  id="career-linkedin"
-                  type="url"
-                  placeholder="https://linkedin.com/in/..."
-                  value={linkedinUrl}
-                  onChange={(e) => setLinkedinUrl(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <label htmlFor="career-linkedin" className="block text-xs font-bold mb-1.5">{tPhrase("LinkedIn Profile URL")}</label>
+                <input id="career-linkedin" type="url" placeholder="https://linkedin.com/in/..." value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
               <div>
-                <label htmlFor="career-portfolio" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
-                  {tPhrase("Portfolio / Website URL")}
-                </label>
-                <input
-                  id="career-portfolio"
-                  type="url"
-                  placeholder="https://..."
-                  value={portfolioUrl}
-                  onChange={(e) => setPortfolioUrl(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <label htmlFor="career-portfolio" className="block text-xs font-bold mb-1.5">{tPhrase("Portfolio / Website URL")}</label>
+                <input id="career-portfolio" type="url" placeholder="https://..." value={portfolioUrl} onChange={(e) => setPortfolioUrl(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
               <div>
-                <label htmlFor="career-github" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
-                  {tPhrase("GitHub Profile URL")}
-                </label>
-                <input
-                  id="career-github"
-                  type="url"
-                  placeholder="https://github.com/..."
-                  value={githubUrl}
-                  onChange={(e) => setGithubUrl(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-                />
+                <label htmlFor="career-github" className="block text-xs font-bold mb-1.5">{tPhrase("GitHub Profile URL")}</label>
+                <input id="career-github" type="url" placeholder="https://github.com/..." value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
               </div>
             </div>
 
-            {/* 12. Additional information */}
             <div>
-              <label htmlFor="career-extra" className="block text-xs font-bold text-[#16221D] dark:text-white mb-1.5">
-                {tPhrase("Additional Information")}
-              </label>
-              <textarea
-                id="career-extra"
-                rows={2}
-                value={additionalInfo}
-                onChange={(e) => setAdditionalInfo(e.target.value)}
-                placeholder={tPhrase("Notice period, preferred work mode, or anything else you'd like to share.")}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm text-[#16221D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#f15e1c]"
-              />
+              <label htmlFor="career-extra" className="block text-xs font-bold mb-1.5">{tPhrase("Additional Information")}</label>
+              <textarea id="career-extra" rows={2} value={additionalInfo} onChange={(e) => setAdditionalInfo(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#16221d] text-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c]" />
             </div>
 
-            {/* Privacy consent */}
             <label className="flex items-start gap-3 text-xs text-[#4a5c55] dark:text-[#d3eee4] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={privacyAccepted}
-                onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                className="mt-0.5 accent-[#f15e1c] w-4 h-4 shrink-0"
-              />
+              <input type="checkbox" checked={privacyAccepted} onChange={(e) => setPrivacyAccepted(e.target.checked)} className="mt-0.5 accent-[#f15e1c] w-4 h-4 shrink-0" />
               <span>
                 {tPhrase("I understand that my application details and uploaded resume will be processed solely for recruitment review and stored securely with restricted administrator access.")}{" "}
-                <Link href={`/${locale}/privacy-policy`} className="text-[#f15e1c] underline">
-                  {tPhrase("Privacy Policy")}
-                </Link>
+                <Link href={`/${locale}/privacy-policy`} className="text-[#f15e1c] underline">{tPhrase("Privacy Policy")}</Link>
               </span>
             </label>
 
-            <div className="pt-2">
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                disabled={submitting}
-                className="w-full sm:w-auto min-w-[240px]"
-                rightIcon={submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-              >
-                {submitting ? tPhrase("Submitting Application...") : tPhrase("Submit Application")}
-              </Button>
-            </div>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={submitting}
+              className="w-full sm:w-auto min-w-[240px]"
+              rightIcon={submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+            >
+              {submitting ? tPhrase("Submitting Application...") : tPhrase("Submit Application")}
+            </Button>
           </form>
         </section>
       </div>

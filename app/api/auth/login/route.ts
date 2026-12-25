@@ -17,8 +17,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. If Supabase is configured, authenticate through Supabase Auth
-    if (isSupabaseConfigured()) {
+    // 1. If Supabase is configured and identifier is an email, authenticate through Supabase Auth
+    if (isSupabaseConfigured() && identifier.includes("@")) {
       const supabase = await getSupabaseServerClient();
       if (supabase) {
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -46,13 +46,14 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Recovery / Local Fallback authentication (Before Supabase is connected)
-    // Allows site administrators to access the dashboard during local setup
+    // 2. Recovery / Local Fallback authentication (for username-based admin access during setup)
     if (identifier === "aravinadmin" && password === "passwordasarav") {
+      const reqUrl = request.headers.get("origin") || request.url;
+      const isHttps = reqUrl.startsWith("https://");
       const cookieStore = await cookies();
       cookieStore.set(RECOVERY_COOKIE_NAME, RECOVERY_TOKEN_SECRET, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isHttps && process.env.NODE_ENV === "production",
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 7 days

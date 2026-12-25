@@ -129,6 +129,18 @@ export async function POST(request: Request) {
       console.warn("[Arav Innovations Lead Storage Notice]:", storageError);
     }
 
+    // Never report success when Supabase persistence fails in production
+    if (storage !== "supabase" && process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "We couldn't save your inquiry right now. Please try again in a moment.",
+          code: "PERSISTENCE_UNAVAILABLE",
+        },
+        { status: 503 }
+      );
+    }
+
     // 4. Asynchronous background email dispatch (Admin to jrshrivastava03@gmail.com & User confirmation)
     (async () => {
       let companyRes = { success: false };

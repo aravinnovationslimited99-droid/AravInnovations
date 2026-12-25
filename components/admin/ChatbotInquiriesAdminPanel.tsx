@@ -45,12 +45,17 @@ export function ChatbotInquiriesAdminPanel({ showToast }: ChatbotInquiriesAdminP
   const fetchInquiries = React.useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/submissions");
+      const res = await fetch("/api/admin/submissions", {
+        credentials: "include",
+        cache: "no-store",
+      });
       if (res.ok) {
         const data: FormSubmission[] = await res.json();
         // Filter specifically for source === 'chatbot'
         const chatbotOnly = data.filter((s) => s.source === "chatbot");
         setInquiries(chatbotOnly);
+      } else if (res.status === 401) {
+        showToast("Admin session expired. Please sign in again.");
       } else {
         showToast("Failed to load chatbot inquiries");
       }

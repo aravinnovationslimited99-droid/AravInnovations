@@ -1,5 +1,91 @@
 [
   {
+    "id": "ARAV-1798157323136",
+    "name": "DEMO_REQUEST Test User",
+    "email": "demo_request@example.com",
+    "company": "Arav Audit Co",
+    "phone": "+91 9876543210",
+    "service": "IT Strategy & Implementation",
+    "requirement": "ARAV_DEMO_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "timeline": "1 - 3 Months",
+    "originalQuery": "ARAV_DEMO_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "source": "demo_request",
+    "submittedAt": "2026-12-25T00:08:43.136+00:00",
+    "status": "new",
+    "ipAddress": "::1",
+    "companyEmailStatus": "SENT",
+    "userEmailStatus": "SENT",
+    "storage": "supabase"
+  },
+  {
+    "id": "ARAV-1798157322778",
+    "name": "GENERAL_INQUIRY Test User",
+    "email": "general_inquiry@example.com",
+    "company": "Arav Audit Co",
+    "phone": "+91 9876543210",
+    "service": "IT Strategy & Implementation",
+    "requirement": "ARAV_GENERAL_INQUIRY_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "timeline": "1 - 3 Months",
+    "originalQuery": "ARAV_GENERAL_INQUIRY_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "source": "general_inquiry",
+    "submittedAt": "2026-12-25T00:08:42.778+00:00",
+    "status": "new",
+    "ipAddress": "::1",
+    "companyEmailStatus": "SENT",
+    "userEmailStatus": "SENT",
+    "storage": "supabase"
+  },
+  {
+    "id": "ARAV-1798157322283",
+    "name": "CONTACT_US Test User",
+    "email": "contact_us@example.com",
+    "company": "Arav Audit Co",
+    "phone": "+91 9876543210",
+    "service": "IT Strategy & Implementation",
+    "requirement": "ARAV_CONTACT_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "timeline": "1 - 3 Months",
+    "originalQuery": "ARAV_CONTACT_INTEGRATION_TEST_20261225: Controlled live form integration test.",
+    "source": "website_form",
+    "submittedAt": "2026-12-25T00:08:42.283+00:00",
+    "status": "new",
+    "ipAddress": "::1",
+    "companyEmailStatus": "SENT",
+    "userEmailStatus": "SENT",
+    "storage": "supabase"
+  },
+  {
+    "id": "ARAV-1798156481947",
+    "name": "Riya Sharma (Test V3)",
+    "email": "riya.test-v3@aravinnovations.com",
+    "company": "Horizon Digital Labs",
+    "phone": "+91 9876543210",
+    "service": "AI Portfolio",
+    "requirement": "Controlled V3 integration test verifying live Supabase persistence and conversation context.",
+    "timeline": "1 - 3 Months",
+    "originalQuery": "ARAV_CHATBOT_INTEGRATION_TEST_20261225_V3: Looking to build an enterprise AI workflow assistant",
+    "conversationContext": [
+      {
+        "text": "ARAV_CHATBOT_INTEGRATION_TEST_20261225_V3: Looking to build an enterprise AI workflow assistant",
+        "sender": "user"
+      },
+      {
+        "text": "Great! Arav Innovations specializes in enterprise AI & automation. What is your timeline?",
+        "sender": "bot"
+      },
+      {
+        "text": "1 - 3 Months",
+        "sender": "user"
+      }
+    ],
+    "source": "chatbot",
+    "submittedAt": "2026-12-24T23:54:41.947+00:00",
+    "status": "new",
+    "ipAddress": "::1",
+    "companyEmailStatus": "SENT",
+    "userEmailStatus": "SENT",
+    "storage": "supabase"
+  },
+  {
     "name": "Anupam Shrivastava",
     "company": "Amazon",
     "email": "anupamshri1906@gmail.com",

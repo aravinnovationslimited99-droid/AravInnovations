@@ -201,7 +201,7 @@ export function Navbar() {
           shadowClass
         )}
       >
-        <div className="w-full max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="w-full max-w-[1760px] mx-auto px-3 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="shrink-0">

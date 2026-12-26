@@ -263,7 +263,7 @@ export function BusinessChallengesSection() {
                 ref={(el) => {
                   wrappersRef.current[idx] = el;
                 }}
-                className="relative h-[385px] sm:h-[395px] will-change-transform"
+                className="relative h-[336px] sm:h-[395px] will-change-transform"
                 style={{ perspective: "1200px" }}
               >
                 {/* 3D Flipper */}
@@ -319,7 +319,7 @@ export function BusinessChallengesSection() {
                         alt={card.imageAlt}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#16221d]/65 via-[#16221d]/15 to-transparent" />
                       <span
@@ -334,18 +334,18 @@ export function BusinessChallengesSection() {
                     </div>
 
                     {/* Consistent Content Area */}
-                    <div className="flex-1 flex flex-col justify-between p-4">
+                    <div className="flex-1 flex flex-col justify-between p-3 sm:p-4">
                       <div>
-                        <h3 className="font-display font-extrabold text-[15.5px] text-[#16221d] dark:text-[#ffffff] leading-tight">
+                        <h3 className="font-display font-extrabold text-[15px] sm:text-[15.5px] text-[#16221d] dark:text-[#ffffff] leading-tight">
                           {tPhrase(card.title)}
                         </h3>
 
-                        <p className="mt-1 text-[11px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                        <p className="mt-1 text-[11px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug line-clamp-2 sm:line-clamp-none">
                           {tPhrase(card.description)}
                         </p>
 
                         {/* Services List */}
-                        <ul className="mt-2.5 pt-2.5 border-t border-[#f7d7b0]/60 dark:border-[#2a3c35] space-y-1.5">
+                        <ul className="mt-1.5 pt-1.5 sm:mt-2.5 sm:pt-2.5 border-t border-[#f7d7b0]/60 dark:border-[#2a3c35] space-y-1 sm:space-y-1.5">
                           {card.services.map((service) => (
                             <li
                               key={service}

@@ -569,16 +569,17 @@ export function InteractiveServiceStack3D() {
 
                   {/* Service Visual */}
                   <div className="md:col-span-5">
-                    <div className="relative w-full aspect-[4/3] md:aspect-[4/5] rounded-2xl overflow-hidden bg-[#f7d7b0]/25 border border-[#f7d7b0]/50 shadow-inner">
+                    <div className="relative w-full aspect-[16/10] md:aspect-auto rounded-2xl overflow-hidden bg-transparent border-0 shadow-none">
                       <Image
                         src={activeService.image}
                         alt={activeService.name}
-                        fill
+                        width={800}
+                        height={1000}
                         priority
                         loading="eager"
                         decoding="async"
-                        sizes="(max-width: 768px) 100vw, 320px"
-                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="w-full h-full md:h-auto object-cover object-center block rounded-2xl"
                       />
                     </div>
                   </div>

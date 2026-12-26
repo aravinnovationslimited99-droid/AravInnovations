@@ -183,6 +183,7 @@ export const productsData: Product[] = [
     ctaEnabled: true,
     externalUrl: "https://www.getastrav.com/",
     iconName: "GetAstravLogo",
+    iconUrl: "/logos/astrav-logo.png",
     imageUrl: "/images/Homepage/Featured Products/Astrav Executive Office Dashboard at Sunset.png",
     features: [
       "AI Goal Decomposition",

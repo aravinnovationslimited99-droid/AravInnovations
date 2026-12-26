@@ -14,7 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const displayTitle = product.name.replace(/\.store$/i, "");
 
   return (
-    <article className="group grid grid-cols-1 gap-5 rounded-3xl border border-[#f7d7b0] bg-white p-4 shadow-[var(--shadow-warm-md)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f15e1c] hover:shadow-[0_18px_38px_-18px_rgba(241,94,28,0.28)] dark:border-[#2a3c35] dark:bg-[#16221d] sm:p-5 lg:h-[390px] lg:grid-cols-[minmax(220px,0.85fr)_minmax(260px,1.15fr)_minmax(290px,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-6 lg:gap-y-3 lg:p-6">
+    <article className="group grid grid-cols-1 gap-3.5 rounded-3xl border border-[#f7d7b0] bg-white p-3.5 shadow-[var(--shadow-warm-md)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f15e1c] hover:shadow-[0_18px_38px_-18px_rgba(241,94,28,0.28)] dark:border-[#2a3c35] dark:bg-[#16221d] sm:p-4 lg:h-[320px] lg:grid-cols-[minmax(200px,0.8fr)_minmax(260px,1.2fr)_minmax(280px,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-5 lg:gap-y-2 lg:p-5">
       <header className="order-1 min-w-0 lg:order-2 lg:col-start-2 lg:row-start-1">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       </header>
 
-      <div className="relative order-2 h-[220px] w-full overflow-hidden rounded-2xl border border-[#f7d7b0] bg-[#fefaf5] sm:h-[280px] lg:order-1 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-full">
+      <div className="relative order-2 h-[180px] w-full overflow-hidden rounded-2xl border border-[#f7d7b0] bg-[#fefaf5] sm:h-[220px] lg:order-1 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-full">
         {product.imageUrl ? (
           <Image
             src={product.imageUrl}
@@ -55,19 +55,19 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="order-3 min-w-0 lg:order-3 lg:col-start-2 lg:row-start-2">
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#f15e1c]">
+        <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f15e1c]">
           {product.category}
         </p>
-        <p className="text-sm leading-6 text-[#4a5c55] dark:text-[#d3eee4]">{product.description}</p>
+        <p className="text-[15px] leading-relaxed text-[#4a5c55] dark:text-[#d3eee4]">{product.description}</p>
       </div>
 
       <section className="order-4 min-w-0 lg:order-4 lg:col-start-3 lg:row-span-3 lg:row-start-1" aria-labelledby={`${product.slug}-capabilities`}>
-        <h3 id={`${product.slug}-capabilities`} className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1b2823] dark:text-white">
+        <h3 id={`${product.slug}-capabilities`} className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1b2823] dark:text-white">
           Key Capabilities
         </h3>
         <div className="grid grid-cols-2 gap-2">
           {product.features.map((feature) => (
-            <div key={feature} className="flex min-h-[58px] items-start gap-2 rounded-xl border border-[#f7d7b0] bg-[#fefaf5] px-3 py-3 text-xs font-semibold leading-4 text-[#1b2823] dark:border-[#2a3c35] dark:bg-[#1b2823] dark:text-white">
+            <div key={feature} className="flex min-h-[46px] items-start gap-2 rounded-xl border border-[#f7d7b0] bg-[#fefaf5] px-2.5 py-2 text-[13px] font-semibold leading-snug text-[#1b2823] dark:border-[#2a3c35] dark:bg-[#1b2823] dark:text-white">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2e936f]" />
               <span>{feature}</span>
             </div>

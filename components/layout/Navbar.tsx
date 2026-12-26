@@ -496,44 +496,36 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden fixed inset-x-0 top-[80px] sm:top-[65px] bottom-0 z-50 bg-white/95 dark:bg-[#16221d]/95 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-5 py-6 overflow-y-auto shadow-2xl pointer-events-auto"
+              className="lg:hidden fixed inset-x-0 top-[80px] sm:top-[65px] bottom-0 z-50 bg-white/98 dark:bg-[#16221d]/98 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-4 py-4 overflow-y-auto shadow-2xl pointer-events-auto"
             >
-              <div className="space-y-4 max-w-lg mx-auto">
-                {/* Mobile Utility Controls - Preferences */}
-                <div className="flex items-center justify-between pb-3 border-b border-[#EFE2D6] dark:border-[#1f1f1f] min-h-[44px]">
-                  <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
-                    Preferences
-                  </span>
-                  <LanguageSelector />
-                </div>
-
+              <div className="space-y-2.5 max-w-lg mx-auto">
                 {/* Prominent Let's Connect CTA */}
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold whitespace-nowrap shadow-md transition-colors min-h-[46px]"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold whitespace-nowrap shadow-md transition-colors min-h-[44px]"
                 >
                   <span>Let&apos;s Connect</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
 
                 {/* Group 1: Our Expertise */}
-                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">
+                <div className="rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 px-4 py-1">
                   <button
                     type="button"
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 focus:outline-none cursor-pointer"
+                    className="flex items-center justify-between w-full min-h-[44px] focus:outline-none cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setMobileServicesOpen(!mobileServicesOpen);
                     }}
                   >
-                    <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
+                    <span className="font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
                       Our Expertise
                     </span>
                     <ChevronDown
                       className={cn(
-                        "w-5 h-5 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
+                        "w-4 h-4 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
                         mobileServicesOpen ? "rotate-180" : ""
                       )}
                     />
@@ -548,13 +540,13 @@ export function Navbar() {
                         transition={{ duration: 0.25, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-2 pt-2 pb-1">
+                        <div className="flex flex-col gap-1.5 pt-1 pb-3">
                           {servicesNavigation.map((s) => (
                             <Link
                               key={s.href}
                               href={s.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF3EA]/80 dark:bg-[#1A1613] hover:bg-[#FCE3D3] dark:hover:bg-[#161616] active:scale-[0.98] transition-all text-xs sm:text-sm font-semibold text-[#3A2E27] dark:text-[#FAF5EE] border border-[#EFE2D6] dark:border-[#1f1f1f] min-h-[44px]"
+                              className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white dark:bg-[#16221d] hover:bg-[#FCE3D3] dark:hover:bg-[#161616] active:scale-[0.98] transition-all text-xs font-semibold text-[#3A2E27] dark:text-[#FAF5EE] border border-[#EFE2D6] dark:border-[#1f1f1f] min-h-[42px]"
                             >
                               <div className="shrink-0">{serviceIcons[s.href]}</div>
                               <span className="truncate">{s.label}</span>
@@ -567,50 +559,50 @@ export function Navbar() {
                 </div>
 
                 {/* Group 2: Products, Join Our Team & Industry Solutions */}
-                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3 space-y-2">
+                <div className="space-y-2">
                   <Link
                     href="/products"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Products</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
                   </Link>
                   <Link
                     href="/careers"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Join Our Team</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
                   </Link>
                   <Link
                     href="/industries"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Industry Solutions</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
                   </Link>
                 </div>
 
                 {/* Group 3: Partner With Us */}
-                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">
+                <div className="rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 px-4 py-1">
                   <button
                     type="button"
-                    className="flex items-center justify-between w-full min-h-[44px] py-1 focus:outline-none cursor-pointer"
+                    className="flex items-center justify-between w-full min-h-[44px] focus:outline-none cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setMobileWorkingWithUsOpen(!mobileWorkingWithUsOpen);
                     }}
                   >
-                    <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
+                    <span className="font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
                       Partner With Us
                     </span>
                     <ChevronDown
                       className={cn(
-                        "w-5 h-5 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
+                        "w-4 h-4 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
                         mobileWorkingWithUsOpen ? "rotate-180" : ""
                       )}
                     />

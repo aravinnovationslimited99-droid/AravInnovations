@@ -608,6 +608,8 @@ interface SiteContentContextType {
   addClaim: (claim: PublicClaim) => void;
   updateClaim: (id: string, updated: Partial<PublicClaim>) => void;
   deleteClaim: (id: string) => void;
+  publishContentToCms: (key?: keyof SiteContent | "all", changeNote?: string, publish?: boolean) => Promise<boolean>;
+  reloadPublishedContent: () => Promise<void>;
   resetAllContent: () => void;
 }
 
@@ -644,6 +646,8 @@ const SiteContentContext = React.createContext<SiteContentContextType>({
   addClaim: () => {},
   updateClaim: () => {},
   deleteClaim: () => {},
+  publishContentToCms: async () => false,
+  reloadPublishedContent: async () => {},
   resetAllContent: () => {},
 });
 
@@ -659,7 +663,75 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     } catch {
       // ignore
     }
+
+    // Hydrate published content blocks from Supabase CMS
+    fetch("/api/cms/published?locale=global")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const blocks = data?.blocks;
+        if (!blocks || typeof blocks !== "object") return;
+        setContent((prev) => ({
+          ...prev,
+          ...(blocks.site_content && typeof blocks.site_content === "object" ? blocks.site_content : {}),
+          ...(blocks.hero ? { hero: { ...prev.hero, ...blocks.hero } } : {}),
+          ...(blocks.footer ? { footer: { ...prev.footer, ...blocks.footer } } : {}),
+          ...(blocks.seo ? { seo: { ...prev.seo, ...blocks.seo } } : {}),
+          ...(blocks.legal ? { legal: { ...prev.legal, ...blocks.legal } } : {}),
+          ...(blocks.chatbot_kb ? { chatbotKB: { ...prev.chatbotKB, ...blocks.chatbot_kb } } : {}),
+        }));
+      })
+      .catch(() => {
+        // Fallback to local/default content
+      });
   }, []);
+
+  const publishContentToCms = async (
+    key: keyof SiteContent | "all" = "all",
+    changeNote = "Updated website content",
+    publish = true
+  ): Promise<boolean> => {
+    try {
+      const contentKey = key === "all" ? "site_content" : String(key);
+      const payload = key === "all" ? content : content[key];
+      const res = await fetch("/api/admin/cms/blocks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content_key: contentKey,
+          content_type: key === "all" ? "site_content" : String(key),
+          locale: "global",
+          payload,
+          publish,
+          change_note: changeNote,
+          revalidate_paths: ["/", "/en", "/hi", "/ar", "/de", "/fr", "/es"],
+        }),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const reloadPublishedContent = async () => {
+    try {
+      const res = await fetch("/api/cms/published?locale=global");
+      if (!res.ok) return;
+      const data = await res.json();
+      const blocks = data?.blocks;
+      if (!blocks) return;
+      setContent((prev) => ({
+        ...prev,
+        ...(blocks.site_content || {}),
+        ...(blocks.hero ? { hero: { ...prev.hero, ...blocks.hero } } : {}),
+        ...(blocks.footer ? { footer: { ...prev.footer, ...blocks.footer } } : {}),
+        ...(blocks.seo ? { seo: { ...prev.seo, ...blocks.seo } } : {}),
+        ...(blocks.legal ? { legal: { ...prev.legal, ...blocks.legal } } : {}),
+        ...(blocks.chatbot_kb ? { chatbotKB: { ...prev.chatbotKB, ...blocks.chatbot_kb } } : {}),
+      }));
+    } catch {
+      // ignore
+    }
+  };
 
   const saveContent = (updated: SiteContent) => {
     setContent(updated);
@@ -933,6 +1005,8 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
         addClaim,
         updateClaim,
         deleteClaim,
+        publishContentToCms,
+        reloadPublishedContent,
         resetAllContent,
       }}
     >

@@ -58,7 +58,12 @@ export async function GET(request: NextRequest) {
     query = query.lte("created_at", `${dateTo}T23:59:59.999Z`);
   }
   if (q) {
-    query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%,position_title.ilike.%${q}%`);
+    const safeQ = q.replace(/[,()]/g, " ").trim();
+    if (safeQ) {
+      query = query.or(
+        `full_name.ilike.%${safeQ}%,email.ilike.%${safeQ}%,position_title.ilike.%${safeQ}%`
+      );
+    }
   }
 
   const from = (page - 1) * pageSize;

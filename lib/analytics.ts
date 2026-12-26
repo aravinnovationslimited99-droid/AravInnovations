@@ -7,6 +7,10 @@ export type AnalyticsEvent =
   | { type: "contact_submitted"; service?: string; company?: string }
   | { type: "form_submit_success"; source: string }
   | { type: "chatbot_started" }
+  | { type: "chatbot_invitation_shown"; trigger: string; context: string }
+  | { type: "chatbot_invitation_dismissed"; trigger: string; context: string }
+  | { type: "chatbot_launcher_clicked"; hadInvitation: boolean; context: string }
+  | { type: "chatbot_quick_action"; label: string }
   | { type: "chatbot_lead"; intent: string; service?: string }
   | { type: "resource_requested"; resourceName: string }
   | { type: "phone_click"; region: string; location: string }

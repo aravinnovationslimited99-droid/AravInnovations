@@ -430,7 +430,7 @@ export function QualityIndicatorsSection() {
     <section
       ref={sectionRef}
       id="what-we-measure"
-      className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-10 border-b border-[#F7D7B0]/60 dark:border-[#1a1a1a] bg-[#FEFAF5] dark:bg-[#16221D] overflow-hidden"
+      className="relative py-8 sm:py-12 px-4 sm:px-6 lg:px-10 border-b border-[#F7D7B0]/60 dark:border-[#1a1a1a] bg-[#FEFAF5] dark:bg-[#16221D] overflow-hidden"
     >
       {/* Subtle warm radial backdrop */}
       <div
@@ -438,7 +438,7 @@ export function QualityIndicatorsSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(241,94,28,0.06),transparent_60%)]"
       />
 
-      <div className="relative max-w-[1280px] mx-auto space-y-10 lg:space-y-12">
+      <div className="relative max-w-[1280px] mx-auto space-y-6 lg:space-y-8">
         {/* Section Header */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -448,15 +448,8 @@ export function QualityIndicatorsSection() {
               : { opacity: 0, y: 16 }
           }
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3"
+          className="text-center max-w-3xl mx-auto space-y-2"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#F15E1C]/35 shadow-xs">
-            <BarChart3 className="w-3.5 h-3.5 text-[#F15E1C]" />
-            <span className="text-[11px] font-bold tracking-widest uppercase text-[#16221D] dark:text-white">
-              ENGINEERING METRICS
-            </span>
-          </div>
-
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#16221D] dark:text-white">
             Product Quality &amp; Performance{" "}
             <span className="text-[#F15E1C]">Indicators</span>

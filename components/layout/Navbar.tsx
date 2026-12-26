@@ -87,63 +87,56 @@ export function Navbar() {
   const [mobileWorkingWithUsOpen, setMobileWorkingWithUsOpen] = React.useState(false);
 
   // Global Translucent Navbar: Translucent from initial page load and throughout the site
-  const initialOpacityPct = navConfig.topOpacity ?? 80;
-  const scrolledOpacityPct = navConfig.scrolledOpacity ?? 85;
+  // Solid at page top; refined translucent glass when scrolled (> 12px)
+  const isGlassActive = isScrolled && !mobileMenuOpen;
 
-  const activeOpacityPct = mobileMenuOpen
-    ? 96
-    : isScrolled
-    ? scrolledOpacityPct
-    : initialOpacityPct;
+  const lightBg = mobileMenuOpen
+    ? "rgb(255 253 249 / 0.98)"
+    : isGlassActive
+    ? "rgba(254, 250, 245, 0.78)"
+    : "rgb(255 253 249 / 1)";
 
-  const alpha = (activeOpacityPct / 100).toFixed(2);
+  const darkBg = mobileMenuOpen
+    ? "rgb(22 34 29 / 0.98)"
+    : isGlassActive
+    ? "rgba(22, 34, 29, 0.78)"
+    : "rgb(10 10 10 / 1)";
 
-  // Backdrop blur active from initial page load (16px default)
-  const baseBlur = navConfig.backdropBlur ?? 16;
-  const blurAmount = isScrolled ? Math.min(baseBlur + 2, 20) : baseBlur;
+  const lightBorder = isGlassActive
+    ? "rgba(22, 34, 29, 0.08)"
+    : "rgb(239 226 214 / 0.7)";
 
-  const borderVisible = navConfig.borderVisible !== false;
-  const borderOpacityPct = isScrolled ? (navConfig.borderOpacity ?? 70) : (navConfig.borderOpacity ?? 50);
-  const borderAlpha = borderVisible ? (borderOpacityPct / 100).toFixed(2) : "0";
+  const darkBorder = isGlassActive
+    ? "rgba(255, 255, 255, 0.1)"
+    : "rgb(255 255 255 / 0.08)";
 
-  const transitionDuration =
-    navConfig.transitionSpeed === "fast"
-      ? "duration-150"
-      : navConfig.transitionSpeed === "smooth"
-      ? "duration-500"
-      : "duration-300";
-
-  let shadowClass = "shadow-xs";
-  if (isScrolled) {
-    if (navConfig.shadowVisible === false) {
-      shadowClass = "shadow-none";
-    } else {
-      const intensity = navConfig.shadowIntensity || "sm";
-      if (intensity === "sm") shadowClass = "shadow-xs sm:shadow-sm";
-      else if (intensity === "md") shadowClass = "shadow-md";
-      else if (intensity === "lg") shadowClass = "shadow-lg";
-    }
-  }
+  const shadowClass = isGlassActive
+    ? "shadow-[0_8px_24px_-12px_rgba(22,34,29,0.12)]"
+    : "shadow-xs";
 
   React.useEffect(() => {
+    const SCROLL_THRESHOLD = 12;
     let ticking = false;
+
+    const updateScrollState = () => {
+      const scrolled = window.scrollY > SCROLL_THRESHOLD;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+      ticking = false;
+    };
+
     const handleScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrolled = window.scrollY > 8;
-          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
-          ticking = false;
-        });
+        window.requestAnimationFrame(updateScrollState);
         ticking = true;
       }
     };
 
-    // Check initial scroll position
-    setIsScrolled(window.scrollY > 8);
+    // Sync initial & post-navigation scroll position
+    setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   // Lock body scroll when mobile menu is open (TASK D)
   React.useEffect(() => {
@@ -184,20 +177,18 @@ export function Navbar() {
       <header
         style={
           {
-            "--nav-bg-light": `rgb(255 253 249 / ${alpha})`,
-            "--nav-bg-dark": `rgb(10 10 10 / ${alpha})`,
-            "--nav-border-light": borderVisible ? `rgb(239 226 214 / ${borderAlpha})` : "transparent",
-            "--nav-border-dark": borderVisible ? `rgb(255 255 255 / ${borderAlpha})` : "transparent",
-            backdropFilter: `blur(${blurAmount}px)`,
-            WebkitBackdropFilter: `blur(${blurAmount}px)`,
+            "--nav-bg-light": lightBg,
+            "--nav-bg-dark": darkBg,
+            "--nav-border-light": lightBorder,
+            "--nav-border-dark": darkBorder,
+            backdropFilter: isGlassActive ? "blur(14px) saturate(125%)" : "none",
+            WebkitBackdropFilter: isGlassActive ? "blur(14px) saturate(125%)" : "none",
           } as React.CSSProperties
         }
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full ease-in-out border-b transition-all",
-          transitionDuration,
+          "fixed top-0 left-0 right-0 z-50 w-full border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-[350ms] ease-out motion-reduce:transition-none",
           "bg-[var(--nav-bg-light)] dark:bg-[var(--nav-bg-dark)] border-[var(--nav-border-light)] dark:border-[var(--nav-border-dark)]",
-          "h-[80px] sm:h-auto flex items-center sm:block",
-          isScrolled ? "sm:py-2.5" : "sm:py-3",
+          "h-[80px] sm:h-auto flex items-center sm:block sm:py-3",
           shadowClass
         )}
       >

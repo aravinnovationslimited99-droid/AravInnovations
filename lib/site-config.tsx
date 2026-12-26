@@ -47,6 +47,42 @@ export interface EnterprisePracticesConfig {
   serviceLayers: EnterpriseServiceLayerConfig[];
 }
 
+export interface DesignTokens {
+  primaryFont: string;
+  headingFont: string;
+  bodyFont: string;
+  buttonFont: string;
+  baseFontSize: number;
+  headingWeight: "600" | "700" | "800";
+  bodyLineHeight: number;
+  letterSpacing: "tight" | "normal" | "wide";
+  borderRadius: "sm" | "md" | "lg" | "xl" | "2xl";
+  cardShadow: "none" | "soft" | "medium" | "elevated";
+  sectionPaddingY: "compact" | "standard" | "spacious";
+  containerMaxWidth: "1200px" | "1280px" | "1360px" | "1440px";
+  creamBg: string;
+  darkCharcoal: string;
+  buttonStyle: "pill" | "rounded" | "sharp";
+}
+
+export const defaultDesignTokens: DesignTokens = {
+  primaryFont: "Plus Jakarta Sans",
+  headingFont: "Plus Jakarta Sans",
+  bodyFont: "Plus Jakarta Sans",
+  buttonFont: "Plus Jakarta Sans",
+  baseFontSize: 16,
+  headingWeight: "700",
+  bodyLineHeight: 1.6,
+  letterSpacing: "normal",
+  borderRadius: "xl",
+  cardShadow: "soft",
+  sectionPaddingY: "standard",
+  containerMaxWidth: "1280px",
+  creamBg: "#FEFAF5",
+  darkCharcoal: "#16221D",
+  buttonStyle: "pill",
+};
+
 export interface BrandColors {
   primary: string;
   secondary: string;
@@ -276,11 +312,13 @@ export interface SiteConfig {
   footerConfig: FooterConfig;
   sectionThemes: SectionThemes;
   cardStyle: CardStyleOption;
+  designTokens: DesignTokens;
 }
 
 export const defaultConfig: SiteConfig = {
   websiteEnabled: true,
   brandColors: defaultBrandColors,
+  designTokens: defaultDesignTokens,
   navbarConfig: defaultNavbarConfig,
   heroVideoConfig: defaultHeroVideoConfig,
   chatbotEnabled: true,
@@ -388,6 +426,9 @@ interface SiteConfigContextType {
   updateHeroVideoConfig: (updates: Partial<HeroVideoConfig>) => void;
   updateSectionTheme: (section: keyof SectionThemes, theme: string) => void;
   updateCardStyle: (style: CardStyleOption) => void;
+  updateDesignTokens: (updates: Partial<DesignTokens>) => void;
+  publishConfigToCms: (changeNote?: string, publish?: boolean) => Promise<boolean>;
+  reloadPublishedConfig: () => Promise<void>;
   toggleServiceState: (slug: string) => void;
   toggleWebsitePower: (override?: boolean) => void;
   resetConfig: () => void;
@@ -404,6 +445,9 @@ const SiteConfigContext = React.createContext<SiteConfigContextType>({
   updateHeroVideoConfig: () => {},
   updateSectionTheme: () => {},
   updateCardStyle: () => {},
+  updateDesignTokens: () => {},
+  publishConfigToCms: async () => false,
+  reloadPublishedConfig: async () => {},
   toggleServiceState: () => {},
   toggleWebsitePower: () => {},
   resetConfig: () => {},
@@ -427,6 +471,19 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
     } catch {
       // ignore
     }
+
+    // Hydrate published site_config from Supabase CMS
+    fetch("/api/cms/published?locale=global")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const cmsConfig = data?.blocks?.site_config;
+        if (cmsConfig && typeof cmsConfig === "object") {
+          setConfig((prev) => ({ ...prev, ...cmsConfig }));
+        }
+      })
+      .catch(() => {
+        // Fallback to local/default config silently
+      });
 
     // Verify session on server via /api/auth/session
     fetch("/api/auth/session")
@@ -510,6 +567,74 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
       }
       return updated;
     });
+  };
+
+  // Apply centralized design tokens as CSS variables on :root
+  React.useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    const tokens = config.designTokens || defaultDesignTokens;
+    const colors = config.brandColors || defaultBrandColors;
+    root.style.setProperty("--arav-primary", colors.primary || "#F15E1C");
+    root.style.setProperty("--arav-secondary", colors.secondary || "#2E936F");
+    root.style.setProperty("--arav-gold", colors.gold || "#FAB60A");
+    root.style.setProperty("--arav-peach", colors.peach || "#F7D7B0");
+    root.style.setProperty("--arav-cream", tokens.creamBg || "#FEFAF5");
+    root.style.setProperty("--arav-charcoal", tokens.darkCharcoal || "#16221D");
+    root.style.setProperty("--arav-font-heading", tokens.headingFont || "Plus Jakarta Sans");
+    root.style.setProperty("--arav-font-body", tokens.bodyFont || "Plus Jakarta Sans");
+    root.style.setProperty("--arav-base-font-size", `${tokens.baseFontSize || 16}px`);
+    root.style.setProperty("--arav-container-max", tokens.containerMaxWidth || "1280px");
+  }, [config.designTokens, config.brandColors]);
+
+  const updateDesignTokens = (updates: Partial<DesignTokens>) => {
+    setConfig((prev) => {
+      const updatedTokens = {
+        ...(prev.designTokens || defaultDesignTokens),
+        ...updates,
+      };
+      const updated = { ...prev, designTokens: updatedTokens };
+      try {
+        localStorage.setItem("arav_site_config", JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const publishConfigToCms = async (changeNote = "Updated site configuration", publish = true): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/admin/cms/blocks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content_key: "site_config",
+          content_type: "design_tokens",
+          locale: "global",
+          payload: config,
+          publish,
+          change_note: changeNote,
+          revalidate_paths: ["/"],
+        }),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const reloadPublishedConfig = async () => {
+    try {
+      const res = await fetch("/api/cms/published?locale=global");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.blocks?.site_config) {
+        setConfig((prev) => ({ ...prev, ...data.blocks.site_config }));
+      }
+    } catch {
+      // ignore
+    }
   };
 
   const updateCardStyle = (style: CardStyleOption) => {
@@ -615,6 +740,9 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
         updateHeroVideoConfig,
         updateSectionTheme,
         updateCardStyle,
+        updateDesignTokens,
+        publishConfigToCms,
+        reloadPublishedConfig,
         toggleServiceState,
         toggleWebsitePower,
         resetConfig,

@@ -201,7 +201,20 @@
     "micStartAriaLabel": "Start voice input",
     "micStopAriaLabel": "Stop voice listening",
     "micStartTitle": "Speak to Chat",
-    "micStopTitle": "Listening... Click to stop"
+    "micStopTitle": "Listening... Click to stop",
+    "launcherPill": "Strategy & AI Assistant",
+    "invitationInitial1": "Looking to grow your business? Let's talk!",
+    "invitationInitial2": "Need a smarter solution? I'm here to help.",
+    "invitationInitial3": "Not sure where to start? Ask me anything!",
+    "invitationHero": "Have a vision? Let's explore how we can bring it to life.",
+    "invitationServices": "Not sure which service fits your needs? I can help you choose.",
+    "invitationProducts": "Want to see which solution is right for your business?",
+    "invitationIndustries": "Looking for solutions tailored to your industry? Let's talk.",
+    "invitationCaseStudies": "Want similar results for your business? Let's explore.",
+    "invitationCareers": "Curious about opportunities at Arav Innovations? Ask me!",
+    "invitationContact": "Have a requirement? Tell me what you're looking for.",
+    "invitationDeepScroll": "Still exploring? Tell me what you're looking for and I'll guide you.",
+    "invitationDismissAria": "Dismiss chat invitation"
   },
   "Common": {
     "language": "Language",

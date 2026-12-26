@@ -201,7 +201,20 @@
     "micStartAriaLabel": "بدء الإدخال الصوتي",
     "micStopAriaLabel": "إيقاف الاستماع الصوتي",
     "micStartTitle": "التحدث للدردشة",
-    "micStopTitle": "جاري الاستماع... انقر للإيقاف"
+    "micStopTitle": "جاري الاستماع... انقر للإيقاف",
+    "launcherPill": "مساعد الاستراتيجية والذكاء الاصطناعي",
+    "invitationInitial1": "تتطلع لتنمية أعمالك؟ لنتحدث الآن!",
+    "invitationInitial2": "تحتاج إلى حل أذكى؟ أنا هنا للمساعدة.",
+    "invitationInitial3": "غير متأكد من أين تبدأ؟ اسألني أي شيء!",
+    "invitationHero": "لديك رؤية؟ دعنا نستكشف كيف يمكننا تحقيقها.",
+    "invitationServices": "غير متأكد أي خدمة تناسب احتياجاتك؟ يمكنني مساعدتك في الاختيار.",
+    "invitationProducts": "هل تريد معرفة الحل الأنسب لأعمالك؟",
+    "invitationIndustries": "تبحث عن حلول مخصصة لقطاعك؟ لنتحدث.",
+    "invitationCaseStudies": "هل تريد نتائج مماثلة لأعمالك؟ دعنا نستكشف.",
+    "invitationCareers": "فضولي حول الفرص في آراف إينوفيشينز؟ اسألني!",
+    "invitationContact": "لديك متطلب معين؟ أخبرني بما تبحث عنه.",
+    "invitationDeepScroll": "لا تزال تستكشف؟ أخبرني بما تبحث عنه وسأرشدك.",
+    "invitationDismissAria": "إغلاق دعوة الدردشة"
   },
   "Common": {
     "language": "اللغة",

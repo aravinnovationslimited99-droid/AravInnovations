@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { useSiteConfig } from "@/lib/site-config";
 import { useSiteContent } from "@/lib/site-content";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+import { useChatbotAttention } from "@/components/chatbot/useChatbotAttention";
 import {
   findIntent,
   chatbotIntents,
@@ -78,11 +79,19 @@ export function ChatbotWidget() {
 
   const [shouldShowLauncher, setShouldShowLauncher] = React.useState(true);
   const [isOpen, setIsOpen] = React.useState(false);
-  const [showAttentionCue, setShowAttentionCue] = React.useState(false);
-  const [attentionDismissed, setAttentionDismissed] = React.useState(false);
-  const lastCueTimeRef = React.useRef<number>(0);
-  const scrollIdleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hideCueTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const {
+    invitation,
+    isAttentionPulse,
+    dismissInvitation,
+    markInteracted,
+    activeContext,
+  } = useChatbotAttention({
+    isOpen,
+    isMasterOn,
+    shouldShowLauncher,
+    pathname,
+  });
   const [isTyping, setIsTyping] = React.useState(false);
   const [isListening, setIsListening] = React.useState(false);
   const [isSpeaking, setIsSpeaking] = React.useState(false);
@@ -500,8 +509,15 @@ export function ChatbotWidget() {
   if (!isMasterOn) return null;
 
   const handleOpen = () => {
+    const hadInvitation = Boolean(invitation);
+    markInteracted();
     setIsOpen(true);
     setShouldShowLauncher(true);
+    trackEvent({
+      type: "chatbot_launcher_clicked",
+      hadInvitation,
+      context: invitation?.context || activeContext,
+    });
     trackEvent({ type: "chatbot_started" });
   };
 
@@ -656,6 +672,7 @@ export function ChatbotWidget() {
 
   // Handle clicking contextual option chips
   const handleOptionClick = (option: ChatbotIntentOption) => {
+    trackEvent({ type: "chatbot_quick_action", label: option.label });
     if (option.action === "show_service_link" && option.route) {
       trackEvent({ type: "service_view", serviceSlug: option.route, serviceTitle: option.label });
       router.push(option.route);
@@ -953,46 +970,6 @@ export function ChatbotWidget() {
     ]
   );
 
-  // Scroll-inactivity attention cue: after 2.5s of no scrolling, show a subtle nudge (with 30s cooldown)
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (isOpen) {
-      setShowAttentionCue(false);
-      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
-      if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
-      return;
-    }
-    if (attentionDismissed || !shouldShowLauncher) return;
-
-    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const COOLDOWN_MS = 30000;
-    const IDLE_DELAY_MS = 2500;
-    const AUTO_HIDE_MS = 7000;
-
-    const handleScroll = () => {
-      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
-      scrollIdleTimerRef.current = setTimeout(() => {
-        const now = Date.now();
-        if (now - lastCueTimeRef.current < COOLDOWN_MS) return;
-        lastCueTimeRef.current = now;
-        setShowAttentionCue(true);
-        if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
-        hideCueTimerRef.current = setTimeout(() => {
-          setShowAttentionCue(false);
-        }, AUTO_HIDE_MS);
-      }, IDLE_DELAY_MS);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
-      if (hideCueTimerRef.current) clearTimeout(hideCueTimerRef.current);
-    };
-  }, [isOpen, attentionDismissed, shouldShowLauncher]);
-
   // Free-text user input handler & natural language processing
   const handleCustomSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1003,18 +980,8 @@ export function ChatbotWidget() {
     processUserMessage(userText, false);
   };
 
-  const attentionText =
-    locale === "hi"
-      ? "कोई प्रश्न है? आइए बात करें।"
-      : locale === "ar"
-      ? "هل لديك سؤال؟ لنتحدث."
-      : locale === "de"
-      ? "Haben Sie eine Frage? Sprechen wir."
-      : locale === "fr"
-      ? "Une question ? Parlons-en."
-      : locale === "es"
-      ? "¿Tienes alguna pregunta? Hablemos."
-      : "Have a question? Let's talk.";
+  const isRtl = locale === "ar";
+  const invitationText = invitation ? t(invitation.messageKey) : "";
 
   return (
     <>
@@ -1022,92 +989,139 @@ export function ChatbotWidget() {
       <AnimatePresence>
         {shouldShowLauncher && !isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: 20 }}
+            dir={isRtl ? "rtl" : "ltr"}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1, scale: 1, y: 0 }
+                : { opacity: 0, scale: 0.85, y: 18 }
+            }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 20 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 sm:gap-3 motion-reduce:transition-none"
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.88, y: 14 }
+            }
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className={cn(
+              "fixed bottom-4 sm:bottom-6 z-50 flex flex-col items-end sm:flex-row sm:items-center gap-2 sm:gap-3 motion-reduce:transition-none",
+              isRtl ? "left-4 sm:left-6 items-start" : "right-4 sm:right-6 items-end"
+            )}
             style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
           >
-            {/* Scroll-Inactivity Attention Cue Pill (Mobile & Desktop) */}
+            {/* Contextual Smart Invitation Bubble (Above on Mobile, Beside on Desktop) */}
             <AnimatePresence>
-              {showAttentionCue && (
+              {invitation && (
                 <motion.div
-                  initial={{ opacity: 0, x: 10, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 10, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-[#0a0a0a] text-[#3A2E27] dark:text-[#FAF5EE] text-xs font-semibold border border-[#f15e1c]/40 shadow-xl motion-reduce:transition-none"
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 8, scale: 0.96 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 6, scale: 0.96 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="max-w-[calc(100vw-2rem)] sm:max-w-[300px] rounded-2xl bg-[#FEFAF5] dark:bg-[#1B2823] text-[#16221D] dark:text-[#FAF5EE] border border-[#f15e1c]/45 shadow-[0_14px_34px_-10px_rgba(22,34,29,0.22)] p-2.5 sm:px-3.5 sm:py-2.5 flex items-center gap-2.5"
                 >
                   <button
                     type="button"
-                    onClick={() => {
-                      setShowAttentionCue(false);
-                      handleOpen();
-                    }}
-                    className="cursor-pointer whitespace-nowrap hover:text-[#f15e1c] transition-colors"
+                    onClick={handleOpen}
+                    className="flex items-center gap-2.5 text-start cursor-pointer group min-w-0 flex-1"
                   >
-                    {attentionText}
+                    <span className="shrink-0 w-7 h-7 rounded-xl bg-[#f15e1c] text-white flex items-center justify-center shadow-xs">
+                      <Bot className="w-4 h-4" />
+                    </span>
+                    <span className="text-xs sm:text-[13px] font-semibold leading-snug text-[#16221D] dark:text-[#FAF5EE] group-hover:text-[#f15e1c] transition-colors">
+                      {invitationText}
+                    </span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setShowAttentionCue(false);
-                      setAttentionDismissed(true);
-                    }}
-                    aria-label="Dismiss chat prompt"
-                    className="text-[#7A6A5F] hover:text-[#f15e1c] cursor-pointer p-0.5 rounded-full"
+                    onClick={dismissInvitation}
+                    aria-label={t("invitationDismissAria")}
+                    className="shrink-0 min-w-[28px] min-h-[28px] flex items-center justify-center text-[#7A6A5F] hover:text-[#f15e1c] hover:bg-[#f15e1c]/10 cursor-pointer rounded-full transition-colors"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Rounded Pill Badge */}
-            {!showAttentionCue && (
+            {/* Quiet Desktop Pill Badge when no active invitation */}
+            {!invitation && (
               <button
                 type="button"
                 onClick={handleOpen}
                 className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0a0a0a] text-[#3A2E27] dark:text-[#FAF5EE] text-xs sm:text-sm font-semibold border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-xl hover:shadow-2xl hover:border-[#f15e1c] dark:hover:border-[#f15e1c] transition-all duration-200 cursor-pointer"
               >
-                <span>{locale === "hi" ? "हमसे बात करें" : locale === "de" ? "Mit uns sprechen" : locale === "ar" ? "تحدث معنا" : "Strategy & AI Assistant"}</span>
+                <span>{t("launcherPill")}</span>
                 <span className="text-sm">👋</span>
               </button>
             )}
 
             {/* Circular Launcher Button */}
-            <button
+            <motion.button
               type="button"
-              onClick={() => {
-                setShowAttentionCue(false);
-                handleOpen();
-              }}
-              className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#f15e1c] text-white flex items-center justify-center shadow-2xl shadow-[#f15e1c]/40 hover:bg-[#d4581f] hover:scale-105 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 shrink-0"
+              onClick={handleOpen}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+              animate={
+                isAttentionPulse && !shouldReduceMotion
+                  ? { scale: [1, 1.06, 1] }
+                  : { scale: 1 }
+              }
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+              className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#f15e1c] text-white flex items-center justify-center shadow-2xl shadow-[#f15e1c]/40 hover:bg-[#d4581f] transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 shrink-0"
               aria-label="Open Arav Assistant Chat"
             >
-              {showAttentionCue && (
+              {/* Subtle ambient idle glow + attention pulse */}
+              {!shouldReduceMotion && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[#f15e1c]/40 animate-ping motion-reduce:hidden pointer-events-none"
+                  className={cn(
+                    "absolute inset-0 rounded-full bg-[#f15e1c]/35 pointer-events-none",
+                    isAttentionPulse ? "animate-ping" : "animate-pulse opacity-40"
+                  )}
                 />
               )}
               <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 fill-current relative z-10" />
               <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2e936f] text-white text-[11px] font-bold flex items-center justify-center border-2 border-white dark:border-[#16221d] shadow-xs z-10">
                 1
               </span>
-            </button>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Chat Window */}
-      {isOpen && (
-        <div
-          dir={locale === "ar" ? "rtl" : "ltr"}
-          style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
-          className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] h-[580px] max-h-[calc(100vh-4.5rem)] rounded-3xl bg-[#FFFDF9] dark:bg-[#16221d] border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200"
-        >
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            data-arav-chatbot="true"
+            role="dialog"
+            aria-label={t("headerTitle")}
+            dir={isRtl ? "rtl" : "ltr"}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1, scale: 1, y: 0 }
+                : { opacity: 0, scale: 0.94, y: 16 }
+            }
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.94, y: 16 }
+            }
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+            className={cn(
+              "fixed bottom-4 sm:bottom-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] h-[min(560px,calc(100dvh-5rem))] rounded-3xl bg-[#FFFDF9] dark:bg-[#16221d] border border-[#EFE2D6] dark:border-[#1f1f1f] shadow-2xl flex flex-col overflow-hidden",
+              isRtl ? "left-3 sm:left-6" : "right-3 sm:right-6"
+            )}
+          >
           {/* Header */}
           <div className="bg-[#FBF3EA] dark:bg-[#0a0a0a] border-b border-[#EFE2D6] dark:border-[#1f1f1f] px-5 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -1413,8 +1427,9 @@ export function ChatbotWidget() {
               <Send className="w-4 h-4" />
             </button>
           </form>
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

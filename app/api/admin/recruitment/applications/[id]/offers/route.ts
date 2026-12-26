@@ -82,6 +82,15 @@ export async function POST(
     );
   }
 
+  const parsedFixed =
+    body.fixed_component !== undefined && body.fixed_component !== ""
+      ? Number(body.fixed_component)
+      : null;
+  const parsedVariable =
+    body.variable_component !== undefined && body.variable_component !== ""
+      ? Number(body.variable_component)
+      : null;
+
   const { data: saved, error } = await supabase
     .from("recruitment_offers")
     .insert({
@@ -91,8 +100,9 @@ export async function POST(
       compensation_amount: compensationAmount,
       currency,
       compensation_period: period,
-      fixed_component: body.fixed_component ? Number(body.fixed_component) : null,
-      variable_component: body.variable_component ? Number(body.variable_component) : null,
+      fixed_component: parsedFixed !== null && Number.isFinite(parsedFixed) ? parsedFixed : null,
+      variable_component:
+        parsedVariable !== null && Number.isFinite(parsedVariable) ? parsedVariable : null,
       offer_date: body.offer_date ? String(body.offer_date) : null,
       expiry_date: body.expiry_date ? String(body.expiry_date) : null,
       joining_date: body.joining_date ? String(body.joining_date) : null,

@@ -201,7 +201,20 @@
     "micStartAriaLabel": "Démarrer la saisie vocale",
     "micStopAriaLabel": "Arrêter l'écoute vocale",
     "micStartTitle": "Parler pour discuter",
-    "micStopTitle": "Écoute en cours... Cliquez pour arrêter"
+    "micStopTitle": "Écoute en cours... Cliquez pour arrêter",
+    "launcherPill": "Assistant Stratégie & IA",
+    "invitationInitial1": "Vous souhaitez développer votre entreprise ? Parlons-en !",
+    "invitationInitial2": "Besoin d'une solution plus intelligente ? Je suis là pour vous aider.",
+    "invitationInitial3": "Vous ne savez pas par où commencer ? Posez-moi vos questions !",
+    "invitationHero": "Vous avez une vision ? Voyons comment la concrétiser.",
+    "invitationServices": "Vous hésitez sur le bon service ? Je peux vous aider à choisir.",
+    "invitationProducts": "Vous voulez découvrir la solution adaptée à votre entreprise ?",
+    "invitationIndustries": "Vous cherchez des solutions adaptées à votre secteur ? Parlons-en.",
+    "invitationCaseStudies": "Vous voulez des résultats similaires ? Explorons ensemble.",
+    "invitationCareers": "Curieux des opportunités chez Arav Innovations ? Demandez-moi !",
+    "invitationContact": "Vous avez un besoin précis ? Dites-moi ce que vous recherchez.",
+    "invitationDeepScroll": "Vous explorez encore ? Dites-moi ce que vous cherchez.",
+    "invitationDismissAria": "Fermer l'invitation de chat"
   },
   "Common": {
     "language": "Langue",

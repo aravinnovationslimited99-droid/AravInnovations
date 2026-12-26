@@ -24,6 +24,11 @@ import {
   Activity,
   Sparkles,
   Bot,
+  Inbox,
+  Users,
+  History,
+  Palette,
+  ChevronDown,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { cn } from "@/lib/utils";
@@ -32,37 +37,32 @@ interface AdminSidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   onLogout: () => void;
+  newInboxCount?: number;
 }
 
 export function AdminSidebar({
   activeTab,
   setActiveTab,
   onLogout,
+  newInboxCount = 0,
 }: AdminSidebarProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
+  const [collapsedGroups, setCollapsedGroups] = React.useState<Record<string, boolean>>({});
+
+  const toggleGroup = (label: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [label]: !prev[label] }));
+  };
 
   const navGroups = [
     {
-      groupLabel: "DASHBOARD",
+      groupLabel: "OVERVIEW & INBOX",
       items: [
-        { id: "dashboard", label: "Overview & Status", icon: LayoutDashboard },
+        { id: "dashboard", label: "Control Center Overview", icon: LayoutDashboard },
+        { id: "inbox", label: "Operations Inbox", icon: Inbox, badgeCount: newInboxCount },
       ],
     },
     {
-      groupLabel: "MEDIA",
-      items: [
-        { id: "media", label: "Media Library & Focal Editor", icon: Sparkles },
-      ],
-    },
-    {
-      groupLabel: "DESIGN SYSTEM",
-      items: [
-        { id: "navbar", label: "Navbar / Translucency", icon: SlidersHorizontal },
-        { id: "design", label: "Brand Colours & Palette", icon: Zap },
-      ],
-    },
-    {
-      groupLabel: "WEBSITE CONTENT",
+      groupLabel: "WEBSITE MANAGEMENT",
       items: [
         { id: "hero", label: "Homepage & Hero", icon: Globe },
         { id: "services", label: "Core Services", icon: Briefcase },
@@ -72,63 +72,55 @@ export function AdminSidebar({
         { id: "methodology", label: "5-Step Methodology", icon: Workflow },
         { id: "testimonials", label: "Client Testimonials", icon: Quote },
         { id: "footer", label: "Footer & Regional", icon: Share2 },
+        { id: "navbar", label: "Navbar / Translucency", icon: SlidersHorizontal },
       ],
     },
     {
-      groupLabel: "COMMUNICATION",
+      groupLabel: "DESIGN STUDIO",
       items: [
-        { id: "contact", label: "Contacts & Leads", icon: PhoneCall },
-        { id: "chatbot_inquiries", label: "Chatbot Inquiries", icon: Bot },
-        { id: "chatbot", label: "Chatbot & KB", icon: MessageSquare },
-      ],
-    },
-    {
-      groupLabel: "RECRUITMENT & TALENT",
-      items: [
-        { id: "recruitment", label: "Jobs, Applicants & Offers", icon: Briefcase },
-      ],
-    },
-    {
-      groupLabel: "DIGITAL PRESENCE",
-      items: [
-        { id: "socials", label: "Social Media & URLs", icon: Share2 },
-      ],
-    },
-    {
-      groupLabel: "SEO",
-      items: [
-        { id: "seo", label: "SEO Management", icon: Search },
-      ],
-    },
-    {
-      groupLabel: "GOVERNANCE & CLAIMS",
-      items: [
-        { id: "verification", label: "Verification & Claims", icon: ShieldCheck },
-      ],
-    },
-    {
-      groupLabel: "LEGAL & POLICIES",
-      items: [
-        { id: "legal", label: "Legal Policies", icon: ShieldCheck },
-      ],
-    },
-    {
-      groupLabel: "LOCALIZATION",
-      items: [
-        { id: "languages", label: "Languages & RTL", icon: Languages },
-      ],
-    },
-    {
-      groupLabel: "MOTION & EXPERIENCE",
-      items: [
+        { id: "design-studio", label: "Design Studio & Tokens", icon: Palette },
+        { id: "design", label: "Brand Colours & Palette", icon: Zap },
         { id: "motion", label: "Animation Controls", icon: Sparkles },
       ],
     },
     {
-      groupLabel: "SYSTEM",
+      groupLabel: "CONTENT & MEDIA",
       items: [
+        { id: "content-versioning", label: "Content & Version History", icon: History },
+        { id: "media-library", label: "Supabase Media & Video", icon: Sparkles },
+        { id: "media", label: "Focal Point Editor", icon: Sparkles },
+      ],
+    },
+    {
+      groupLabel: "COMMUNICATION & CHATBOT",
+      items: [
+        { id: "chatbot", label: "Chatbot & Knowledge Base", icon: MessageSquare },
+        { id: "chatbot_inquiries", label: "Chatbot Inquiries", icon: Bot },
+        { id: "contact", label: "Contacts & Leads", icon: PhoneCall },
+      ],
+    },
+    {
+      groupLabel: "RECRUITMENT & TEAM",
+      items: [
+        { id: "recruitment", label: "Recruitment & Offers", icon: Briefcase },
+        { id: "employees", label: "Employees & RBAC", icon: Users },
+      ],
+    },
+    {
+      groupLabel: "MARKETING, SEO & LEGAL",
+      items: [
+        { id: "seo", label: "SEO Management", icon: Search },
+        { id: "socials", label: "Social Media & URLs", icon: Share2 },
+        { id: "languages", label: "Languages & RTL", icon: Languages },
+        { id: "verification", label: "Verification & Claims", icon: ShieldCheck },
+        { id: "legal", label: "Legal & DPDP Policies", icon: ShieldCheck },
+      ],
+    },
+    {
+      groupLabel: "SYSTEM & HEALTH",
+      items: [
+        { id: "system-health", label: "API, DB & Audit Logs", icon: Activity },
         { id: "system", label: "Website Status & Maintenance", icon: SlidersHorizontal },
-        { id: "legal", label: "Legal & DPDP Content", icon: ShieldCheck },
       ],
     },
   ];
@@ -148,42 +140,60 @@ export function AdminSidebar({
       </div>
 
       {/* Navigation Group Items */}
-      <div className="flex-1 overflow-y-auto space-y-6 pr-1">
-        {navGroups.map((group, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#7A6A5F] dark:text-[#B8ACA0] px-3">
-              {group.groupLabel}
-            </span>
-            <div className="space-y-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveTab(item.id);
-                      setMobileDrawerOpen(false);
-                    }}
-                    className={cn(
-                      "w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all cursor-pointer",
-                      isActive
-                        ? "bg-[#f15e1c] text-white shadow-md shadow-[#f15e1c]/25"
-                        : "text-[#3A2E27] dark:text-[#FAF5EE] hover:bg-[#FBF3EA] dark:hover:bg-[#1A1613]"
-                    )}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 shrink-0" />
-                      <span>{item.label}</span>
-                    </div>
-                    {isActive && <ChevronRight className="w-3.5 h-3.5" />}
-                  </button>
-                );
-              })}
+      <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+        {navGroups.map((group) => {
+          const isCollapsed = !!collapsedGroups[group.groupLabel];
+          return (
+            <div key={group.groupLabel} className="space-y-1">
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.groupLabel)}
+                className="w-full flex items-center justify-between text-[10px] font-bold font-mono uppercase tracking-wider text-[#7A6A5F] dark:text-[#B8ACA0] px-3 py-1 hover:text-[#f15e1c] transition-colors"
+              >
+                <span>{group.groupLabel}</span>
+                <ChevronDown className={cn("w-3 h-3 transition-transform", isCollapsed && "-rotate-90")} />
+              </button>
+              {!isCollapsed && (
+                <div className="space-y-1">
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = activeTab === item.id;
+                    const badgeCount = "badgeCount" in item ? (item.badgeCount ?? 0) : 0;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(item.id);
+                          setMobileDrawerOpen(false);
+                        }}
+                        className={cn(
+                          "w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all cursor-pointer",
+                          isActive
+                            ? "bg-[#f15e1c] text-white shadow-md shadow-[#f15e1c]/25"
+                            : "text-[#3A2E27] dark:text-[#FAF5EE] hover:bg-[#FBF3EA] dark:hover:bg-[#1A1613]"
+                        )}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {badgeCount > 0 && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold leading-none">
+                              NEW {badgeCount}
+                            </span>
+                          )}
+                          {isActive && <ChevronRight className="w-3.5 h-3.5" />}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Bottom Logout Action */}

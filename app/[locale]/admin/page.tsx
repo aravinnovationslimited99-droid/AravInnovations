@@ -24,8 +24,16 @@ import { AdminVerificationPanel } from "@/components/admin/AdminVerificationPane
 import { SubmissionsAdminPanel } from "@/components/admin/SubmissionsAdminPanel";
 import { ChatbotInquiriesAdminPanel } from "@/components/admin/ChatbotInquiriesAdminPanel";
 import { RecruitmentAdminPanel } from "@/components/admin/RecruitmentAdminPanel";
+import { AdminOverviewPanel } from "@/components/admin/AdminOverviewPanel";
+import { UnifiedInboxPanel, InboxSummary } from "@/components/admin/UnifiedInboxPanel";
+import { DesignStudioPanel } from "@/components/admin/DesignStudioPanel";
+import { MediaLibraryPanel } from "@/components/admin/MediaLibraryPanel";
+import { ContentVersioningPanel } from "@/components/admin/ContentVersioningPanel";
+import { EmployeeManagementPanel } from "@/components/admin/EmployeeManagementPanel";
+import { SystemHealthPanel } from "@/components/admin/SystemHealthPanel";
 import {
   Shield,
+  Bell,
   MessageSquare,
   Layout,
   RotateCcw,
@@ -116,6 +124,36 @@ export default function AdminDashboardPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
   const [showPowerConfirm, setShowPowerConfirm] = React.useState(false);
+  const [inboxSummary, setInboxSummary] = React.useState<InboxSummary | null>(null);
+  const [sessionUser, setSessionUser] = React.useState<{ email: string; role: string } | null>(null);
+
+  const refreshInboxSummary = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/inbox?pageSize=1");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.summary) setInboxSummary(data.summary);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  React.useEffect(() => {
+    if (!isAuthenticated) return;
+    refreshInboxSummary();
+    fetch("/api/auth/session")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          setSessionUser({
+            email: data.user.email || "admin@aravinnovations.com",
+            role: data.user.role || "Super Admin",
+          });
+        }
+      })
+      .catch(() => {});
+  }, [isAuthenticated, refreshInboxSummary]);
 
   // Local form states
   const [heroForm, setHeroForm] = React.useState(content.hero);
@@ -234,6 +272,12 @@ export default function AdminDashboardPage() {
     if ("legal privacy terms refund security dpdp".includes(q)) matches.push({ label: "Legal & DPDP Content", tab: "legal" });
     if ("navbar translucent transparency header opacity blur design surface".includes(q)) matches.push({ label: "Navbar & Translucency", tab: "navbar" });
     if ("system animations hover maintenance toggle".includes(q)) matches.push({ label: "Maintenance Controls", tab: "system" });
+    if ("inbox submissions queries notifications unread new".includes(q)) matches.push({ label: "Operations Inbox", tab: "inbox" });
+    if ("design studio typography fonts colors tokens spacing".includes(q)) matches.push({ label: "Design Studio & Tokens", tab: "design-studio" });
+    if ("content versioning drafts publish history restore".includes(q)) matches.push({ label: "Content & Version History", tab: "content-versioning" });
+    if ("media library images videos upload supabase".includes(q)) matches.push({ label: "Supabase Media & Video", tab: "media-library" });
+    if ("employees rbac roles permissions team invitations".includes(q)) matches.push({ label: "Employees & RBAC", tab: "employees" });
+    if ("system health audit logs database api diagnostics".includes(q)) matches.push({ label: "API, DB & Audit Logs", tab: "system-health" });
     return matches;
   };
 
@@ -254,6 +298,7 @@ export default function AdminDashboardPage() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onLogout={handleLogout}
+        newInboxCount={inboxSummary?.totalNew ?? 0}
       />
 
       {/* Main CMS Control Center Content Area */}
@@ -270,11 +315,27 @@ export default function AdminDashboardPage() {
               </h1>
             </div>
             <p className="text-xs text-[#7A6A5F] dark:text-[#B8ACA0] pl-9">
-              Managing Section: <strong className="text-[#f15e1c] uppercase">{activeTab}</strong> &bull; Updates propagate live across the website
+              Managing Section: <strong className="text-[#f15e1c] uppercase">{activeTab}</strong> &bull;{" "}
+              {sessionUser ? `${sessionUser.email} (${sessionUser.role})` : "Authenticated Session"}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* Notification Center Shortcut */}
+            <button
+              type="button"
+              onClick={() => setActiveTab("inbox")}
+              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#FBF3EA] dark:bg-[#1A1613] border border-[#EFE2D6] dark:border-[#1f1f1f] hover:border-[#f15e1c]"
+              title="Open Operations Inbox"
+            >
+              <Bell className="w-4 h-4 text-[#f15e1c]" />
+              <span>Inbox</span>
+              {(inboxSummary?.totalNew ?? 0) > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold leading-none">
+                  NEW {inboxSummary?.totalNew}
+                </span>
+              )}
+            </button>
             {/* Global Admin Search Bar */}
             <div className="relative">
               <Search className="w-4 h-4 text-[#7A6A5F] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -335,6 +396,18 @@ export default function AdminDashboardPage() {
         )}
 
         {/* ========================================================================= */}
+        {/* NEW CONTROL CENTER TABS */}
+        {/* ========================================================================= */}
+        {activeTab === "inbox" && (
+          <UnifiedInboxPanel onSummaryChange={setInboxSummary} />
+        )}
+        {activeTab === "design-studio" && <DesignStudioPanel />}
+        {activeTab === "media-library" && <MediaLibraryPanel />}
+        {activeTab === "content-versioning" && <ContentVersioningPanel />}
+        {activeTab === "employees" && <EmployeeManagementPanel />}
+        {activeTab === "system-health" && <SystemHealthPanel />}
+
+        {/* ========================================================================= */}
         {/* TAB: NAVBAR TRANSLUCENCY SETTINGS */}
         {/* ========================================================================= */}
         {activeTab === "navbar" && (
@@ -346,6 +419,11 @@ export default function AdminDashboardPage() {
         {/* ========================================================================= */}
         {activeTab === "dashboard" && (
           <div className="space-y-8">
+            <AdminOverviewPanel
+              onNavigateTab={setActiveTab}
+              inboxSummary={inboxSummary}
+              onRefreshInbox={refreshInboxSummary}
+            />
             {/* MASTER WEBSITE ON/OFF CONTROL BANNER */}
             <div className={`p-6 sm:p-8 rounded-3xl border shadow-2xl transition-all ${
               config.websiteEnabled !== false

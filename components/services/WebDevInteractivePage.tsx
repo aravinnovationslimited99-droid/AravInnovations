@@ -366,71 +366,51 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-4 sm:pt-6 lg:pt-8 pb-6 sm:pb-8 lg:pb-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
         
+        {/* Desktop Hero Background Visual (Crystal clear, unwashed right-side composition) */}
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
             src="/images/web-dev-bg.png"
             alt="Web & Application Development Strategy"
             fill
             priority
-            className="object-cover object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
+            quality={95}
+            className="object-cover object-[right_22%] opacity-100"
             sizes="(min-width: 1024px) 100vw, 1px"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/20 via-transparent to-[#FFFDF9]/60 dark:from-[#16221d]/20 dark:via-transparent dark:to-[#16221d]/60 pointer-events-none" />
+          {/* Subtle left-side blend only behind text column so right-side visual stays sharp */}
+          <div className="absolute inset-y-0 left-0 w-[60%] xl:w-[50%] bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/88 via-58% to-transparent dark:from-[#16221d] dark:via-[#16221d]/88 dark:via-58% dark:to-transparent pointer-events-none" />
         </div>
 
-        <AnimatedDotGrid />
-
-        <div className="max-w-[1536px] mx-auto w-full space-y-4 sm:space-y-6 relative z-10">
+        <div className="max-w-[1536px] mx-auto w-full space-y-5 sm:space-y-6 relative z-10">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
             
-            <div className="lg:col-span-7 xl:col-span-6 space-y-4 sm:space-y-5 text-left max-w-2xl">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-left max-w-2xl md:max-w-3xl lg:max-w-[460px] xl:max-w-xl">
               
-              <AnimatedSection delay={0.05} className="space-y-2">
+              <div>
                 <Breadcrumb
                   items={[
                     { label: tPhrase("SERVICES"), href: "/services" },
                     { label: service.title },
                   ]}
                 />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fce3d3] dark:bg-[#0a0a0a] border border-[#f7d7b0] text-xs font-mono font-bold text-[#f15e1c] shadow-2xs cursor-default transition-all duration-300"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#f15e1c] animate-pulse" />
-                  <span>{service.eyebrow}</span>
-                </motion.div>
-              </AnimatedSection>
+              </div>
 
-              <AnimatedSection delay={0.1} className="space-y-2">
+              <div className="space-y-2">
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight leading-[1.15] text-[#1b2823] dark:text-[#ffffff]">
                   {service.title}
                 </h1>
-              </AnimatedSection>
+              </div>
 
-              <AnimatedSection delay={0.12} className="w-full lg:hidden my-2">
-                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl border border-[#f7d7b0] dark:border-[#1a1a1a] bg-white dark:bg-[#0a0a0a] overflow-hidden shadow-lg">
-                  <Image
-                    src="/images/web-dev-mobile-hero.png"
-                    alt="Web & Application Development Strategy"
-                    fill
-                    priority
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                </div>
-              </AnimatedSection>
-
-              <AnimatedSection delay={0.14} className="space-y-2">
+              <div className="space-y-2">
                 <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] font-medium leading-relaxed max-w-2xl">
                   {service.description}
                 </p>
-              </AnimatedSection>
+              </div>
 
-              <AnimatedSection delay={0.16} className="pt-1 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link href="/contact">
                   <MagneticButton>
                     <Button3D
@@ -451,25 +431,25 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                     </Button3D>
                   </MagneticButton>
                 </Link>
-              </AnimatedSection>
+              </div>
 
-              <AnimatedSection delay={0.18} className="pt-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  {copy.hero.keywordTags.map((tag, i) => (
-                    <motion.span
-                      key={i}
-                      whileHover={{ scale: 1.04, y: -1 }}
-                      transition={{ duration: 0.2 }}
-                      className="px-3 py-1 rounded-lg bg-[#fefaf5]/90 dark:bg-[#0a0a0a]/90 border border-[#f7d7b0] dark:border-[#1a1a1a] text-xs font-mono font-bold text-[#7A6A5F] dark:text-[#B8ACA0] hover:text-[#f15e1c] hover:border-[#f15e1c]/40 transition-all duration-200 cursor-default"
-                    >
-                      {tag}
-                    </motion.span>
-                  ))}
+              {/* Mobile & Tablet Hero Image (< 1024px) directly below introductory content */}
+              <div className="w-full lg:hidden pt-1">
+                <div className="relative w-full aspect-[5/4] sm:aspect-[4/3] md:aspect-[16/10] rounded-2xl border border-[#f7d7b0] dark:border-[#1a1a1a] bg-white dark:bg-[#0a0a0a] overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/web-dev-mobile-hero.png"
+                    alt="Web & Application Development Strategy"
+                    fill
+                    priority
+                    quality={95}
+                    className="object-cover object-center"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 92vw, 50vw"
+                  />
                 </div>
-              </AnimatedSection>
+              </div>
             </div>
 
-            <div className="hidden lg:block lg:col-span-5 xl:col-span-6 h-full min-h-[260px]" />
+            <div className="hidden lg:block lg:col-span-6 h-full min-h-[200px]" />
           </div>
         </div>
       </section>
@@ -477,7 +457,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-7 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -498,11 +478,8 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
               </AnimatedSection>
             </div>
 
-            <div className="lg:col-span-7 space-y-4 text-left">
+            <div className="lg:col-span-7 space-y-3 text-left">
               <AnimatedSection delay={0.12} className="space-y-2">
-                <Badge variant="secondary" size="md">
-                  {copy.visualBreak.badge}
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                   {copy.visualBreak.heading}
                 </h2>
@@ -539,14 +516,11 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="capabilities" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                {copy.capabilities.badge}
-              </Badge>
+            <div className="max-w-3xl space-y-2 text-left">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 {copy.capabilities.heading}
               </h2>
@@ -571,14 +545,11 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 4. ARCHITECTURE FLOW PIPELINE */}
-      <section id="architecture-flow" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="architecture-flow" className="relative py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                {copy.architectureFlow.badge}
-              </Badge>
+            <div className="text-center max-w-3xl mx-auto space-y-2">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 {copy.architectureFlow.heading}
               </h2>
@@ -683,14 +654,11 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 6. ENGAGEMENT MODELS */}
-      <section id="engagement-models" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
+      <section id="engagement-models" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                {copy.engagement.badge}
-              </Badge>
+            <div className="text-center max-w-3xl mx-auto space-y-2">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 {copy.engagement.heading}
               </h2>
@@ -721,15 +689,12 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8">
+      <section id="insights" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
-              <div className="space-y-2 text-left">
-                <Badge variant="secondary" size="md">
-                  {copy.insights.badge}
-                </Badge>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-3">
+              <div className="space-y-1 text-left">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                   {copy.insights.heading}
                 </h2>
@@ -792,14 +757,11 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-4xl mx-auto space-y-8 text-left">
+      <section id="faq" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+        <div className="max-w-4xl mx-auto space-y-5 text-left">
           
           <AnimatedSection>
-            <div className="text-center space-y-3">
-              <Badge variant="secondary" size="md">
-                {copy.faq.badge}
-              </Badge>
+            <div className="text-center">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 {copy.faq.heading}
               </h2>
@@ -851,14 +813,11 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
+      <section className="relative py-7 sm:py-9 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-4 text-left">
           
           <AnimatedSection>
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono font-bold text-[#f15e1c] uppercase tracking-wider block">
-                {copy.ecosystem.eyebrow}
-              </span>
+            <div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight">
                 {copy.ecosystem.heading}
               </h3>
@@ -891,15 +850,10 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* FINAL CTA */}
-      <section id="contact" className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-12">
+      <section id="contact" className="relative py-8 sm:py-12 px-4 sm:px-6 lg:px-12">
         <AnimatedSection>
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-8 sm:p-14 border-2 border-[#fab60a] shadow-2xl space-y-6 text-center relative overflow-hidden">
-            <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/40 text-xs font-mono font-bold text-white">
-                <Sparkles className="w-3.5 h-3.5 text-[#ffec69]" />
-                <span>{copy.finalCta.badge}</span>
-              </div>
-
+          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-6 sm:p-10 border-2 border-[#fab60a] shadow-2xl space-y-5 text-center relative overflow-hidden">
+            <div className="relative z-10 max-w-3xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
                 {copy.finalCta.heading}
               </h2>

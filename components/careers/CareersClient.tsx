@@ -320,9 +320,9 @@ export function CareersClient({
 
   return (
     <div className="bg-[#FEFAF5] dark:bg-[#16221d] text-[#16221D] dark:text-white transition-colors duration-300 overflow-x-hidden">
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-4 sm:pt-6 pb-10 sm:pb-12 space-y-8 sm:space-y-10">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-3 sm:pt-4 pb-6 sm:pb-8 space-y-5 sm:space-y-6">
         {/* SECTION 2 — HERO */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
             <ScrollReveal direction="up">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fcebd7] dark:bg-[#f15e1c]/15 border border-[#f7d7b0] dark:border-[#f15e1c]/30 text-[11px] font-bold uppercase tracking-[0.14em] text-[#16221D] dark:text-[#f7d7b0]">
@@ -393,9 +393,9 @@ export function CareersClient({
         </section>
 
         {/* SECTION 3 — WHY WORK WITH US? */}
-        <section className="space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
-            <div className="lg:col-span-6 space-y-1.5">
+        <section className="space-y-5 sm:space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-end">
+            <div className="lg:col-span-6 space-y-1">
               <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
                 {tPhrase("THE ARAV ADVANTAGE")}
               </p>
@@ -403,14 +403,14 @@ export function CareersClient({
                 {tPhrase("Why Work With Us?")}
               </h2>
             </div>
-            <div className="lg:col-span-6 lg:border-s-2 lg:border-[#f15e1c]/50 lg:ps-6">
+            <div className="lg:col-span-6">
               <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
                 {tPhrase("A culture where ideas turn into products, people grow into leaders, and technology creates real impact.")}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 text-center">
             {advantages.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -431,9 +431,9 @@ export function CareersClient({
         </section>
 
         {/* SECTION 4 — BENEFITS & PERKS */}
-        <section className="rounded-3xl bg-[#fef1e2] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-white/10 p-6 sm:p-8 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-3 lg:border-e border-[#f15e1c]/35 lg:pe-6 space-y-1">
+        <section className="rounded-3xl bg-[#fef1e2] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-white/10 p-5 sm:p-6 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-3 space-y-1">
               <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
                 {tPhrase("PEOPLE FIRST")}
               </p>
@@ -460,7 +460,7 @@ export function CareersClient({
         </section>
 
         {/* SECTION 5 — OPEN POSITIONS */}
-        <section id="open-positions" className="scroll-mt-24 space-y-5">
+        <section id="open-positions" className="scroll-mt-24 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
@@ -585,7 +585,7 @@ export function CareersClient({
         </section>
 
         {/* SECTION 6 — LIFE AT ARAV / CULTURE GALLERY */}
-        <section id="culture-gallery" className="scroll-mt-24 space-y-6">
+        <section id="culture-gallery" className="scroll-mt-24 space-y-4">
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-1">
               <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
@@ -637,7 +637,7 @@ export function CareersClient({
         </section>
 
         {/* SECTION 7 — OUR HIRING PROCESS */}
-        <section className="space-y-8">
+        <section className="space-y-5">
           <div className="space-y-1">
             <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
               {tPhrase("HOW TO JOIN")}
@@ -647,11 +647,7 @@ export function CareersClient({
             </h2>
           </div>
 
-          <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute top-7 start-[12%] end-[12%] border-t-2 border-dashed border-[#f15e1c]/40 z-0"
-            />
+          <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {hiringSteps.map((step) => {
               const Icon = step.icon;
               return (
@@ -672,14 +668,14 @@ export function CareersClient({
         </section>
 
         {/* SECTION 8 — FINAL ORANGE CTA BANNER */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#f15e1c] via-[#f46b28] to-[#ff8b42] text-white p-7 sm:p-10 shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <section className="rounded-3xl bg-gradient-to-r from-[#f15e1c] via-[#f46b28] to-[#ff8b42] text-white p-5 sm:p-7 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-4">
               <h2 className="text-2xl sm:text-3xl font-extrabold font-display leading-tight">
                 {tPhrase("Ready to Build What's Next?")}
               </h2>
             </div>
-            <div className="lg:col-span-5 lg:border-s lg:border-white/35 lg:ps-6">
+            <div className="lg:col-span-5">
               <p className="text-sm sm:text-base text-white/95 leading-relaxed">
                 {tPhrase("Explore opportunities, work on impactful products, and grow your career with Arav Innovations.")}
               </p>
@@ -698,8 +694,8 @@ export function CareersClient({
         </section>
 
         {/* APPLICATION FORM (Preserves full Phase 2 recruitment backend) */}
-        <section id="apply" className="scroll-mt-24 rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-6 sm:p-10 shadow-sm">
-          <div className="max-w-3xl space-y-2 mb-8">
+        <section id="apply" className="scroll-mt-24 rounded-3xl bg-white dark:bg-[#1e2d27] border border-[#f7d7b0] dark:border-white/10 p-5 sm:p-7 shadow-sm">
+          <div className="max-w-3xl space-y-2 mb-5">
             <p className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
               {tPhrase("APPLY NOW")}
             </p>

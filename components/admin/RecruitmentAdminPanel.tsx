@@ -68,6 +68,38 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
   const [selectedApp, setSelectedApp] = React.useState<JobApplication | null>(null);
   const [appHistory, setAppHistory] = React.useState<StatusHistoryEntry[]>([]);
   const [appNotes, setAppNotes] = React.useState<InternalNote[]>([]);
+  const [appInterviews, setAppInterviews] = React.useState<Array<{
+    id: string;
+    round_name: string;
+    scheduled_at: string;
+    interviewer_name: string;
+    interview_mode: string;
+    meeting_link?: string;
+    status: string;
+  }>>([]);
+  const [appOffers, setAppOffers] = React.useState<Array<{
+    id: string;
+    offered_role: string;
+    fixed_component: number;
+    variable_component: number;
+    currency: string;
+    joining_date: string;
+    status: string;
+  }>>([]);
+  const [interviewForm, setInterviewForm] = React.useState({
+    round_name: "Technical Round 1",
+    scheduled_at: "",
+    interviewer_name: "",
+    interview_mode: "Video",
+    meeting_link: "",
+  });
+  const [offerForm, setOfferForm] = React.useState({
+    offered_role: "",
+    fixed_component: "",
+    variable_component: "0",
+    currency: "INR",
+    joining_date: "",
+  });
   const [statusNote, setStatusNote] = React.useState("");
   const [newStatus, setNewStatus] = React.useState<ApplicationStatus>("New Application");
   const [newNote, setNewNote] = React.useState("");
@@ -158,12 +190,25 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
     setStatusNote("");
     setNewNote("");
     try {
-      const res = await fetch(`/api/admin/recruitment/applications/${app.id}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      setSelectedApp(data.application);
-      setAppHistory(data.history || []);
-      setAppNotes(data.notes || []);
+      const [detailRes, intRes, offRes] = await Promise.all([
+        fetch(`/api/admin/recruitment/applications/${app.id}`),
+        fetch(`/api/admin/recruitment/applications/${app.id}/interviews`),
+        fetch(`/api/admin/recruitment/applications/${app.id}/offers`),
+      ]);
+      if (detailRes.ok) {
+        const data = await detailRes.json();
+        setSelectedApp(data.application);
+        setAppHistory(data.history || []);
+        setAppNotes(data.notes || []);
+      }
+      if (intRes.ok) {
+        const intData = await intRes.json();
+        setAppInterviews(intData.interviews || []);
+      }
+      if (offRes.ok) {
+        const offData = await offRes.json();
+        setAppOffers(offData.offers || []);
+      }
     } catch {
       // ignore
     }
@@ -211,6 +256,68 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
       notify("Internal note saved.");
     } catch {
       setErrorMsg("Network error saving note.");
+    }
+  };
+
+  const handleScheduleInterview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedApp || !interviewForm.scheduled_at || !interviewForm.interviewer_name.trim()) return;
+    try {
+      const res = await fetch(`/api/admin/recruitment/applications/${selectedApp.id}/interviews`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(interviewForm),
+      });
+      if (!res.ok) {
+        setErrorMsg("Failed to schedule interview.");
+        return;
+      }
+      const data = await res.json();
+      if (data.interview) setAppInterviews((prev) => [data.interview, ...prev]);
+      setInterviewForm({
+        round_name: "Technical Round 1",
+        scheduled_at: "",
+        interviewer_name: "",
+        interview_mode: "Video",
+        meeting_link: "",
+      });
+      notify("Interview scheduled.");
+    } catch {
+      setErrorMsg("Network error scheduling interview.");
+    }
+  };
+
+  const handleCreateOffer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedApp || !offerForm.offered_role.trim() || !offerForm.fixed_component) return;
+    try {
+      const res = await fetch(`/api/admin/recruitment/applications/${selectedApp.id}/offers`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offered_role: offerForm.offered_role.trim(),
+          fixed_component: Number(offerForm.fixed_component),
+          variable_component: Number(offerForm.variable_component || 0),
+          currency: offerForm.currency,
+          joining_date: offerForm.joining_date || undefined,
+        }),
+      });
+      if (!res.ok) {
+        setErrorMsg("Failed to create offer.");
+        return;
+      }
+      const data = await res.json();
+      if (data.offer) setAppOffers((prev) => [data.offer, ...prev]);
+      setOfferForm({
+        offered_role: "",
+        fixed_component: "",
+        variable_component: "0",
+        currency: "INR",
+        joining_date: "",
+      });
+      notify("Offer created.");
+    } catch {
+      setErrorMsg("Network error creating offer.");
     }
   };
 
@@ -752,6 +859,115 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
                     <p className="text-[11px] text-[#4a5c55] dark:text-[#d3eee4] mt-1">
                       {n.admin_email} • {new Date(n.created_at).toLocaleString()}
                     </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Interview Management */}
+            <div className="space-y-3 pt-2 border-t border-[#f7d7b0]/60 dark:border-white/10">
+              <h3 className="text-sm font-bold">Interview Rounds ({appInterviews.length})</h3>
+              <form onSubmit={handleScheduleInterview} className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <input
+                  type="text"
+                  required
+                  value={interviewForm.round_name}
+                  onChange={(e) => setInterviewForm((p) => ({ ...p, round_name: e.target.value }))}
+                  placeholder="Round name"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="datetime-local"
+                  required
+                  value={interviewForm.scheduled_at}
+                  onChange={(e) => setInterviewForm((p) => ({ ...p, scheduled_at: e.target.value }))}
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="text"
+                  required
+                  value={interviewForm.interviewer_name}
+                  onChange={(e) => setInterviewForm((p) => ({ ...p, interviewer_name: e.target.value }))}
+                  placeholder="Interviewer name"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="url"
+                  value={interviewForm.meeting_link}
+                  onChange={(e) => setInterviewForm((p) => ({ ...p, meeting_link: e.target.value }))}
+                  placeholder="Meeting link (optional)"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <Button type="submit" variant="secondary" size="sm" className="sm:col-span-2">
+                  Schedule Interview
+                </Button>
+              </form>
+              <div className="space-y-2">
+                {appInterviews.map((iv) => (
+                  <div key={iv.id} className="p-3 rounded-xl bg-[#FEFAF5] dark:bg-[#1e2d27] text-xs flex items-center justify-between">
+                    <div>
+                      <p className="font-semibold">{iv.round_name} • {iv.interviewer_name}</p>
+                      <p className="text-[11px] text-[#4a5c55] dark:text-[#d3eee4]">
+                        {new Date(iv.scheduled_at).toLocaleString()} ({iv.interview_mode})
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-orange-100 text-[#F15E1C] text-[10px] font-bold uppercase">
+                      {iv.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Offers */}
+            <div className="space-y-3 pt-2 border-t border-[#f7d7b0]/60 dark:border-white/10">
+              <h3 className="text-sm font-bold">Offers ({appOffers.length})</h3>
+              <form onSubmit={handleCreateOffer} className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <input
+                  type="text"
+                  required
+                  value={offerForm.offered_role}
+                  onChange={(e) => setOfferForm((p) => ({ ...p, offered_role: e.target.value }))}
+                  placeholder="Offered role"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="number"
+                  required
+                  value={offerForm.fixed_component}
+                  onChange={(e) => setOfferForm((p) => ({ ...p, fixed_component: e.target.value }))}
+                  placeholder="Fixed compensation"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="text"
+                  value={offerForm.currency}
+                  onChange={(e) => setOfferForm((p) => ({ ...p, currency: e.target.value }))}
+                  placeholder="Currency (INR/AED/USD)"
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <input
+                  type="date"
+                  value={offerForm.joining_date}
+                  onChange={(e) => setOfferForm((p) => ({ ...p, joining_date: e.target.value }))}
+                  className="px-3 py-2 rounded-xl border border-[#f7d7b0] dark:border-white/15 bg-[#FEFAF5] dark:bg-[#1e2d27]"
+                />
+                <Button type="submit" variant="primary" size="sm" className="sm:col-span-2">
+                  Issue Offer
+                </Button>
+              </form>
+              <div className="space-y-2">
+                {appOffers.map((of) => (
+                  <div key={of.id} className="p-3 rounded-xl bg-[#FEFAF5] dark:bg-[#1e2d27] text-xs flex items-center justify-between">
+                    <div>
+                      <p className="font-semibold">{of.offered_role}</p>
+                      <p className="text-[11px] text-[#4a5c55] dark:text-[#d3eee4]">
+                        {of.currency} {of.fixed_component.toLocaleString()} {of.joining_date ? `• Joining ${of.joining_date}` : ""}
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#2E936F] text-[10px] font-bold uppercase">
+                      {of.status}
+                    </span>
                   </div>
                 ))}
               </div>

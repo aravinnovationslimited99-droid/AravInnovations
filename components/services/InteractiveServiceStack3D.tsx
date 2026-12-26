@@ -23,6 +23,8 @@ import {
 import { cn } from "@/lib/utils";
 import { ServicesGlobe3D } from "./ServicesGlobe3D";
 import { renderService3DIcon } from "./ServiceNavIcons3D";
+import { MobileExpertiseView } from "./MobileExpertiseView";
+import { getLocalizedServices } from "@/data/localized-services";
 
 export interface ServiceCategoryGroup {
   groupName: string;
@@ -236,7 +238,11 @@ const renderServiceIcon = (iconName: string, className?: string) => {
 const ARC_OFFSETS_PX = [48, 22, 6, 0, 0, 6, 22, 48];
 
 export function InteractiveServiceStack3D() {
-  const { tPhrase } = useI18n();
+  const { tPhrase, locale } = useI18n();
+  const mobileServices = React.useMemo(
+    () => getLocalizedServices(locale),
+    [locale]
+  );
   const sectionRef = React.useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = React.useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
@@ -301,11 +307,20 @@ export function InteractiveServiceStack3D() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="what-we-do-heading"
-      className="relative w-full py-3 sm:py-4 lg:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
-    >
+    <>
+      {/* Mobile & Tablet Experience (< 1024px) */}
+      <MobileExpertiseView
+        services={mobileServices}
+        locale={locale}
+        embedded
+      />
+
+      {/* Desktop Experience (1024px+) — Preserved Intact */}
+      <section
+        ref={sectionRef}
+        aria-labelledby="what-we-do-heading"
+        className="hidden lg:block relative w-full py-3 sm:py-4 lg:py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#ffffff] dark:bg-[#16221d] text-[#1b2823] dark:text-[#ffffff] overflow-hidden"
+      >
       {/* Subtle warm ambient glow behind the section */}
       <div
         aria-hidden="true"
@@ -619,6 +634,7 @@ export function InteractiveServiceStack3D() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

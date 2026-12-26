@@ -141,7 +141,18 @@
     "description": "Arav Innovations bietet End-to-End-Kapazitäten von IT-Strategie bis Software-Engineering.",
     "customEngagementTitle": "Benötigen Sie ein maßgeschneidertes Paket?",
     "customEngagementDesc": "Sprechen Sie mit unserer Geschäftsführung für ein individuelles Projektmodell.",
-    "discussScope": "Umfang Besprechen"
+    "discussScope": "Umfang Besprechen",
+    "mobileHeroPrefix": "Die Expertise hinter",
+    "mobileHeroHighlight": "Ihrem nächsten Schritt.",
+    "mobileHeroDesc": "Wir helfen Unternehmen, mit Technologie, Strategie und kreativer Expertise zu bauen, zu skalieren und zu transformieren.",
+    "ourServices": "Unsere Leistungen",
+    "servicesCount": "08 Leistungen",
+    "exploreService": "Leistung entdecken",
+    "bookConsultation": "Beratung buchen",
+    "readyTitle": "Bereit für den nächsten Schritt?",
+    "readyDesc": "Entdecken Sie, wie unsere Leistungen Ihnen helfen, Ihr Unternehmen aufzubauen und zu skalieren.",
+    "toggleService": "Leistungsdetails umschalten",
+    "aiSolutionsTitle": "KI-Lösungen"
   },
   "CaseStudiesPage": {
     "badge": "Fallstudien",

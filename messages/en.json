@@ -141,7 +141,18 @@
     "description": "We partner with growing enterprises and mid-market organizations to modernize technology infrastructure, build scalable web and app platforms, accelerate digital market growth, and enforce data compliance across global operations.",
     "customEngagementTitle": "Require a Tailored Multi-Practice Solution?",
     "customEngagementDesc": "Combine strategic advisory, full-stack software development, and dedicated talent pods in a single unified engagement structure.",
-    "discussScope": "Discuss Your Project & Scope"
+    "discussScope": "Discuss Your Project & Scope",
+    "mobileHeroPrefix": "The Expertise Behind",
+    "mobileHeroHighlight": "Your Next Move.",
+    "mobileHeroDesc": "We help businesses build, scale and transform with technology, strategy and creative expertise.",
+    "ourServices": "Our Services",
+    "servicesCount": "08 Services",
+    "exploreService": "Explore Service",
+    "bookConsultation": "Book a Consultation",
+    "readyTitle": "Ready for What's Next?",
+    "readyDesc": "Explore how our services can help you build, scale and grow your business.",
+    "toggleService": "Toggle service details",
+    "aiSolutionsTitle": "AI Solutions"
   },
   "CaseStudiesPage": {
     "badge": "Enterprise Case Studies",

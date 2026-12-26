@@ -141,7 +141,18 @@
     "description": "Arav Innovations ofrece capacidades integrales en estrategia tecnológica, ingeniería de software, marketing digital B2B y gobernanza de datos.",
     "customEngagementTitle": "¿Necesita una Colaboración Personalizada?",
     "customEngagementDesc": "Nuestras colaboraciones combinan asesoría estratégica, ejecución full-stack y talento dedicado. Hable con nuestros líderes.",
-    "discussScope": "Discutir su Alcance Empresarial"
+    "discussScope": "Discutir su Alcance Empresarial",
+    "mobileHeroPrefix": "La experiencia detrás de",
+    "mobileHeroHighlight": "tu próximo paso.",
+    "mobileHeroDesc": "Ayudamos a las empresas a construir, escalar y transformarse con tecnología, estrategia y experiencia creativa.",
+    "ourServices": "Nuestros Servicios",
+    "servicesCount": "08 Servicios",
+    "exploreService": "Explorar servicio",
+    "bookConsultation": "Reservar consulta",
+    "readyTitle": "¿Listo para lo que sigue?",
+    "readyDesc": "Descubre cómo nuestros servicios pueden ayudarte a construir, escalar y hacer crecer tu negocio.",
+    "toggleService": "Alternar detalles del servicio",
+    "aiSolutionsTitle": "Soluciones de IA"
   },
   "CaseStudiesPage": {
     "badge": "Casos de Estudio Empresariales",

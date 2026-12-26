@@ -2,6 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { getServices } from "@/lib/cms";
 import { ServiceCard } from "@/components/services/ServiceCard";
+import { MobileExpertiseView } from "@/components/services/MobileExpertiseView";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,12 @@ export default async function ServicesHubPage({
   return (
     <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 scroll-mt-24 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Services & Practices", url: "/services" }]} />
-      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8 sm:space-y-10">
+
+      {/* Mobile & Tablet Experience (< lg) */}
+      <MobileExpertiseView services={allServices} locale={locale} />
+
+      {/* Existing Desktop Experience (lg+) — Preserved Intact */}
+      <div className="hidden lg:block w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8 sm:space-y-10">
         
         {/* Services Page Hero */}
         <ScrollReveal direction="up">

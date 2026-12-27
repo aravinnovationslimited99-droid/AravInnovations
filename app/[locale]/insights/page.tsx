@@ -42,9 +42,9 @@ export default async function InsightsPage() {
   return (
     <div className="w-full pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#FEFAF5] dark:bg-[#16221d] transition-colors duration-300 overflow-x-hidden">
       <BreadcrumbSchema items={[{ name: "Insights", url: "/insights" }]} />
-      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-6 sm:space-y-8">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-4 sm:space-y-5">
         {/* Insights Hero */}
-        <div className="w-full max-w-5xl space-y-2.5">
+        <div className="w-full space-y-1.5 sm:space-y-2">
           <ScrollReveal direction="up">
             <Breadcrumb items={[{ label: "Insights & Perspectives" }]} />
           </ScrollReveal>

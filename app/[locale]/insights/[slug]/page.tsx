@@ -89,7 +89,7 @@ export default async function InsightPostDetailPage({
   const canonicalUrl = `https://aravinnovations.com/insights/${post.slug}`;
 
   return (
-    <div className="pt-24 sm:pt-28 pb-16 sm:pb-24 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
+    <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">
       <BreadcrumbSchema
         items={[
           { name: "Insights", url: "/insights" },
@@ -106,9 +106,9 @@ export default async function InsightPostDetailPage({
         category={post.category}
       />
 
-      <div className="w-full max-w-5xl lg:max-w-6xl xl:max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-5 sm:space-y-6">
         {/* Navigation & Breadcrumb */}
-        <div className="space-y-6">
+        <div className="space-y-3 sm:space-y-4">
           <ScrollReveal direction="up">
             <div className="flex items-center justify-between">
               <Breadcrumb
@@ -128,7 +128,7 @@ export default async function InsightPostDetailPage({
 
           {/* Post Header */}
           <ScrollReveal direction="up" delay={0.1}>
-            <div className="space-y-4">
+            <div className="space-y-2.5 sm:space-y-3">
               <div className="flex flex-wrap items-center gap-3">
                 <Badge variant="secondary" size="md">
                   {post.category}
@@ -216,20 +216,20 @@ export default async function InsightPostDetailPage({
         {post.contentHtml ? (
           <ScrollReveal direction="up" delay={0.1}>
             <article
-              className="article-content space-y-6 text-base text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed
-                [&_h1]:text-3xl [&_h1]:font-extrabold [&_h1]:font-display [&_h1]:text-[#3A2E27] [&_h1]:dark:text-[#FAF5EE] [&_h1]:mt-8 [&_h1]:mb-4
-                [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:font-display [&_h2]:text-[#3A2E27] [&_h2]:dark:text-[#FAF5EE] [&_h2]:mt-8 [&_h2]:mb-4
-                [&_h3]:text-xl [&_h3]:font-bold [&_h3]:font-display [&_h3]:text-[#3A2E27] [&_h3]:dark:text-[#FAF5EE] [&_h3]:mt-6 [&_h3]:mb-3
-                [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:text-[#3A2E27] [&_h4]:dark:text-[#FAF5EE] [&_h4]:mt-4 [&_h4]:mb-2
-                [&_p]:mb-4 [&_p]:leading-relaxed
+              className="article-content space-y-3.5 text-base text-[#7A6A5F] dark:text-[#B8ACA0] leading-normal
+                [&_h1]:text-3xl [&_h1]:font-extrabold [&_h1]:font-display [&_h1]:text-[#3A2E27] [&_h1]:dark:text-[#FAF5EE] [&_h1]:mt-5 [&_h1]:mb-2
+                [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:font-display [&_h2]:text-[#3A2E27] [&_h2]:dark:text-[#FAF5EE] [&_h2]:mt-5 [&_h2]:mb-2
+                [&_h3]:text-xl [&_h3]:font-bold [&_h3]:font-display [&_h3]:text-[#3A2E27] [&_h3]:dark:text-[#FAF5EE] [&_h3]:mt-4 [&_h3]:mb-1.5
+                [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:text-[#3A2E27] [&_h4]:dark:text-[#FAF5EE] [&_h4]:mt-3 [&_h4]:mb-1
+                [&_p]:mb-2.5 [&_p]:leading-normal
                 [&_a]:text-[#f15e1c] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-[#d04d13]
                 [&_strong]:font-bold [&_strong]:text-[#3A2E27] [&_strong]:dark:text-[#FAF5EE]
                 [&_b]:font-bold [&_b]:text-[#3A2E27] [&_b]:dark:text-[#FAF5EE]
                 [&_em]:italic [&_i]:italic
-                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:my-4
-                [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_ol]:my-4
+                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_ul]:my-2.5
+                [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-1 [&_ol]:my-2.5
                 [&_li]:pl-1
-                [&_blockquote]:italic [&_blockquote]:bg-[#FBF3EA] [&_blockquote]:dark:bg-[#1A1613] [&_blockquote]:p-5 [&_blockquote]:rounded-2xl [&_blockquote]:my-6
+                [&_blockquote]:italic [&_blockquote]:bg-[#FBF3EA] [&_blockquote]:dark:bg-[#1A1613] [&_blockquote]:p-4 [&_blockquote]:rounded-2xl [&_blockquote]:my-4
                 [&_img]:max-w-full [&_img]:w-auto [&_img]:mx-auto [&_img]:h-auto [&_img]:object-contain [&_img]:rounded-2xl [&_img]:my-6 [&_img]:shadow-sm
                 [&_figure]:my-6 [&_figure]:space-y-2
                 [&_figcaption]:text-xs [&_figcaption]:text-center [&_figcaption]:text-[#7A6A5F] [&_figcaption]:dark:text-[#B8ACA0] [&_figcaption]:italic"
@@ -237,14 +237,14 @@ export default async function InsightPostDetailPage({
             />
           </ScrollReveal>
         ) : (
-          <article className="space-y-10">
+          <article className="space-y-6">
             {post.sections.map((section, sIdx) => (
               <ScrollReveal key={sIdx} direction="up" delay={0.1}>
-                <div className="space-y-4">
+                <div className="space-y-2.5">
                   <h2 className="text-2xl font-bold font-display text-[#3A2E27] dark:text-[#FAF5EE]">
                     {section.heading}
                   </h2>
-                  <div className="space-y-4 text-base text-[#7A6A5F] dark:text-[#B8ACA0] leading-relaxed">
+                  <div className="space-y-2.5 text-base text-[#7A6A5F] dark:text-[#B8ACA0] leading-normal">
                     {section.body.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
                     ))}

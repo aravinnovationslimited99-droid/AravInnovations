@@ -310,8 +310,8 @@ export function MobileExpertiseView({
                                 src={imageSrc}
                                 alt={displayTitle}
                                 fill
-                                sizes="(max-width: 640px) 45vw, 240px"
-                                className="object-cover"
+                                sizes="(max-width: 419px) 100vw, (max-width: 640px) 45vw, 240px"
+                                className="object-contain object-center"
                               />
                             </div>
 

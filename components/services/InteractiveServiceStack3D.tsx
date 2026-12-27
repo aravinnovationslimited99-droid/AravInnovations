@@ -49,13 +49,13 @@ export interface ServiceItem {
 
 export const groupedServicesData: ServiceCategoryGroup[] = [
   {
-    groupName: "DIGITAL GROWTH",
-    description: "Data-driven B2B demand generation, brand positioning, and organic search visibility.",
+    groupName: "Digital Engineering & Growth (Secondary Division)",
+    description: "Custom web and mobile application development, enterprise platforms, and performance marketing—delivered through our dedicated digital services unit.",
     services: [
       {
         id: 0,
         number: "01",
-        groupCategory: "DIGITAL GROWTH",
+        groupCategory: "Digital Engineering & Growth (Secondary Division)",
         category: "B2B Demand Gen",
         name: "Digital Marketing & Brand Development",
         shortName: "Digital Marketing & Brand Development",
@@ -73,7 +73,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
       {
         id: 1,
         number: "02",
-        groupCategory: "DIGITAL GROWTH",
+        groupCategory: "Digital Engineering & Growth (Secondary Division)",
         category: "Search & AEO",
         name: "SEO Services",
         shortName: "SEO Services",
@@ -91,13 +91,13 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
     ],
   },
   {
-    groupName: "TECHNOLOGY & ENGINEERING",
-    description: "Core strategy, scalable software architecture, and AI-powered enterprise systems.",
+    groupName: "Cloud Security & IT Strategy",
+    description: "Security architecture and transformation roadmaps across AWS, Azure, and GCP, along with M&A security due diligence and Transition & Transformation (T&T) advisory.",
     services: [
       {
         id: 2,
         number: "03",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
+        groupCategory: "Cloud Security & IT Strategy",
         category: "Strategy & Architecture",
         name: "IT Strategy & Implementation",
         shortName: "IT Strategy & Implementation",
@@ -115,7 +115,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
       {
         id: 3,
         number: "04",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
+        groupCategory: "Digital Engineering & Growth (Secondary Division)",
         category: "Software & Web Platforms",
         name: "Web & Application Development",
         shortName: "Web & Application Development",
@@ -133,7 +133,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
       {
         id: 4,
         number: "05",
-        groupCategory: "TECHNOLOGY & ENGINEERING",
+        groupCategory: "Cybersecurity Consulting & Advisory",
         category: "AI & Automation",
         name: "AI Portfolio / AI Solutions",
         shortName: "AI Solutions",
@@ -151,13 +151,13 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
     ],
   },
   {
-    groupName: "GOVERNANCE & ASSURANCE",
-    description: "Risk management frameworks, DPDP compliance, and cloud system architecture audits.",
+    groupName: "GRC & Regulatory Compliance",
+    description: "End-to-end readiness and advisory for FSRA, ADGM, ISO 27001, ISO 42001, NIST CSF, SP 800-53, PCI DSS, and HIPAA—helping you pass audits faster and maintain continuous compliance.",
     services: [
       {
         id: 5,
         number: "06",
-        groupCategory: "GOVERNANCE & ASSURANCE",
+        groupCategory: "GRC & Regulatory Compliance",
         category: "GRC & Privacy",
         name: "Risk, Compliance & Governance",
         shortName: "Risk, Compliance & Governance",
@@ -175,7 +175,7 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
       {
         id: 6,
         number: "07",
-        groupCategory: "GOVERNANCE & ASSURANCE",
+        groupCategory: "GRC & Regulatory Compliance",
         category: "System Audits",
         name: "Audit & Improvement",
         shortName: "Audit & Improvement",
@@ -193,13 +193,13 @@ export const groupedServicesData: ServiceCategoryGroup[] = [
     ],
   },
   {
-    groupName: "PEOPLE & CAPABILITY",
-    description: "Senior engineering talent pods and technical team upskilling on demand.",
+    groupName: "Cybersecurity Consulting & Advisory",
+    description: "Strategic security architecture, risk assessments, Vulnerability Assessment & Penetration Testing (VAPT), data security, and privileged access governance aligned with enterprise requirements.",
     services: [
       {
         id: 7,
         number: "08",
-        groupCategory: "PEOPLE & CAPABILITY",
+        groupCategory: "Cybersecurity Consulting & Advisory",
         category: "Talent Pods",
         name: "Training & Staff Augmentation",
         shortName: "Training & Staff Augmentation",
@@ -346,12 +346,12 @@ export function InteractiveServiceStack3D() {
             id="what-we-do-heading"
             className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] tracking-tight text-[#16221d] dark:text-[#ffffff] leading-[1.1] lg:whitespace-nowrap"
           >
-            {tPhrase("The Expertise Behind")}{" "}
-            <span className="text-[#f15e1c]">{tPhrase("Your Next Move.")}</span>
+            {tPhrase("Advisory & Consulting Built")}{" "}
+            <span className="text-[#f15e1c]">{tPhrase("for Regulated Enterprises")}</span>
           </h2>
 
           <p className="mt-1.5 text-sm sm:text-base text-[#1b2823]/75 dark:text-[#ffffff]/75 leading-snug lg:whitespace-nowrap">
-            {tPhrase("We help businesses build, scale and transform with technology, strategy and creative expertise.")}
+            {tPhrase("Practical, audit-ready cybersecurity and technology strategy tailored for the GCC and global markets.")}
           </p>
         </div>
 

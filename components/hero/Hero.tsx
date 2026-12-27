@@ -71,16 +71,16 @@ export function Hero() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 lg:self-start lg:pt-10 xl:pt-12 text-left flex flex-col items-start"
           >
-            <h1 className="w-full text-left font-display font-extrabold text-[40px] sm:text-[58px] lg:text-[68px] xl:text-[78px] 2xl:text-[84px] text-[#16221d] dark:text-[#ffffff] tracking-[-0.03em] leading-[0.99] mb-5">
+            <h1 className="w-full text-left font-display font-extrabold text-[36px] sm:text-[52px] lg:text-[54px] xl:text-[62px] 2xl:text-[70px] text-[#16221d] dark:text-[#ffffff] tracking-[-0.03em] leading-[1.02] mb-5">
               <span className="block overflow-hidden py-0.5">
                 <motion.span
                   custom={0.12}
                   initial="hidden"
                   animate="visible"
                   variants={lineVariants}
-                  className="block whitespace-nowrap"
+                  className="block"
                 >
-                  {tPhrase("Turning Business")}
+                  {tPhrase("Enterprise Cybersecurity")}
                 </motion.span>
               </span>
               <span className="block overflow-hidden py-0.5">
@@ -89,9 +89,9 @@ export function Hero() {
                   initial="hidden"
                   animate="visible"
                   variants={lineVariants}
-                  className="block whitespace-nowrap"
+                  className="block"
                 >
-                  {tPhrase("Goals into Real")}
+                  {tPhrase("Advisory & Purpose")}
                 </motion.span>
               </span>
               <span className="block overflow-hidden py-0.5">
@@ -100,9 +100,9 @@ export function Hero() {
                   initial="hidden"
                   animate="visible"
                   variants={lineVariants}
-                  className="block text-[#f15e1c] whitespace-nowrap"
+                  className="block text-[#f15e1c]"
                 >
-                  {tPhrase("Digital Impact.")}
+                  {tPhrase("Built GRC Software")}
                 </motion.span>
               </span>
             </h1>
@@ -114,7 +114,7 @@ export function Hero() {
               variants={fadeUpVariants}
               className="text-left text-base sm:text-lg lg:text-[20px] xl:text-[21px] text-[#4a5c55] dark:text-[#d3eee4] max-w-[620px] leading-[1.5] mb-8"
             >
-              {tPhrase("We build, scale and modernize businesses with technology, AI and digital solutions.")}
+              {tPhrase("Arav Innovations helps regulated enterprises and high-growth organizations achieve continuous compliance, strengthen cloud security, and execute strategic initiatives—backed by our own B2B SaaS platforms, OMNiGRC and Astrav.")}
             </motion.p>
 
             {/* CTAs */}
@@ -134,7 +134,7 @@ export function Hero() {
                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                   }
                 >
-                  {tPhrase("Talk to Our Experts")}
+                  {tPhrase("Schedule a Discovery Call")}
                 </Button>
               </Link>
 
@@ -142,7 +142,7 @@ export function Hero() {
                 href="/services"
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold bg-white/95 dark:bg-[#1b2823]/90 border-[1.5px] border-[#f15e1c]/50 text-[#16221d] dark:text-[#ffffff] hover:bg-[#fef3eb] hover:text-[#f15e1c] hover:border-[#f15e1c] dark:hover:bg-[#f15e1c]/15 dark:hover:text-[#ffffff] shadow-xs transition-all duration-200 hover:-translate-y-0.5 min-h-[52px]"
               >
-                {tPhrase("Explore Our Services")}
+                {tPhrase("Explore Our Products")}
               </Link>
             </motion.div>
 

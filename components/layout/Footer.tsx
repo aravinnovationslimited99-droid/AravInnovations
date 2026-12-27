@@ -179,7 +179,8 @@ const companyLinks = [
 const exploreLinks = [
   { label: "Blog / Insights", href: "/insights" },
   { label: "Case Studies / Our Work", href: "/case-studies" },
-  { label: "Platforms & Products", href: "/products" },
+  { label: "OMNiGRC", href: "https://omnigrc.co", external: true },
+  { label: "Astrav", href: "https://getastrav.com", external: true },
   { label: "FAQs", href: "/#faq" },
 ];
 
@@ -365,12 +366,23 @@ export function Footer() {
                 {exploreLinks.map((item) => (
                   <li key={item.label}>
                     <BorderDrawWrapper roundedClass="rounded-md" rx={6}>
-                      <Link
-                        href={item.href}
-                        className="w-full py-1.5 px-2.5 rounded-md bg-white/10 hover:bg-white/20 inline-block transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                      >
-                        {item.label}
-                      </Link>
+                      {"external" in item && item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-white/10 hover:bg-white/20 inline-block transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="w-full py-1.5 px-2.5 rounded-md bg-white/10 hover:bg-white/20 inline-block transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
                     </BorderDrawWrapper>
                   </li>
                 ))}
@@ -398,11 +410,11 @@ export function Footer() {
                 <li>
                   <BorderDrawWrapper roundedClass="rounded-md" rx={6}>
                     <a
-                      href={`mailto:${footerConfig.supportEmail}`}
+                      href="mailto:aryan@aravinnovations.com"
                       className="w-full py-1.5 px-2.5 rounded-md bg-white/10 hover:bg-white/20 inline-flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5 text-[#ffec69] shrink-0" />
-                      <span className="truncate">{footerConfig.supportEmail}</span>
+                      <span className="truncate">aryan@aravinnovations.com</span>
                     </a>
                   </BorderDrawWrapper>
                 </li>

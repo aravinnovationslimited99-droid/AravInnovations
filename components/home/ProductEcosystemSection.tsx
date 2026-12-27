@@ -21,29 +21,29 @@ const FEATURED_PRODUCTS: FeaturedProductItem[] = [
   {
     id: "omnigrc",
     name: "OMNiGRC",
-    subtitle: "Governance, Risk & Compliance Platform",
+    subtitle: "Continuous Governance, Risk & Compliance for Enterprises and MSSPs",
     bullets: [
-      "Integrated governance & risk management",
-      "Compliance & audit management",
-      "Enterprise control & monitoring",
+      "Replace fragmented spreadsheets & manual evidence",
+      "Multi-tenant GRC platform for compliance tracking",
+      "Audit readiness across multiple frameworks",
     ],
     image: "/images/Homepage/Featured Products/OMNiGRC GRC Dashboard with Security Cards.png",
-    ctaLabel: "Visit OMNiGRC",
-    externalUrl: "https://omnigrc.co/",
+    ctaLabel: "Visit omnigrc.co →",
+    externalUrl: "https://omnigrc.co",
     accent: "green",
   },
   {
     id: "astrav",
     name: "Astrav",
-    subtitle: "Executive Command & Enterprise AI Platform",
+    subtitle: "Executive Command & Project Execution Platform",
     bullets: [
-      "Centralized executive command centre",
-      "AI-powered business intelligence",
-      "Enterprise operations & decision support",
+      "Real-time visibility into strategic initiatives",
+      "Cross-functional execution & accountability",
+      "One unified executive workspace",
     ],
     image: "/images/Homepage/Featured Products/Astrav Executive Office Dashboard at Sunset.png",
-    ctaLabel: "Visit Astrav",
-    externalUrl: "https://www.getastrav.com/",
+    ctaLabel: "Visit getastrav.com →",
+    externalUrl: "https://getastrav.com",
     accent: "orange",
   },
   {
@@ -221,7 +221,7 @@ export function ProductEcosystemSection() {
                         {product.name}
                       </h3>
                       <p className="mt-0.5 text-[11px] font-semibold text-[#f15e1c]">
-                        {product.subtitle}
+                        {tPhrase(product.subtitle)}
                       </p>
 
                       <ul className="mt-2.5 space-y-1">
@@ -236,7 +236,7 @@ export function ProductEcosystemSection() {
                                 isGreen ? "text-[#2e936f]" : "text-[#f15e1c]"
                               )}
                             />
-                            <span>{bullet}</span>
+                            <span>{tPhrase(bullet)}</span>
                           </li>
                         ))}
                       </ul>
@@ -267,7 +267,7 @@ export function ProductEcosystemSection() {
                           : "bg-[#f15e1c] hover:bg-[#d94e10] shadow-sm shadow-[#f15e1c]/25"
                       )}
                     >
-                      <span>{product.ctaLabel}</span>
+                      <span>{tPhrase(product.ctaLabel)}</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </a>
                   </div>

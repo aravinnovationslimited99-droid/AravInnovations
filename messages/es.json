@@ -1,10 +1,10 @@
 {
   "Navigation": {
-    "whatWeDo": "Qué Hacemos",
+    "whatWeDo": "Soluciones",
     "sevenServices": "Nuestras Líneas de Servicios",
     "viewAllServices": "Ver Todos los Servicios",
     "products": "Productos",
-    "workingWithUs": "Trabajar Con Nosotros",
+    "workingWithUs": "Asesoría",
     "process": "Proceso de 5 Pasos",
     "testimonials": "Testimonios de Clientes",
     "solutions": "Soluciones Industriales",
@@ -12,9 +12,9 @@
     "insights": "Artículos e Insights",
     "careers": "Carreras",
     "about": "Nosotros",
-    "contact": "Contacto y Consultas",
-    "contactUs": "Contáctanos",
-    "talkToExpert": "Hablar con un Experto",
+    "contact": "Contacto",
+    "contactUs": "Contacto",
+    "talkToExpert": "Reservar una consulta de seguridad",
     "companyEngagements": "Compañía y Proyectos"
   },
   "Hero": {

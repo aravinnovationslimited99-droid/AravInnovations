@@ -20,6 +20,12 @@ interface LeadFormProps {
   source?: string;
 }
 
+const TIER_SERVICE_MAP: Record<string, string> = {
+  "security-compliance-gap-assessment": "Security & Compliance Gap Assessment",
+  "fractional-ciso-strategic-advisory": "Fractional CISO & Strategic Advisory",
+  "enterprise-architecture-tt-program": "Enterprise Architecture & T&T Program",
+};
+
 export function LeadForm({
   initialService,
   source = "general_form",
@@ -31,9 +37,11 @@ export function LeadForm({
   const [submittedEmail, setSubmittedEmail] = React.useState<string>("");
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
+  const tierLabel = initialService ? TIER_SERVICE_MAP[initialService] : undefined;
   const foundService = servicesData.find((s) => s.slug === initialService || s.title === initialService)?.title;
   const foundProduct = productsData.find((p) => p.slug === initialService || p.name === initialService)?.name;
-  const defaultService = foundService || (foundProduct ? `Product Demo: ${foundProduct}` : (initialService || servicesData[0].title));
+  const defaultService =
+    tierLabel || foundService || (foundProduct ? `Product Demo: ${foundProduct}` : (initialService || servicesData[0].title));
 
   const {
     register,

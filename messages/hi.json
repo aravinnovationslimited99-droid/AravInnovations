@@ -1,10 +1,10 @@
 {
   "Navigation": {
-    "whatWeDo": "हम क्या करते हैं",
+    "whatWeDo": "समाधान",
     "sevenServices": "हमारी मुख्य सेवाएँ",
     "viewAllServices": "सभी सेवाएँ देखें",
     "products": "उत्पाद",
-    "workingWithUs": "हमारे साथ काम करें",
+    "workingWithUs": "सलाहकार सेवाएँ",
     "process": "हमारी 5-चरणीय प्रक्रिया",
     "testimonials": "क्लाइंट समीक्षाएँ",
     "solutions": "उद्योग समाधान",
@@ -13,8 +13,8 @@
     "careers": "करियर के अवसर",
     "about": "हमारे बारे में",
     "contact": "संपर्क करें",
-    "contactUs": "हमसे संपर्क करें",
-    "talkToExpert": "विशेषज्ञ से बात करें",
+    "contactUs": "संपर्क",
+    "talkToExpert": "सुरक्षा परामर्श बुक करें",
     "companyEngagements": "कंपनी और जुड़ाव"
   },
   "Hero": {
@@ -126,7 +126,7 @@
   "Footer": {
     "heading": "हम हर क्षेत्र में महत्वाकांक्षी ब्रांडों के साथ काम करना पसंद करते हैं 🤍",
     "bookCall": "कॉल शेड्यूल करें",
-    "contactUs": "हमसे संपर्क करें",
+    "contactUs": "संपर्क",
     "indiaHq": "भारत मुख्यालय",
     "uaeOffice": "यूएई क्षेत्रीय कार्यालय",
     "privacyPolicy": "गोपनीयता नीति",

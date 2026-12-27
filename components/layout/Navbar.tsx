@@ -87,56 +87,63 @@ export function Navbar() {
   const [mobileWorkingWithUsOpen, setMobileWorkingWithUsOpen] = React.useState(false);
 
   // Global Translucent Navbar: Translucent from initial page load and throughout the site
-  // Solid at page top; refined translucent glass when scrolled (> 12px)
-  const isGlassActive = isScrolled && !mobileMenuOpen;
+  const initialOpacityPct = navConfig.topOpacity ?? 80;
+  const scrolledOpacityPct = navConfig.scrolledOpacity ?? 85;
 
-  const lightBg = mobileMenuOpen
-    ? "rgb(255 253 249 / 0.98)"
-    : isGlassActive
-    ? "rgba(254, 250, 245, 0.78)"
-    : "rgb(255 253 249 / 1)";
+  const activeOpacityPct = mobileMenuOpen
+    ? 96
+    : isScrolled
+    ? scrolledOpacityPct
+    : initialOpacityPct;
 
-  const darkBg = mobileMenuOpen
-    ? "rgb(22 34 29 / 0.98)"
-    : isGlassActive
-    ? "rgba(22, 34, 29, 0.78)"
-    : "rgb(10 10 10 / 1)";
+  const alpha = (activeOpacityPct / 100).toFixed(2);
 
-  const lightBorder = isGlassActive
-    ? "rgba(22, 34, 29, 0.08)"
-    : "rgb(239 226 214 / 0.7)";
+  // Backdrop blur active from initial page load (16px default)
+  const baseBlur = navConfig.backdropBlur ?? 16;
+  const blurAmount = isScrolled ? Math.min(baseBlur + 2, 20) : baseBlur;
 
-  const darkBorder = isGlassActive
-    ? "rgba(255, 255, 255, 0.1)"
-    : "rgb(255 255 255 / 0.08)";
+  const borderVisible = navConfig.borderVisible !== false;
+  const borderOpacityPct = isScrolled ? (navConfig.borderOpacity ?? 70) : (navConfig.borderOpacity ?? 50);
+  const borderAlpha = borderVisible ? (borderOpacityPct / 100).toFixed(2) : "0";
 
-  const shadowClass = isGlassActive
-    ? "shadow-[0_8px_24px_-12px_rgba(22,34,29,0.12)]"
-    : "shadow-xs";
+  const transitionDuration =
+    navConfig.transitionSpeed === "fast"
+      ? "duration-150"
+      : navConfig.transitionSpeed === "smooth"
+      ? "duration-500"
+      : "duration-300";
+
+  let shadowClass = "shadow-xs";
+  if (isScrolled) {
+    if (navConfig.shadowVisible === false) {
+      shadowClass = "shadow-none";
+    } else {
+      const intensity = navConfig.shadowIntensity || "sm";
+      if (intensity === "sm") shadowClass = "shadow-xs sm:shadow-sm";
+      else if (intensity === "md") shadowClass = "shadow-md";
+      else if (intensity === "lg") shadowClass = "shadow-lg";
+    }
+  }
 
   React.useEffect(() => {
-    const SCROLL_THRESHOLD = 12;
     let ticking = false;
-
-    const updateScrollState = () => {
-      const scrolled = window.scrollY > SCROLL_THRESHOLD;
-      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
-      ticking = false;
-    };
-
     const handleScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateScrollState);
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY > 8;
+          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+          ticking = false;
+        });
         ticking = true;
       }
     };
 
-    // Sync initial & post-navigation scroll position
-    setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
+    // Check initial scroll position
+    setIsScrolled(window.scrollY > 8);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
+  }, []);
 
   // Lock body scroll when mobile menu is open (TASK D)
   React.useEffect(() => {
@@ -177,18 +184,20 @@ export function Navbar() {
       <header
         style={
           {
-            "--nav-bg-light": lightBg,
-            "--nav-bg-dark": darkBg,
-            "--nav-border-light": lightBorder,
-            "--nav-border-dark": darkBorder,
-            backdropFilter: isGlassActive ? "blur(14px) saturate(125%)" : "none",
-            WebkitBackdropFilter: isGlassActive ? "blur(14px) saturate(125%)" : "none",
+            "--nav-bg-light": `rgb(255 253 249 / ${alpha})`,
+            "--nav-bg-dark": `rgb(10 10 10 / ${alpha})`,
+            "--nav-border-light": borderVisible ? `rgb(239 226 214 / ${borderAlpha})` : "transparent",
+            "--nav-border-dark": borderVisible ? `rgb(255 255 255 / ${borderAlpha})` : "transparent",
+            backdropFilter: `blur(${blurAmount}px)`,
+            WebkitBackdropFilter: `blur(${blurAmount}px)`,
           } as React.CSSProperties
         }
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-[350ms] ease-out motion-reduce:transition-none",
+          "fixed top-0 left-0 right-0 z-50 w-full ease-in-out border-b transition-all",
+          transitionDuration,
           "bg-[var(--nav-bg-light)] dark:bg-[var(--nav-bg-dark)] border-[var(--nav-border-light)] dark:border-[var(--nav-border-dark)]",
-          "h-[80px] sm:h-auto flex items-center sm:block sm:py-3",
+          "h-[80px] sm:h-auto flex items-center sm:block",
+          isScrolled ? "sm:py-2.5" : "sm:py-3",
           shadowClass
         )}
       >
@@ -487,36 +496,44 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden fixed inset-x-0 top-[80px] sm:top-[65px] bottom-0 z-50 bg-white/98 dark:bg-[#16221d]/98 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-4 py-4 overflow-y-auto shadow-2xl pointer-events-auto"
+              className="lg:hidden fixed inset-x-0 top-[80px] sm:top-[65px] bottom-0 z-50 bg-[#FFFDF9]/98 dark:bg-[#16221d]/98 backdrop-blur-xl border-t border-[#f7d7b0] dark:border-[#1a1a1a] px-4 py-3.5 pb-8 overflow-y-auto shadow-2xl pointer-events-auto"
             >
               <div className="space-y-2.5 max-w-lg mx-auto">
+                {/* Mobile Utility Controls - Preferences */}
+                <div className="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#FEFAF5] dark:bg-[#1e2d27] border border-[#f7d7b0]/70 dark:border-white/10">
+                  <span className="font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
+                    Preferences
+                  </span>
+                  <LanguageSelector />
+                </div>
+
                 {/* Prominent Let's Connect CTA */}
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold whitespace-nowrap shadow-md transition-colors min-h-[44px]"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-sm font-bold whitespace-nowrap shadow-md transition-colors min-h-[44px]"
                 >
                   <span>Let&apos;s Connect</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
 
                 {/* Group 1: Our Expertise */}
-                <div className="rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 px-4 py-1">
+                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-1.5">
                   <button
                     type="button"
-                    className="flex items-center justify-between w-full min-h-[44px] focus:outline-none cursor-pointer"
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 focus:outline-none cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setMobileServicesOpen(!mobileServicesOpen);
                     }}
                   >
-                    <span className="font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
+                    <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
                       Our Expertise
                     </span>
                     <ChevronDown
                       className={cn(
-                        "w-4 h-4 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
+                        "w-5 h-5 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
                         mobileServicesOpen ? "rotate-180" : ""
                       )}
                     />
@@ -531,13 +548,13 @@ export function Navbar() {
                         transition={{ duration: 0.25, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-1.5 pt-1 pb-3">
+                        <div className="flex flex-col gap-2 pt-2 pb-1">
                           {servicesNavigation.map((s) => (
                             <Link
                               key={s.href}
                               href={s.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white dark:bg-[#16221d] hover:bg-[#FCE3D3] dark:hover:bg-[#161616] active:scale-[0.98] transition-all text-xs font-semibold text-[#3A2E27] dark:text-[#FAF5EE] border border-[#EFE2D6] dark:border-[#1f1f1f] min-h-[42px]"
+                              className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF3EA]/80 dark:bg-[#1A1613] hover:bg-[#FCE3D3] dark:hover:bg-[#161616] active:scale-[0.98] transition-all text-xs sm:text-sm font-semibold text-[#3A2E27] dark:text-[#FAF5EE] border border-[#EFE2D6] dark:border-[#1f1f1f] min-h-[44px]"
                             >
                               <div className="shrink-0">{serviceIcons[s.href]}</div>
                               <span className="truncate">{s.label}</span>
@@ -550,50 +567,50 @@ export function Navbar() {
                 </div>
 
                 {/* Group 2: Products, Join Our Team & Industry Solutions */}
-                <div className="space-y-2">
+                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3 space-y-2">
                   <Link
                     href="/products"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Products</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
                   </Link>
                   <Link
                     href="/careers"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Join Our Team</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
                   </Link>
                   <Link
                     href="/industries"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between w-full min-h-[44px] px-4 rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE] active:scale-[0.99] transition-transform"
                   >
                     <span>Industry Solutions</span>
-                    <ArrowRight className="w-4 h-4 text-[#f15e1c]" />
+                    <ArrowRight className="w-4 h-4 text-[#f15e1c]/60" />
                   </Link>
                 </div>
 
                 {/* Group 3: Partner With Us */}
-                <div className="rounded-xl bg-[#FEFAF5] dark:bg-white/5 border border-[#f7d7b0]/70 dark:border-white/10 px-4 py-1">
+                <div className="border-b border-[#EFE2D6] dark:border-[#1f1f1f] pb-3">
                   <button
                     type="button"
-                    className="flex items-center justify-between w-full min-h-[44px] focus:outline-none cursor-pointer"
+                    className="flex items-center justify-between w-full min-h-[44px] py-1 focus:outline-none cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setMobileWorkingWithUsOpen(!mobileWorkingWithUsOpen);
                     }}
                   >
-                    <span className="font-display text-sm font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
+                    <span className="font-display text-sm sm:text-base font-bold text-[#3A2E27] dark:text-[#FAF5EE]">
                       Partner With Us
                     </span>
                     <ChevronDown
                       className={cn(
-                        "w-4 h-4 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
+                        "w-5 h-5 transition-transform duration-200 pointer-events-none text-[#f15e1c]",
                         mobileWorkingWithUsOpen ? "rotate-180" : ""
                       )}
                     />

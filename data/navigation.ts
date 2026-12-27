@@ -117,6 +117,7 @@ export const companyContactInfo = {
   name: "Arav Innovations",
   tagline: "Technology • Strategy • Digital Growth",
   email: "Info@aravinnovations.com",
+  directEmail: "aryan@aravinnovations.com",
   connectEmail: "connect@aravinnovations.com",
   salesEmail: "sales@aravinnovations.com",
   phoneIndia: "+91 9650625777",

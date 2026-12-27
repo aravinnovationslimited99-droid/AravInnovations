@@ -260,16 +260,6 @@ export function InteractiveServiceStack3D() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Preload all 8 service detail images once on mount for instant switching
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    ORDERED_SERVICES.forEach((service) => {
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = service.image;
-    });
-  }, []);
-
   // Single managed 4.5-second round-robin timer; pauses on manual selection
   React.useEffect(() => {
     if (!isAutoRotating || prefersReducedMotion) return;

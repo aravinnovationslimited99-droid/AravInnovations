@@ -228,6 +228,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
             alt="Arav Innovations"
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 640px) 120px, 186px"
             className="object-contain"
           />

@@ -41,6 +41,7 @@ export function HomeInsightsSection({ posts }: HomeInsightsSectionProps) {
 
           <Link
             href="/insights"
+            prefetch={false}
             className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-[#f15e1c] hover:bg-[#d8480d] text-white text-xs sm:text-sm font-extrabold font-display transition-all shadow-md hover:shadow-xl shrink-0 min-h-[40px] sm:min-h-[44px] justify-center"
           >
             <span>{tPhrase("Explore All Insights")}</span>

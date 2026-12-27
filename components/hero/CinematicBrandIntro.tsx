@@ -233,7 +233,7 @@ export function CinematicBrandIntro({ onComplete }: CinematicBrandIntroProps) {
             src="/images/intro/human-hand.png"
             alt=""
             fill
-            priority
+            decoding="async"
             sizes="(max-width: 768px) 62vw, 56vw"
             className="object-contain object-left scale-[1.08] origin-left"
           />
@@ -248,7 +248,7 @@ export function CinematicBrandIntro({ onComplete }: CinematicBrandIntroProps) {
             src="/images/intro/robot-hand.png"
             alt=""
             fill
-            priority
+            decoding="async"
             sizes="(max-width: 768px) 62vw, 56vw"
             className="object-contain object-right scale-[1.08] origin-right"
           />

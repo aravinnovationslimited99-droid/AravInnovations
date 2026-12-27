@@ -35,12 +35,14 @@ const notoSansArabic = Noto_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
   display: "swap",
+  preload: false,
 });
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
   subsets: ["devanagari"],
   display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -165,7 +167,7 @@ export default async function RootLayout({
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${plusJakartaSans.variable} ${roboto.variable} ${notoSansArabic.variable} ${notoSansDevanagari.variable} scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${roboto.variable} ${locale === "ar" ? notoSansArabic.variable : ""} ${locale === "hi" ? notoSansDevanagari.variable : ""} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col w-full bg-[#FFFDF9] dark:bg-[#16221d] text-[var(--text-primary)] font-sans antialiased selection:bg-[#FCE3D3] dark:selection:bg-[#f15e1c]/30 selection:text-[#f15e1c]">
         <React.Suspense fallback={null}>

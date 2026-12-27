@@ -378,6 +378,7 @@ export function Footer() {
                       ) : (
                         <Link
                           href={item.href}
+                          prefetch={item.href === "/insights" ? false : undefined}
                           className="w-full py-1.5 px-2.5 rounded-md bg-white/10 hover:bg-white/20 inline-block transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                         >
                           {item.label}

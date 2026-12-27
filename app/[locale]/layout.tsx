@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Roboto, Noto_Sans_Arabic, Noto_Sans_Devanagari } from "next/font/google";
 import "../globals.css";
@@ -52,6 +53,7 @@ export const viewport: Viewport = {
 };
 
 import { ClientOverlays } from "@/components/layout/ClientOverlays";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 
 export async function generateMetadata({
   params,
@@ -166,24 +168,9 @@ export default async function RootLayout({
       className={`${plusJakartaSans.variable} ${roboto.variable} ${notoSansArabic.variable} ${notoSansDevanagari.variable} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col w-full bg-[#FFFDF9] dark:bg-[#16221d] text-[var(--text-primary)] font-sans antialiased selection:bg-[#FCE3D3] dark:selection:bg-[#f15e1c]/30 selection:text-[#f15e1c]">
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}', {
-                  page_path: window.location.pathname,
-                });
-              `}
-            </Script>
-          </>
-        )}
+        <React.Suspense fallback={null}>
+          <AnalyticsProvider />
+        </React.Suspense>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <OrganizationSchema />
         <SkipToContent />

@@ -25,6 +25,9 @@ export function CookieConsent() {
     try {
       localStorage.setItem("arav_cookie_consent", "accepted");
     } catch {}
+    window.dispatchEvent(
+      new CustomEvent("arav_cookie_consent_change", { detail: { status: "accepted" } })
+    );
     setIsVisible(false);
   };
 
@@ -32,6 +35,9 @@ export function CookieConsent() {
     try {
       localStorage.setItem("arav_cookie_consent", "declined");
     } catch {}
+    window.dispatchEvent(
+      new CustomEvent("arav_cookie_consent_change", { detail: { status: "declined" } })
+    );
     setIsVisible(false);
   };
 

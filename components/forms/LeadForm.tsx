@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ArrowRight, AlertCircle, ShieldCheck } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackMetaEvent } from "@/lib/analytics";
 import { useTranslations } from "next-intl";
 
 interface LeadFormProps {
@@ -90,6 +90,14 @@ export function LeadForm({
         });
         trackEvent({
           type: "contact_submitted",
+        });
+        trackEvent({
+          type: "generate_lead",
+          source,
+          service: data.service || undefined,
+        });
+        trackMetaEvent("Lead", {
+          content_name: source,
         });
         reset();
       } else {

@@ -550,36 +550,77 @@ export function CareersClient({
                 </div>
               </div>
             ) : (
-              filteredJobs.map((job) => (
-                <div
-                  key={job.id}
-                  className="px-5 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FEFAF5] dark:hover:bg-white/5 transition-colors group"
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-[#fcebd7] dark:bg-white/10 text-[#f15e1c] flex items-center justify-center shrink-0">
-                      <Code2 className="w-4 h-4" />
+              filteredJobs.map((job) => {
+                const skills = Array.isArray(job.required_skills) ? job.required_skills.filter(Boolean) : [];
+                const visibleSkills = skills.slice(0, 6);
+                const extraSkills = skills.length - visibleSkills.length;
+                return (
+                  <div
+                    key={job.id}
+                    className="px-5 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#FEFAF5] dark:hover:bg-white/5 transition-colors group"
+                  >
+                    <div className="flex items-start gap-4 min-w-0 flex-1">
+                      <div className="w-10 h-10 rounded-full bg-[#fcebd7] dark:bg-white/10 text-[#f15e1c] flex items-center justify-center shrink-0 mt-0.5">
+                        <Code2 className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <h3 className="text-sm sm:text-base font-bold font-display">
+                          <Link href={`/${locale}/careers/${job.slug}`} className="hover:text-[#f15e1c] transition-colors">
+                            {job.title}
+                          </Link>
+                        </h3>
+                        {job.short_description && (
+                          <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] line-clamp-2">
+                            {job.short_description}
+                          </p>
+                        )}
+                        <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4]">
+                          {job.department} &bull; {job.employment_type} &bull; {job.work_mode} / {job.location}
+                          {job.experience_level ? <> &bull; <span className="font-semibold text-[#1b2823] dark:text-white">{job.experience_level}</span></> : null}
+                          {job.openings ? <> &bull; {job.openings} {job.openings === 1 ? "Opening" : "Openings"}</> : null}
+                        </p>
+                        {visibleSkills.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            {visibleSkills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="px-2 py-0.5 rounded-full bg-[#fcebd7]/60 dark:bg-white/10 text-[#1b2823] dark:text-[#ffffff] border border-[#f7d7b0] dark:border-white/15 text-[11px] font-medium"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                            {extraSkills > 0 && (
+                              <Link
+                                href={`/${locale}/careers/${job.slug}`}
+                                className="px-2 py-0.5 rounded-full bg-[#FEFAF5] dark:bg-white/5 text-[#f15e1c] border border-[#f7d7b0] dark:border-white/15 text-[11px] font-semibold hover:underline"
+                              >
+                                +{extraSkills} more
+                              </Link>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-bold font-display truncate">
-                        <Link href={`/${locale}/careers/${job.slug}`} className="hover:text-[#f15e1c] transition-colors">
-                          {job.title}
-                        </Link>
-                      </h3>
-                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5">
-                        {job.department} &bull; {job.employment_type} &bull; {job.work_mode} / {job.location}
-                      </p>
+                    <div className="flex items-center gap-4 shrink-0 self-start sm:self-center">
+                      <Link
+                        href={`/${locale}/careers/${job.slug}`}
+                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#4a5c55] dark:text-[#d3eee4] hover:text-[#f15e1c] transition-colors"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleApplyForJob(job)}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:underline shrink-0 cursor-pointer"
+                      >
+                        <span>{tPhrase("Apply Now")}</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </button>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleApplyForJob(job)}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f15e1c] hover:underline shrink-0 cursor-pointer self-start sm:self-center"
-                  >
-                    <span>{tPhrase("Apply Now")}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </section>

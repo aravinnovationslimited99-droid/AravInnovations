@@ -130,7 +130,7 @@ function formatDate(dateStr: string): { publishedAt: string; dateFormatted: stri
 }
 
 export function runMigration() {
-  const xmlPath = path.join(process.cwd(), "wordpress-export", "WordPress.2026-10-26.xml");
+  const xmlPath = path.join(process.cwd(), "wordpress-export", "WordPress.2026-12-27.xml");
   if (!fs.existsSync(xmlPath)) {
     console.error(`[Error] File not found: ${xmlPath}`);
     process.exit(1);

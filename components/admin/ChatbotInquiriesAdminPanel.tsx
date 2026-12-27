@@ -418,7 +418,12 @@ export function ChatbotInquiriesAdminPanel({ showToast }: ChatbotInquiriesAdminP
                     <td className="py-4 px-4 align-top text-right space-x-1">
                       <button
                         type="button"
-                        onClick={() => setSelectedInquiry(inq)}
+                        onClick={() => {
+                          setSelectedInquiry(inq);
+                          if (inq.status === "new") {
+                            handleStatusChange(inq.id, "contacted");
+                          }
+                        }}
                         className="p-2 rounded-xl bg-[#FCE3D3]/60 dark:bg-[#2C221B] text-[#f15e1c] hover:bg-[#f15e1c] hover:text-white transition-colors cursor-pointer"
                         title="View Full Detail Modal"
                       >

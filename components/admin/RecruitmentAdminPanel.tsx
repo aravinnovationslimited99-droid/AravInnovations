@@ -634,25 +634,60 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
                       </td>
                     </tr>
                   ) : (
-                    applications.map((app) => (
-                      <tr key={app.id} className="hover:bg-[#FEFAF5]/60 dark:hover:bg-white/5">
-                        <td className="px-4 py-3 font-semibold">{app.full_name}</td>
-                        <td className="px-4 py-3">{app.position_title}</td>
-                        <td className="px-4 py-3">{app.email}</td>
-                        <td className="px-4 py-3">{app.experience}</td>
-                        <td className="px-4 py-3">{new Date(app.created_at).toLocaleDateString()}</td>
-                        <td className="px-4 py-3">
-                          <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${statusBadgeColor(app.application_status)}`}>
-                            {app.application_status}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <Button variant="secondary" size="sm" onClick={() => openCandidateDetail(app)}>
-                            View Details
-                          </Button>
-                        </td>
-                      </tr>
-                    ))
+                    (() => {
+                      const normEmail = (v?: string) => (v || "").trim().toLowerCase();
+                      const normPhone = (v?: string) => (v || "").replace(/\D/g, "");
+                      const byEmail = new Map<string, JobApplication[]>();
+                      const byPhone = new Map<string, JobApplication[]>();
+                      for (const a of applications) {
+                        const e = normEmail(a.email);
+                        if (e) byEmail.set(e, [...(byEmail.get(e) || []), a]);
+                        const p = normPhone(a.phone);
+                        if (p.length >= 7) byPhone.set(p, [...(byPhone.get(p) || []), a]);
+                      }
+                      return applications.map((app) => {
+                        const matches = new Set<JobApplication>([
+                          ...(byEmail.get(normEmail(app.email)) || []),
+                          ...(normPhone(app.phone).length >= 7 ? byPhone.get(normPhone(app.phone)) || [] : []),
+                        ]);
+                        const otherMatches = Array.from(matches).filter((m) => m.id !== app.id);
+                        const isReturning = otherMatches.length > 0;
+                        const wasRejected = otherMatches.some((m) => m.application_status === "Rejected / Not Selected");
+                        return (
+                          <tr key={app.id} className="hover:bg-[#FEFAF5]/60 dark:hover:bg-white/5">
+                            <td className="px-4 py-3 font-semibold">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span>{app.full_name}</span>
+                                {isReturning && (
+                                  <span className="px-1.5 py-0.5 rounded bg-[#f7d7b0]/60 text-[#1b2823] text-[10px] font-bold">
+                                    Returning ({matches.size})
+                                  </span>
+                                )}
+                                {wasRejected && (
+                                  <span className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">
+                                    Prev. Rejected
+                                  </span>
+                                )}
+                              </div>
+                            </td>
+                            <td className="px-4 py-3">{app.position_title}</td>
+                            <td className="px-4 py-3">{app.email}</td>
+                            <td className="px-4 py-3">{app.experience}</td>
+                            <td className="px-4 py-3">{new Date(app.created_at).toLocaleDateString()}</td>
+                            <td className="px-4 py-3">
+                              <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${statusBadgeColor(app.application_status)}`}>
+                                {app.application_status}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-right">
+                              <Button variant="secondary" size="sm" onClick={() => openCandidateDetail(app)}>
+                                View Details
+                              </Button>
+                            </td>
+                          </tr>
+                        );
+                      });
+                    })()
                   )}
                 </tbody>
               </table>

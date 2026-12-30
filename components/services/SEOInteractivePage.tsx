@@ -276,7 +276,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
             alt="SEO & Search Visibility Strategy"
             fill
             priority
-            className="object-cover object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
+            className="object-contain object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
             sizes="(min-width: 1024px) 100vw, 1px"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
@@ -320,7 +320,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
                     alt="SEO and Search Visibility Strategy"
                     fill
                     priority
-                    className="object-cover object-center"
+                    className="object-contain object-center"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
@@ -379,7 +379,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -402,9 +402,6 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
 
             <div className="lg:col-span-7 space-y-4 text-left">
               <AnimatedSection delay={0.12} className="space-y-2">
-                <Badge variant="secondary" size="md">
-                  AUTHORITY &amp; DISCOVERY
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                   Connecting Search Architecture With Business Intent
                 </h2>
@@ -464,14 +461,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                SEO DIMENSIONS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Core SEO Dimensions
               </h2>
@@ -495,14 +489,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 4. DISCOVERY PIPELINE */}
-      <section id="process" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                DISCOVERY PIPELINE
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 6-Stage Search Discovery Framework
               </h2>
@@ -586,14 +577,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 5. TECHNICAL SEO LAYERS */}
-      <section id="tech-seo" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="tech-seo" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                TECHNICAL ARCHITECTURE
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Technical SEO Layers
               </h2>
@@ -618,14 +606,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 6. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                APPLICABLE MARKETS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Tailored Sector Search Strategies
               </h2>
@@ -649,14 +634,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                SEARCH METRICS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Transparent Search Performance Metrics
               </h2>
@@ -681,15 +663,12 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
               <div className="space-y-2 text-left">
-                <Badge variant="secondary" size="md">
-                  KNOWLEDGE &amp; STRATEGY
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                   SEO &amp; Search Visibility Insights
                 </h2>
@@ -752,14 +731,11 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
             <div className="text-center space-y-3">
-              <Badge variant="secondary" size="md">
-                QUESTIONS &amp; ANSWERS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Frequently Asked Questions
               </h2>
@@ -811,7 +787,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

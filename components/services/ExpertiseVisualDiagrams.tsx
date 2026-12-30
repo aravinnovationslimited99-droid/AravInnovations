@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ExpertiseItem } from "@/components/services/ExpertiseLayouts";
 
@@ -15,6 +15,7 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
   const [hovered, setHovered] = React.useState<number | null>(null);
+  const [expandedMobileIdx, setExpandedMobileIdx] = React.useState<number | null>(0);
 
   const left = items.slice(0, 3);
   const right = items.slice(3, 6);
@@ -66,10 +67,11 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
               onMouseLeave={() => setHovered(null)}
               initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
               animate={shouldReduceMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
-              transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : idx * 0.08 }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#2E936F]/30 hover:border-[#F15E1C] transition-all flex items-start gap-3.5 text-left"
+              transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="group p-4 rounded-2xl bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#2E936F]/30 hover:border-[#F15E1C] hover:shadow-md transition-all duration-300 flex items-start gap-3.5 text-left"
             >
-              <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] dark:border-[#2E936F]/30 shrink-0">
+              <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] dark:border-[#2E936F]/30 shrink-0 transition-transform duration-200 group-hover:scale-110">
                 {item.icon}
               </div>
               <div className="space-y-1">
@@ -85,16 +87,25 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
         </div>
 
         {/* Center Signal Hub */}
-        <div className="relative z-10 flex flex-col items-center justify-center py-6">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+          animate={shouldReduceMotion || isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 flex flex-col items-center justify-center py-6"
+        >
           <div className="relative w-52 h-52 flex items-center justify-center">
             {!shouldReduceMotion && (
               <motion.div
-                animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.15, 0.35] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.15, 0.35] }}
+                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-0 rounded-full border-2 border-[#F15E1C]/40"
               />
             )}
-            <div className="absolute inset-4 rounded-full border border-dashed border-[#2E936F]/50" />
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-4 rounded-full border border-dashed border-[#2E936F]/50"
+            />
             <div className="w-36 h-36 rounded-full bg-white dark:bg-[#1B2823] border-2 border-[#F15E1C]/50 shadow-[0_14px_34px_-10px_rgba(241,94,28,0.28)] flex flex-col items-center justify-center text-center p-4 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#F15E1C]">
                 SIGNAL HUB
@@ -107,7 +118,7 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="space-y-4 relative z-10">
           {right.map((item, idx) => (
@@ -117,10 +128,11 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
               onMouseLeave={() => setHovered(null)}
               initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
               animate={shouldReduceMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
-              transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : idx * 0.08 }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#2E936F]/30 hover:border-[#2E936F] transition-all flex items-start gap-3.5 text-left"
+              transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="group p-4 rounded-2xl bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#2E936F]/30 hover:border-[#2E936F] hover:shadow-md transition-all duration-300 flex items-start gap-3.5 text-left"
             >
-              <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] dark:border-[#2E936F]/30 shrink-0">
+              <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] dark:border-[#2E936F]/30 shrink-0 transition-transform duration-200 group-hover:scale-110">
                 {item.icon}
               </div>
               <div className="space-y-1">
@@ -136,26 +148,64 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
         </div>
       </div>
 
-      {/* Tablet & Mobile Vertical Signal Chain */}
-      <div className="lg:hidden space-y-3">
-        {items.map((item, idx) => (
-          <div
-            key={idx}
-            className="p-4 rounded-2xl bg-white dark:bg-[#1B2823] border border-[#F7D7B0] dark:border-[#2E936F]/30 flex items-start gap-3.5 text-left"
-          >
-            <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] shrink-0">
-              {item.icon}
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-sm font-extrabold font-display text-[#16221D] dark:text-white">
-                {item.title}
-              </h3>
-              <p className="text-xs text-[#4A5C55] dark:text-[#D3EEE4] leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </div>
-        ))}
+      {/* Tablet & Mobile Vertical Signal Chain (Animated Accordion) */}
+      <div className="lg:hidden space-y-2.5">
+        {items.map((item, idx) => {
+          const isOpen = expandedMobileIdx === idx;
+          return (
+            <motion.div
+              key={idx}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+              className={cn(
+                "rounded-2xl bg-white dark:bg-[#1B2823] border transition-colors duration-300 overflow-hidden",
+                isOpen
+                  ? "border-[#F15E1C] shadow-sm"
+                  : "border-[#F7D7B0] dark:border-[#2E936F]/30"
+              )}
+            >
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setExpandedMobileIdx(isOpen ? null : idx)}
+                className="w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2 rounded-xl bg-[#FEFAF5] dark:bg-[#16221D] border border-[#F7D7B0] shrink-0">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-sm font-extrabold font-display text-[#16221D] dark:text-white leading-snug">
+                    {item.title}
+                  </h3>
+                </div>
+                <ChevronDown
+                  className={cn(
+                    "w-4 h-4 text-[#F15E1C] shrink-0 transition-transform duration-300",
+                    isOpen && "rotate-180"
+                  )}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="px-3.5 pb-3.5 pl-[56px] text-xs text-[#4A5C55] dark:text-[#D3EEE4] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

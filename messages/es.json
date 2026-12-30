@@ -5,7 +5,7 @@
     "viewAllServices": "Ver Todos los Servicios",
     "products": "Productos",
     "workingWithUs": "Asesoría",
-    "process": "Proceso de 5 Pasos",
+    "process": "Proceso de 4 Pasos",
     "testimonials": "Testimonios de Clientes",
     "solutions": "Soluciones Industriales",
     "caseStudies": "Casos de Estudio",
@@ -87,7 +87,7 @@
   },
   "Methodology": {
     "badge": "Ciclo de Vida del Proyecto",
-    "title": "Nuestra Metodología de 5 Pasos",
+    "title": "Nuestra Metodología de 4 Pasos",
     "description": "Un marco de entrega disciplinado y transparente que garantiza rapidez y cero sorpresas."
   },
   "Testimonials": {

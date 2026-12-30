@@ -435,14 +435,14 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
 
               {/* Mobile & Tablet Hero Image (< 1024px) directly below introductory content */}
               <div className="w-full lg:hidden pt-1">
-                <div className="relative w-full aspect-[5/4] sm:aspect-[4/3] md:aspect-[16/10] rounded-2xl border border-[#f7d7b0] dark:border-[#1a1a1a] bg-white dark:bg-[#0a0a0a] overflow-hidden shadow-lg">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl border border-[#f7d7b0] dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] overflow-hidden shadow-lg">
                   <Image
                     src="/images/web-dev-mobile-hero.png"
                     alt="Web & Application Development Strategy"
                     fill
                     priority
                     quality={95}
-                    className="object-cover object-center"
+                    className="object-contain object-center"
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 92vw, 50vw"
                   />
                 </div>
@@ -457,7 +457,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-7 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -472,7 +472,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
                     src="/images/web-app-main-1.png"
                     alt="Arav Innovations Web Application Architecture"
                     fill
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </motion.div>
               </AnimatedSection>
@@ -516,7 +516,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -545,7 +545,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 4. ARCHITECTURE FLOW PIPELINE */}
-      <section id="architecture-flow" className="relative py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="architecture-flow" className="relative py-5 sm:py-7 lg:py-12 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -654,7 +654,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 6. ENGAGEMENT MODELS */}
-      <section id="engagement-models" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="engagement-models" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -689,7 +689,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -757,7 +757,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto space-y-5 text-left">
           
           <AnimatedSection>

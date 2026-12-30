@@ -304,7 +304,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
             alt="AI Portfolio & Enterprise Solutions"
             fill
             priority
-            className="object-cover object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
+            className="object-contain object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
             sizes="(min-width: 1024px) 100vw, 1px"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
@@ -348,7 +348,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
                     alt="AI Portfolio and Enterprise Solutions"
                     fill
                     priority
-                    className="object-cover object-center"
+                    className="object-contain object-center"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
@@ -407,7 +407,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -430,9 +430,6 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
 
             <div className="lg:col-span-7 space-y-4 text-left">
               <AnimatedSection delay={0.12} className="space-y-2">
-                <Badge variant="secondary" size="md">
-                  PRACTICAL AI SOLUTIONS
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                   Connecting Artificial Intelligence With Business Workflows
                 </h2>
@@ -492,14 +489,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                AI CAPABILITIES
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Enterprise AI Capability Areas
               </h2>
@@ -523,14 +517,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 4. INTELLIGENCE FLOW PIPELINE */}
-      <section id="process" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                INTELLIGENCE PIPELINE
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 6-Stage Intelligence Flow Architecture
               </h2>
@@ -614,14 +605,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 5. ARCHITECTURE LAYERS */}
-      <section id="architecture" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="architecture" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                SYSTEM ARCHITECTURE
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Enterprise AI Architecture Layers
               </h2>
@@ -646,14 +634,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 6. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                APPLICABLE MARKETS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Tailored Sector AI Applications
               </h2>
@@ -677,14 +662,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                AI METRICS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Transparent Performance &amp; Accuracy Metrics
               </h2>
@@ -709,15 +691,12 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
               <div className="space-y-2 text-left">
-                <Badge variant="secondary" size="md">
-                  KNOWLEDGE &amp; STRATEGY
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                   Enterprise AI Insights
                 </h2>
@@ -780,14 +759,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
             <div className="text-center space-y-3">
-              <Badge variant="secondary" size="md">
-                QUESTIONS &amp; ANSWERS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Frequently Asked Questions
               </h2>
@@ -839,7 +815,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

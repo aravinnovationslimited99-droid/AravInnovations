@@ -5,7 +5,7 @@
     "viewAllServices": "Alle Leistungen anzeigen",
     "products": "Produkte",
     "workingWithUs": "Beratung",
-    "process": "Unser 5-Schritte-Prozess",
+    "process": "Unser 4-Schritte-Prozess",
     "testimonials": "Kunden & Referenzen",
     "solutions": "Branchenlösungen",
     "caseStudies": "Fallstudien",
@@ -87,7 +87,7 @@
   },
   "Methodology": {
     "badge": "Prozess-Lebenszyklus",
-    "title": "Unsere 5-Schritte-Ausführungsmethodik",
+    "title": "Unsere 4-Schritte-Ausführungsmethodik",
     "description": "Ein transparentes Framework für schnelle Ergebnisse."
   },
   "Testimonials": {

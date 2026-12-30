@@ -621,7 +621,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           EDITORIAL VISUAL BREAK 1: BRAND AUTHORITY & VISIBILITY
           ========================================================================= */}
-      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -647,9 +647,6 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
             {/* SUPPORTING CONTENT (~55% width) */}
             <div className="lg:col-span-7 space-y-4 text-left">
               <AnimatedSection delay={0.12} className="space-y-2">
-                <Badge variant="secondary" size="md">
-                  BRAND AUTHORITY & VISIBILITY
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                   Connecting Brand Authority With Intent-Driven Discovery
                 </h2>
@@ -712,14 +709,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 01 — POSITIONING (4 CORE CAPABILITIES)
           ========================================================================= */}
-      <section id="positioning" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="positioning" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                POSITIONING
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Growth Starts With Being Found, Trusted and Chosen
               </h2>
@@ -747,14 +741,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 02 — PROCESS & METHODOLOGY PIPELINE (01 to 06)
           ========================================================================= */}
-      <section id="process" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                METHODOLOGY &amp; PROCESS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Our 6-Phase Growth Framework
               </h2>
@@ -849,16 +840,13 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           EDITORIAL VISUAL BREAK 2: CLOSED-LOOP PERFORMANCE
           ========================================================================= */}
-      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#FFFDF9] dark:bg-[#16221d]">
+      <section className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#FFFDF9] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
             {/* LEFT COLUMN (~55% width) */}
             <div className="lg:col-span-7 space-y-4 text-left order-2 lg:order-1">
               <AnimatedSection delay={0.08} className="space-y-2">
-                <Badge variant="secondary" size="md">
-                  CLOSED-LOOP PERFORMANCE
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                   Turning Buyer Engagement Into Qualified Pipeline
                 </h2>
@@ -918,14 +906,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 03 — CAPABILITIES (WHAT WE ACTUALLY DO)
           ========================================================================= */}
-      <section id="what-we-do" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="what-we-do" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                CORE CAPABILITIES
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Digital Marketing Services Focused on Outcomes
               </h2>
@@ -953,14 +938,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 04 — 2026 DIGITAL GROWTH FOCUS AREAS
           ========================================================================= */}
-      <section id="2026-growth" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="2026-growth" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                MODERN ARCHITECTURE
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Built for How Decision-Makers Research Now
               </h2>
@@ -987,32 +969,74 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 05 — APPLICABLE MARKETS (CLEAN BALANCED GRID)
           ========================================================================= */}
-      <section id="markets" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-5">
+      <section id="markets" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#16221d]">
+        <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="max-w-3xl space-y-3 text-left">
-              <Badge variant="secondary" size="md">
-                APPLICABLE MARKETS
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="max-w-3xl space-y-2.5 text-left">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#111111] dark:text-[#ffffff]">
                 Tailored Around Your Market Dynamics
               </h2>
               <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
-                Different industries follow distinct buying cycles and discovery channels. We adapt positioning and campaign tactics to your sector:
+                Different industries follow distinct buying cycles and discovery channels. We adapt positioning and campaign tactics to your sector.
               </p>
             </div>
           </AnimatedSection>
 
-          {/* Numbered Editorial Layout for Markets */}
-          <NumberedEditorialList
-            items={applicableMarkets.map((mkt, idx) => ({
-              num: `0${idx + 1}`,
-              title: mkt.title,
-              description: mkt.desc,
-              icon: mkt.icon,
-            }))}
-          />
+          {/* Animated Responsive Market Dynamics Grid (Desktop 4-col, Tablet 2-col, Mobile compact stack) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {applicableMarkets.map((mkt, idx) => {
+              const isGreen = idx % 2 === 1;
+              return (
+                <motion.div
+                  key={mkt.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.99 }}
+                  className={cn(
+                    "group relative rounded-2xl p-5 bg-white dark:bg-[#1b2823] border border-[#f7d7b0]/80 dark:border-[#2e936f]/30 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-4",
+                    isGreen ? "hover:border-[#2e936f]" : "hover:border-[#f15e1c]"
+                  )}
+                >
+                  <div className="space-y-3">
+                    <div
+                      className={cn(
+                        "w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110",
+                        isGreen
+                          ? "bg-[#2e936f]/10 text-[#2e936f]"
+                          : "bg-[#f15e1c]/10 text-[#f15e1c]"
+                      )}
+                    >
+                      {mkt.icon}
+                    </div>
+                    <h3 className="text-base font-extrabold font-display text-[#16221d] dark:text-white leading-snug">
+                      {mkt.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+                      {mkt.desc}
+                    </p>
+                  </div>
+                  <div className="flex items-center">
+                    <span
+                      className={cn(
+                        "inline-flex items-center justify-center w-8 h-8 rounded-full text-white transition-transform duration-200 group-hover:translate-x-1",
+                        isGreen ? "bg-[#2e936f]" : "bg-[#f15e1c]"
+                      )}
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -1022,14 +1046,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 06 — WHAT WE MEASURE (PROOF & METRICS)
           ========================================================================= */}
-      <section id="what-we-measure" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="what-we-measure" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <Badge variant="secondary" size="md">
-                COMMERCIAL METRICS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Transparent Performance Reporting
               </h2>
@@ -1057,15 +1078,12 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 07 — BLOGS & INSIGHTS
           ========================================================================= */}
-      <section id="insights" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="insights" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-5">
           
           <AnimatedSection>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#f7d7b0] dark:border-[#1a1a1a] pb-4">
               <div className="space-y-2 text-left">
-                <Badge variant="secondary" size="md">
-                  KNOWLEDGE &amp; STRATEGY
-                </Badge>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                   Digital Growth Insights
                 </h2>
@@ -1134,14 +1152,11 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 09 — FREQUENTLY ASKED QUESTIONS
           ========================================================================= */}
-      <section id="faq" className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="faq" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-4xl mx-auto space-y-5 text-left">
           
           <AnimatedSection>
             <div className="text-center space-y-3">
-              <Badge variant="secondary" size="md">
-                QUESTIONS &amp; ANSWERS
-              </Badge>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
                 Frequently Asked Questions
               </h2>
@@ -1196,7 +1211,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           SECTION 10 — CONNECTED SERVICES ECOSYSTEM
           ========================================================================= */}
-      <section className="relative py-8 sm:py-10 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
         <div className="max-w-[1536px] mx-auto space-y-3 sm:space-y-4 text-left">
           
           <AnimatedSection>
@@ -1239,7 +1254,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
       {/* =========================================================================
           FINAL CALL TO ACTION
           ========================================================================= */}
-      <section id="contact" className="relative py-10 sm:py-12 px-4 sm:px-6 lg:px-12">
+      <section id="contact" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12">
         <AnimatedSection>
           <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-8 sm:p-14 border-2 border-[#fab60a] shadow-2xl space-y-6 text-center relative overflow-hidden">
             <div className="relative z-10 max-w-3xl mx-auto space-y-4">

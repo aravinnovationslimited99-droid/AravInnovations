@@ -649,19 +649,21 @@ export function ConnectedHubSection({
 
       {/* Center Hub Visual */}
       <motion.div
-        initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+        initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
         animate={
           shouldReduceMotion || isInView
             ? { opacity: 1, scale: 1 }
-            : { opacity: 0, scale: 0.9 }
+            : { opacity: 0, scale: 0.96 }
         }
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="lg:col-span-4 flex flex-col items-center justify-center py-4"
       >
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+        <div className="relative w-44 h-44 sm:w-64 sm:h-64 flex items-center justify-center">
           {/* Outer dashed orbit */}
-          <div
+          <motion.div
             aria-hidden="true"
+            animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
             className="absolute inset-0 rounded-full border border-dashed border-[#F7D7B0] dark:border-[#2E936F]/40"
           />
           {/* Inner solid ring */}
@@ -671,12 +673,12 @@ export function ConnectedHubSection({
           />
 
           {/* Hub Card */}
-          <div className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-[#16221D] text-white border border-[#2E936F]/40 shadow-[0_18px_36px_-12px_rgba(241,94,28,0.3)] p-5 flex flex-col items-center justify-center text-center space-y-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2E936F] animate-pulse" />
-            <h4 className="text-sm sm:text-base font-extrabold font-display leading-tight">
+          <div className="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-[#fefaf5] dark:bg-[#1B2823] text-[#16221D] dark:text-white border-2 border-[#F15E1C]/45 shadow-[0_14px_34px_-10px_rgba(241,94,28,0.2)] p-4 sm:p-5 flex flex-col items-center justify-center text-center space-y-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F15E1C] animate-pulse" />
+            <h4 className="text-sm sm:text-base font-extrabold font-display leading-tight text-[#16221D] dark:text-white">
               {hubTitle}
             </h4>
-            <p className="text-[11px] text-[#D3EEE4] leading-snug">
+            <p className="text-[11px] text-[#4A5C55] dark:text-[#D3EEE4] leading-snug">
               {hubSubtitle}
             </p>
           </div>
@@ -754,17 +756,17 @@ export function InteractiveDetailPanel({
               className={cn(
                 "w-full rounded-2xl border p-4 sm:p-5 text-left transition-all duration-250 flex items-center justify-between gap-4 cursor-pointer",
                 isSelected
-                  ? "bg-[#16221D] text-white border-[#F15E1C] shadow-md"
-                  : "bg-white dark:bg-[#1B2823] border-[#F7D7B0] dark:border-[#2E936F]/25 text-[#16221D] dark:text-white hover:border-[#F15E1C]"
+                  ? "bg-[#fef5eb] dark:bg-[#1f2e28] text-[#16221D] dark:text-white border-[#F15E1C] shadow-[0_10px_24px_-12px_rgba(241,94,28,0.28)]"
+                  : "bg-white dark:bg-[#1B2823] border-[#F7D7B0] dark:border-[#2E936F]/25 text-[#16221D] dark:text-white hover:border-[#F15E1C] hover:bg-[#fefaf5]"
               )}
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 {item.icon && (
                   <div
                     className={cn(
-                      "shrink-0 p-2 rounded-xl border",
+                      "shrink-0 p-2 rounded-xl border transition-colors",
                       isSelected
-                        ? "bg-white/10 border-white/15"
+                        ? "bg-[#fcebd7]/70 dark:bg-[#F15E1C]/15 border-[#F15E1C]/35"
                         : "bg-[#FEFAF5] dark:bg-[#16221D] border-[#F7D7B0] dark:border-[#2E936F]/25"
                     )}
                   >
@@ -776,7 +778,7 @@ export function InteractiveDetailPanel({
                     <span
                       className={cn(
                         "block text-[10px] font-mono font-bold uppercase tracking-wider",
-                        isSelected ? "text-[#FFEC69]" : "text-[#2E936F]"
+                        isSelected ? "text-[#F15E1C]" : "text-[#2E936F]"
                       )}
                     >
                       {item.badge}
@@ -789,8 +791,8 @@ export function InteractiveDetailPanel({
               </div>
               <ArrowRight
                 className={cn(
-                  "w-4 h-4 shrink-0 transition-transform",
-                  isSelected ? "text-[#F15E1C] translate-x-0.5" : "opacity-40"
+                  "w-4 h-4 shrink-0 transition-transform duration-200",
+                  isSelected ? "text-[#F15E1C] translate-x-1" : "opacity-40"
                 )}
               />
             </button>

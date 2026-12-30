@@ -57,7 +57,7 @@ export const workingWithUsNavigation: NavItem[] = [
     badge: "Direct",
   },
   {
-    label: "Our 5-Step Process",
+    label: "Our 4-Step Process",
     href: "/#process",
     description: "How we move from discovery to execution and measurable business outcomes.",
   },

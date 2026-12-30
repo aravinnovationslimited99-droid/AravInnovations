@@ -5,7 +5,7 @@
     "viewAllServices": "Voir Tous les Services",
     "products": "Produits",
     "workingWithUs": "Conseil",
-    "process": "Notre Processus en 5 Étapes",
+    "process": "Notre Processus en 4 Étapes",
     "testimonials": "Avis Clients",
     "solutions": "Solutions Sectorielles",
     "caseStudies": "Études de Cas",
@@ -87,7 +87,7 @@
   },
   "Methodology": {
     "badge": "Cycle de Vie du Projet",
-    "title": "Notre Méthodologie en 5 Étapes",
+    "title": "Notre Méthodologie en 4 Étapes",
     "description": "Un cadre de livraison discipliné et transparent garantissant rapidité et zéro surprise."
   },
   "Testimonials": {

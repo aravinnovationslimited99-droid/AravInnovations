@@ -5,7 +5,7 @@
     "viewAllServices": "View All Services",
     "products": "Products",
     "workingWithUs": "Advisory",
-    "process": "Our 5-Step Process",
+    "process": "Our 4-Step Process",
     "testimonials": "Clients & Testimonials",
     "solutions": "Industry Solutions",
     "caseStudies": "Case Studies",
@@ -87,7 +87,7 @@
   },
   "Methodology": {
     "badge": "Engagement Lifecycle",
-    "title": "Our 5-Step Execution Methodology",
+    "title": "Our 4-Step Execution Methodology",
     "description": "A disciplined, transparent delivery framework that ensures zero surprises and rapid time-to-value."
   },
   "Testimonials": {

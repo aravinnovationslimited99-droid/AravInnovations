@@ -26,6 +26,7 @@ import {
   Users2,
   BarChart3,
   ArrowRight,
+  ChevronRight,
   Sparkles,
   CheckCircle2,
   Globe2,
@@ -973,7 +974,7 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
-            <div className="max-w-3xl space-y-2.5 text-left">
+            <div className="max-w-3xl space-y-2.5 text-center sm:text-left mx-auto sm:mx-0">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#111111] dark:text-[#ffffff]">
                 Tailored Around Your Market Dynamics
               </h2>
@@ -983,8 +984,47 @@ export function DigitalMarketingInteractivePage({ service, relatedPosts }: Digit
             </div>
           </AnimatedSection>
 
-          {/* Animated Responsive Market Dynamics Grid (Desktop 4-col, Tablet 2-col, Mobile compact stack) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {/* Mobile View: Compact Vertically Stacked Industry Rows (matches reference) */}
+          <div className="sm:hidden space-y-2.5">
+            {applicableMarkets.map((mkt, idx) => {
+              const isGreen = idx % 2 === 1;
+              return (
+                <motion.div
+                  key={`m-${mkt.title}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileTap={{ scale: 0.99 }}
+                  className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-white dark:bg-[#1b2823] border border-[#f7d7b0]/80 dark:border-[#2e936f]/30 shadow-xs"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={cn(
+                        "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
+                        isGreen
+                          ? "bg-[#2e936f]/10 text-[#2e936f]"
+                          : "bg-[#f15e1c]/10 text-[#f15e1c]"
+                      )}
+                    >
+                      {mkt.icon}
+                    </span>
+                    <span className="text-sm font-extrabold font-display text-[#16221d] dark:text-white truncate">
+                      {mkt.title}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#f15e1c] shrink-0" />
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Desktop & Tablet View: 4-col Top / 3-col Bottom Animated Grid */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
             {applicableMarkets.map((mkt, idx) => {
               const isGreen = idx % 2 === 1;
               return (

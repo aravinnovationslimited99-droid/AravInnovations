@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Layers, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ExpertiseItem } from "@/components/services/ExpertiseLayouts";
 
@@ -106,15 +106,13 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
               transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
               className="absolute inset-4 rounded-full border border-dashed border-[#2E936F]/50"
             />
-            <div className="w-36 h-36 rounded-full bg-white dark:bg-[#1B2823] border-2 border-[#F15E1C]/50 shadow-[0_14px_34px_-10px_rgba(241,94,28,0.28)] flex flex-col items-center justify-center text-center p-4 space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#F15E1C]">
-                SIGNAL HUB
-              </span>
+            <div className="w-40 h-40 rounded-full bg-white dark:bg-[#1B2823] border-2 border-[#F15E1C]/45 shadow-[0_14px_34px_-10px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center p-4 gap-1.5">
+              <Layers className="w-6 h-6 text-[#F15E1C] shrink-0" />
               <span className="text-sm font-extrabold font-display text-[#16221D] dark:text-white leading-tight">
                 Buyer Research Orbit
               </span>
-              <span className="text-[10px] text-[#2E936F] font-semibold">
-                6 Connected Touchpoints
+              <span className="px-2.5 py-0.5 rounded-full bg-[#2E936F] text-white text-[10px] font-semibold">
+                6 Key Touchpoints
               </span>
             </div>
           </div>
@@ -148,8 +146,35 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
         </div>
       </div>
 
-      {/* Tablet & Mobile Vertical Signal Chain (Animated Accordion) */}
-      <div className="lg:hidden space-y-2.5">
+      {/* Tablet & Mobile Central Orbit + Vertical Expandable Rows */}
+      <div className="lg:hidden space-y-4">
+        {/* Centered Mobile Buyer Research Orbit */}
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center py-2"
+        >
+          <div className="relative w-44 h-44 flex items-center justify-center">
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 rounded-full border border-dashed border-[#F15E1C]/40"
+            />
+            <div className="w-36 h-36 rounded-full bg-white dark:bg-[#1B2823] border-2 border-[#F15E1C]/45 shadow-[0_10px_26px_-10px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center p-3 gap-1.5">
+              <Layers className="w-5 h-5 text-[#F15E1C] shrink-0" />
+              <span className="text-xs font-extrabold font-display text-[#16221D] dark:text-white leading-tight">
+                Buyer Research Orbit
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#2E936F] text-white text-[9.5px] font-semibold">
+                6 Key Touchpoints
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="space-y-2.5">
         {items.map((item, idx) => {
           const isOpen = expandedMobileIdx === idx;
           return (
@@ -206,6 +231,7 @@ export function GrowthSignalRadar({ items }: { items: ExpertiseItem[] }) {
             </motion.div>
           );
         })}
+        </div>
       </div>
     </div>
   );

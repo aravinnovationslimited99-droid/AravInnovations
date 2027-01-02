@@ -1,0 +1,44 @@
+No,Page Name,URL / Route,Category,Locales,Implementation,Functional QA,Responsive QA,SEO QA,Final Status
+1,Homepage,/,Core,6,Complete,Partial,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+2,About Us,/about,Core,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+3,Contact Us & Regional Offices,/contact,Core,6,Complete,Code-verified,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+4,Solutions Overview,/solutions,Core,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+5,Services Hub,/services,Services,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+6,Service Detail (Template),/services/[slug],Services (Dynamic),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+7,AI Portfolio,/services/ai-portfolio,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+8,Audit & Improvement,/services/audit-improvement,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+9,Digital Marketing & Brand Development,/services/digital-marketing-brand-development,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+10,IT Strategy & Implementation,/services/it-strategy-implementation,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+11,Risk Compliance & Governance,/services/risk-compliance-governance,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+12,SEO Services,/services/seo-services,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+13,Training & Staff Augmentation,/services/training-staff-augmentation,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+14,Web & App Development,/services/web-app-development,Services,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+15,Web & Application Development,/services/web-application-development,Services (Alias),6,Complete,Untested,Untested,Duplicate candidate,PARTIALLY COMPLETED
+16,Audit (Direct Route),/audit,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+17,Digital Marketing (Direct Route),/digitalmarketing,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+18,IT Strategy (Direct Route),/itstrategy,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+19,Risk & Governance (Direct Route),/riskandgovernance,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+20,SEO (Direct Route),/seo,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+21,Training & Staff (Direct Route),/trainingandstaff,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+22,Web Development (Direct Route),/webdevelopment,Services (Alias),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+23,Products Hub,/products,Products,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+24,Product Detail (Template),/products/[slug],Products (Dynamic),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+25,Industries Hub,/industries,Industries,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+26,Industry Detail (Template),/industries/[slug],Industries (Dynamic),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+27,Case Studies Hub,/case-studies,Content,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+28,Case Study Detail (Template),/case-studies/[slug],Content (Dynamic),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+29,Insights Listing,/insights,Content,6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+30,Insight / Article Detail (Template),/insights/[slug],Content (Dynamic),6,Complete,Untested,Prior pass,Code-verified,IMPLEMENTED — TESTING REQUIRED
+31,Blog Alias,/blog,Alias,6,Complete,Untested,N/A,Alias,IMPLEMENTED — TESTING REQUIRED
+32,Blogs Alias,/blogs,Alias,6,Complete,Untested,N/A,Alias,IMPLEMENTED — TESTING REQUIRED
+33,Careers Hub,/careers,Recruitment,6,Complete,Code-verified,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+34,Job Detail (Template),/careers/[slug],Recruitment (Dynamic),6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+35,Testimonials,/testimonials,Core,6,Complete,Untested,Untested,Code-verified,IMPLEMENTED — TESTING REQUIRED
+36,Security & DPDP,/security-dpdp,Trust / Legal,6,Complete,Untested,Untested,Needs review,IMPLEMENTED — TESTING REQUIRED
+37,Privacy Policy,/privacy-policy,Legal,6,Complete,Untested,Untested,Needs review,IMPLEMENTED — TESTING REQUIRED
+38,Privacy Alias,/privacy,Legal (Alias),6,Complete,Untested,N/A,Alias,IMPLEMENTED — TESTING REQUIRED
+39,Refund Policy,/refund-policy,Legal,6,Complete,Untested,Untested,Needs review,IMPLEMENTED — TESTING REQUIRED
+40,Refund Alias,/refund,Legal (Alias),6,Complete,Untested,N/A,Alias,IMPLEMENTED — TESTING REQUIRED
+41,Terms & Conditions,/terms-and-conditions,Legal,6,Complete,Untested,Untested,Needs review,IMPLEMENTED — TESTING REQUIRED
+42,Terms Alias,/terms,Legal (Alias),6,Complete,Untested,N/A,Alias,IMPLEMENTED — TESTING REQUIRED
+43,Dev Mobile Utility Route,/dev-mobile,Utility / Dev,6,Complete,Untested,Untested,Should not index,PARTIALLY COMPLETED

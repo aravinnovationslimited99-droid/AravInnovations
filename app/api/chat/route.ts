@@ -34,7 +34,7 @@ Company Information (Source of Truth):
 - Offices:
   1. India HQ: Platinum Floor, 14/23, Ardee City, Sector 52, Gurgaon, 122002 (Tel: +91 9650625777)
   2. Dubai – Silicon Oasis: 55764-001 IFZA Business Park FZCO, Building A1, Dubai Silicon Oasis, Dubai, UAE (Tel: +971 521555792)
-  3. Dubai – DIFC: IH-00-01-03-OF-05, Level 3, Innovation One, Dubai International Financial Centre (DIFC), Dubai, UAE (Tel: +971 521555792)
+  3. Dubai – DIFC: IH-00-01-03-OF-05, Level 3, Innovation One, Dubai International Financial Centre (DIFC), Dubai, UAE (Tel: +971 525921387)
 - Email: Info@aravinnovations.com
 - Flagship Products: Astrav, OMNiGRC, AstroBeams AI, FashAI Universal, AstroBeams.
 

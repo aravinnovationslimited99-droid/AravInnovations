@@ -485,14 +485,25 @@ export function Footer() {
               {/* BRAND STATEMENT (4 Cols) */}
               <div className="lg:col-span-4 flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
-                  <div className="relative w-44 sm:w-52 h-14 sm:h-16">
-                    <Image
-                      src="/logos/Arav'sLogo.png"
-                      alt="Arav Innovations"
-                      fill
-                      sizes="(max-width: 640px) 176px, 208px"
-                      className="object-contain object-left"
-                    />
+                  <div className="inline-flex items-center gap-3 rounded-xl bg-white/30 backdrop-blur-xs px-3.5 py-2 border border-white/35">
+                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0">
+                      <Image
+                        src="/logos/Arav'sLogo.png"
+                        alt="Arav Innovations Emblem"
+                        fill
+                        sizes="(max-width: 640px) 48px, 56px"
+                        className="object-contain object-center"
+                      />
+                    </div>
+                    <div className="relative w-40 sm:w-48 h-12 sm:h-14 shrink-0">
+                      <Image
+                        src="/logos/arav-logo.png"
+                        alt="Arav Innovations"
+                        fill
+                        sizes="(max-width: 640px) 160px, 192px"
+                        className="object-contain object-left"
+                      />
+                    </div>
                   </div>
                   <p className="text-xs sm:text-sm text-white/95 leading-relaxed font-sans max-w-sm font-medium">
                     {footerConfig.brandStatement}
@@ -610,10 +621,10 @@ export function Footer() {
                       </a>
                       <div className="pt-2 border-t border-white/30 flex items-center justify-between text-xs">
                         <a
-                          href={`tel:${footerConfig.phoneUAE.replace(/\s+/g, '')}`}
+                          href="tel:+971525921387"
                           className="font-mono font-bold text-white hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-[#ffec69] rounded-xs"
                         >
-                          {footerConfig.phoneUAE}
+                          +971 525921387
                         </a>
                         <span className="text-[10px] font-mono text-[#ffec69] font-bold">UAE</span>
                       </div>

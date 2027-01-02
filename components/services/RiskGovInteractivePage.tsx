@@ -38,6 +38,7 @@ import {
   Users,
   Layers,
   ChevronDown,
+  ChevronRight,
   ArrowUpRight,
   Terminal,
   Shield,
@@ -95,23 +96,7 @@ function AnimatedSection({
 }
 
 function SystemScanTransition() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div ref={ref} className="relative w-full h-px my-1 overflow-hidden pointer-events-none select-none">
-      <div className="w-full h-full bg-[#f7d7b0]/30 dark:bg-[#1a1a1a]" />
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={isInView ? { x: "100%" } : {}}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-[#2e936f] to-transparent shadow-[0_0_10px_#2e936f]"
-        />
-      )}
-    </div>
-  );
+  return null;
 }
 
 function AnimatedDotGrid() {
@@ -360,7 +345,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-4 sm:pb-6 lg:pb-8 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
@@ -368,11 +353,11 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
             alt="Risk, Compliance & Governance Strategy"
             fill
             priority
-            className="object-contain object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
+            className="object-contain object-right-bottom opacity-95 dark:opacity-90 transition-opacity duration-500"
             sizes="(min-width: 1024px) 100vw, 1px"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/20 via-transparent to-[#FFFDF9]/60 dark:from-[#16221d]/20 dark:via-transparent dark:to-[#16221d]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/15 via-transparent to-[#FFFDF9]/15 dark:from-[#16221d]/15 dark:via-transparent dark:to-[#16221d]/15 pointer-events-none" />
         </div>
 
         <AnimatedDotGrid />
@@ -390,13 +375,6 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
                     { label: service.title },
                   ]}
                 />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#e2f2ec] dark:bg-[#0a0a0a] border border-[#2e936f]/40 text-xs font-mono font-bold text-[#2e936f] shadow-2xs cursor-default transition-all duration-300"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#2e936f] animate-pulse" />
-                  <span>{service.eyebrow}</span>
-                </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
@@ -490,7 +468,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -572,7 +550,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -642,7 +620,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 4. GOVERNANCE PIPELINE */}
-      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-3 sm:py-5 lg:py-20 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -730,7 +708,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 5. SERVICE ITEMS */}
-      <section id="what-we-do" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="what-we-do" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -758,7 +736,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 6. SUPPORTED FRAMEWORKS */}
-      <section id="frameworks" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="frameworks" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -786,7 +764,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 7. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="markets" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -813,37 +791,302 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
 
       <SystemScanTransition />
 
-      {/* 8. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
+      {/* 8. WHAT WE MEASURE — GOVERNANCE METRICS */}
+      <section
+        id="what-we-measure"
+        className="relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-[#FFFDF9] dark:bg-[#16221d]"
+      >
+        <div className="max-w-[1080px] mx-auto relative z-10">
+          {/* Header */}
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
+              <div className="inline-flex items-center gap-3 text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+                <span>GOVERNANCE METRICS</span>
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Transparent Risk &amp; Compliance Indicators
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                We evaluate governance effectiveness against quantitative compliance and risk reduction indicators.
+              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto leading-relaxed">
+                Track compliance, reduce risk, and stay audit ready with clear, measurable indicators.
               </p>
             </div>
           </AnimatedSection>
 
-          <ConnectedHubSection
-            hubTitle="GRC Control Hub"
-            hubSubtitle="Continuous risk reduction & audit readiness"
-            items={whatWeMeasureList.map((item) => ({
-              title: item.title,
-              description: item.desc,
-              icon: item.icon,
-            }))}
-          />
+          {/* DESKTOP CONNECTED LAYOUT (lg+) */}
+          <div className="hidden lg:block relative">
+            {/* Subtle horizontal orange connector lines with node dots */}
+            <svg
+              viewBox="0 0 1000 320"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              aria-hidden="true"
+            >
+              {[
+                { d: "M 308 58 Q 362 58 386 118", cx: 386, cy: 118 },
+                { d: "M 308 160 L 372 160", cx: 372, cy: 160 },
+                { d: "M 308 262 Q 362 262 386 202", cx: 386, cy: 202 },
+                { d: "M 692 58 Q 638 58 614 118", cx: 614, cy: 118 },
+                { d: "M 692 160 L 628 160", cx: 628, cy: 160 },
+                { d: "M 692 262 Q 638 262 614 202", cx: 614, cy: 202 },
+              ].map((c, i) => (
+                <g key={i}>
+                  <motion.path
+                    d={c.d}
+                    fill="none"
+                    stroke="#f15e1c"
+                    strokeWidth="1.75"
+                    strokeOpacity="0.65"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.5, delay: 0.1 + i * 0.06 }}
+                  />
+                  <motion.circle
+                    cx={c.cx}
+                    cy={c.cy}
+                    r="4.5"
+                    fill="#f15e1c"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.3, delay: 0.2 + i * 0.06 }}
+                  />
+                </g>
+              ))}
+            </svg>
+
+            <div className="grid grid-cols-[1fr_250px_1fr] gap-8 items-center relative z-10">
+              {/* Left 3 Cards */}
+              <div className="space-y-4">
+                {[
+                  {
+                    title: "Regulatory Compliance",
+                    desc: "Track verified regulatory controls and policies.",
+                    icon: <FileCheck className="w-5 h-5 text-[#2e936f]" />,
+                    iconBg: "bg-[#2e936f]/10",
+                  },
+                  {
+                    title: "Risk Exposure",
+                    desc: "Monitor and reduce high and critical risks.",
+                    icon: <AlertTriangle className="w-5 h-5 text-[#f15e1c]" />,
+                    iconBg: "bg-[#f15e1c]/10",
+                  },
+                  {
+                    title: "Third-Party Risk",
+                    desc: "Track and verify vendor security and compliance.",
+                    icon: <Users className="w-5 h-5 text-[#2e936f]" />,
+                    iconBg: "bg-[#2e936f]/10",
+                  },
+                ].map((item, i) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.45, delay: i * 0.08 }}
+                    whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                    className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-shadow"
+                  >
+                    <div className={cn("w-10 h-10 rounded-full shrink-0 flex items-center justify-center", item.iconBg)}>
+                      {item.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Center Circular GRC Control Hub */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="relative w-[240px] h-[240px] mx-auto rounded-full bg-[#FFFDF9] dark:bg-[#1a2923] border-2 border-[#f15e1c]/45 shadow-[0_12px_32px_-14px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center px-6"
+              >
+                <span className="absolute -inset-2.5 rounded-full border border-[#f7d7b0]/75 pointer-events-none" />
+                <div className="w-12 h-12 rounded-2xl bg-[#f15e1c]/10 flex items-center justify-center mb-2">
+                  <ShieldCheck className="w-7 h-7 text-[#f15e1c]" />
+                </div>
+                <div className="text-lg font-extrabold font-display text-[#1b2823] dark:text-white leading-tight">
+                  GRC Control Hub
+                </div>
+                <span className="w-8 h-0.5 bg-[#f15e1c] rounded-full my-2" />
+                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                  Continuous risk reduction &amp; audit readiness.
+                </p>
+              </motion.div>
+
+              {/* Right 3 Cards */}
+              <div className="space-y-4">
+                {[
+                  {
+                    title: "Policy Compliance",
+                    desc: "Ensure employee policy adherence.",
+                    icon: <FileText className="w-5 h-5 text-[#2e936f]" />,
+                    iconBg: "bg-[#2e936f]/10",
+                  },
+                  {
+                    title: "Audit Readiness",
+                    desc: "Keep audit evidence organized and ready.",
+                    icon: <Activity className="w-5 h-5 text-[#f15e1c]" />,
+                    iconBg: "bg-[#f15e1c]/10",
+                  },
+                  {
+                    title: "Incident Response",
+                    desc: "Track time to detect and resolve security events.",
+                    icon: <RefreshCw className="w-5 h-5 text-[#2e936f]" />,
+                    iconBg: "bg-[#2e936f]/10",
+                  },
+                ].map((item, i) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: 16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.45, delay: i * 0.08 }}
+                    whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                    className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-shadow"
+                  >
+                    <div className={cn("w-10 h-10 rounded-full shrink-0 flex items-center justify-center", item.iconBg)}>
+                      {item.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* MOBILE & TABLET LAYOUT (< lg) */}
+          <div className="lg:hidden space-y-3 max-w-md mx-auto">
+            {/* Featured Horizontal GRC Control Hub Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45 }}
+              className="rounded-2xl bg-[#FFFDF9] dark:bg-[#1a2923] border border-[#f15e1c]/40 shadow-[0_8px_22px_-12px_rgba(241,94,28,0.2)] p-4 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#f15e1c]/10 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-6 h-6 text-[#f15e1c]" />
+              </div>
+              <span className="w-px h-10 bg-[#f7d7b0] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold font-display text-[#1b2823] dark:text-white">
+                  GRC Control Hub
+                </div>
+                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                  Continuous risk reduction &amp; audit readiness.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 6 Compact Vertical Metric Rows */}
+            {[
+              {
+                title: "Regulatory Compliance",
+                desc: "Track verified regulatory controls and policies.",
+                icon: <FileCheck className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Risk Exposure",
+                desc: "Monitor and reduce high and critical risks.",
+                icon: <AlertTriangle className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Third-Party Risk",
+                desc: "Track and verify vendor security and compliance.",
+                icon: <Users className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Policy Compliance",
+                desc: "Ensure employee policy adherence.",
+                icon: <FileText className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Audit Readiness",
+                desc: "Keep audit evidence organized and ready.",
+                icon: <Activity className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Incident Response",
+                desc: "Track time to detect and resolve security events.",
+                icon: <RefreshCw className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+                whileTap={{ scale: 0.99 }}
+                className="rounded-xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-xs px-3.5 py-3 flex items-center gap-3"
+              >
+                <div className={cn("w-9 h-9 rounded-full shrink-0 flex items-center justify-center", item.iconBg)}>
+                  {item.icon}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-bold text-[#1b2823] dark:text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <p className="text-[11.5px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#f15e1c] shrink-0 rtl:rotate-180" />
+              </motion.div>
+            ))}
+          </div>
         </div>
+
+        {/* Bottom Decorative Wave */}
+        <svg
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-full h-12 sm:h-16 pointer-events-none opacity-80"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="governanceMetricsWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f7d7b0" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#FFFDF9" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#2e936f" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,40 C240,80 480,10 740,42 C1000,75 1220,15 1440,44 L1440,80 L0,80 Z"
+            fill="url(#governanceMetricsWave)"
+          />
+        </svg>
       </section>
 
       <SystemScanTransition />
 
       {/* 9. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="insights" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -911,7 +1154,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 10. FAQ */}
-      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="faq" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
@@ -967,7 +1210,7 @@ export function RiskGovInteractivePage({ service, relatedPosts }: RiskGovPagePro
       <SystemScanTransition />
 
       {/* 11. CONNECTED ECOSYSTEM */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

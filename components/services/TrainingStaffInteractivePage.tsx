@@ -32,6 +32,7 @@ import {
   Target,
   ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   Search,
   Zap,
   TrendingUp,
@@ -85,23 +86,7 @@ function AnimatedSection({
 }
 
 function SystemScanTransition() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div ref={ref} className="relative w-full h-px my-1 overflow-hidden pointer-events-none select-none">
-      <div className="w-full h-full bg-[#f7d7b0]/30 dark:bg-[#1a1a1a]" />
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={isInView ? { x: "100%" } : {}}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-[#fab60a] to-transparent shadow-[0_0_10px_#fab60a]"
-        />
-      )}
-    </div>
-  );
+  return null;
 }
 
 function AnimatedDotGrid() {
@@ -305,7 +290,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
@@ -335,13 +320,6 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
                     { label: service.title },
                   ]}
                 />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fef5d9] dark:bg-[#0a0a0a] border border-[#fab60a]/40 text-xs font-mono font-bold text-[#d89b00] dark:text-[#fab60a] shadow-2xs cursor-default transition-all duration-300"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#fab60a] animate-pulse" />
-                  <span>{service.eyebrow}</span>
-                </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
@@ -416,7 +394,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -498,7 +476,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -526,7 +504,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 4. CAPABILITY PIPELINE */}
-      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-3 sm:py-5 lg:py-20 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -614,7 +592,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 5. STAFF AUGMENTATION DISCIPLINES */}
-      <section id="disciplines" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="disciplines" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -642,7 +620,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 6. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="markets" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -669,37 +647,334 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
 
       <SystemScanTransition />
 
-      {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
+      {/* 7. WHAT WE MEASURE — DELIVERY & CAPABILITY INDICATORS */}
+      <section
+        id="what-we-measure"
+        className="relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-[#FFFDF9] dark:bg-[#16221d]"
+      >
+        <div className="max-w-[1080px] mx-auto relative z-10">
+          {/* Header */}
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
+              <div className="inline-flex items-center gap-3 text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+                <span>CAPABILITY METRICS</span>
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Delivery &amp; Capability Indicators
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                We measure success by sprint velocity gains, code quality retention, and skill assessment outcomes.
+              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto leading-relaxed">
+                Track success through faster delivery, better code quality, and long-term skill growth.
               </p>
             </div>
           </AnimatedSection>
 
-          <ConnectedHubSection
-            hubTitle="Velocity & Quality"
-            hubSubtitle="Measurable sprint output & skill retention"
-            items={whatWeMeasureList.map((item) => ({
-              title: item.title,
-              description: item.desc,
-              icon: item.icon,
-            }))}
-          />
+          {/* DESKTOP LAYOUT — CENTRAL PERFORMANCE GAUGE (lg+) */}
+          <div className="hidden lg:grid grid-cols-[1fr_270px_1fr] gap-8 items-center">
+            {/* Left 3 Cards */}
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Sprint Delivery Velocity",
+                  desc: "Increase feature output and reduce backlog.",
+                  icon: <Zap className="w-5 h-5 text-[#f15e1c]" />,
+                  iconBg: "bg-[#f15e1c]/10",
+                  accent: "border-l-[#f15e1c]",
+                },
+                {
+                  title: "Time-to-Productivity",
+                  desc: "Get new team members productive faster.",
+                  icon: <Users className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                  accent: "border-l-[#2e936f]",
+                },
+                {
+                  title: "Skill Assessment Score",
+                  desc: "Measure skill improvement after training.",
+                  icon: <GraduationCap className="w-5 h-5 text-[#f15e1c]" />,
+                  iconBg: "bg-[#f15e1c]/10",
+                  accent: "border-l-[#f15e1c]",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                  className={cn(
+                    "rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 border-l-4 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-shadow",
+                    item.accent
+                  )}
+                >
+                  <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Central Circular Performance Gauge (no hardcoded %) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
+              className="relative w-[260px] h-[260px] mx-auto rounded-full bg-[#FFFDF9] dark:bg-[#1a2923] border border-[#f7d7b0] shadow-[0_14px_34px_-14px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center px-6"
+            >
+              {/* Semi-circular SVG Performance Gauge */}
+              <svg
+                viewBox="0 0 220 125"
+                className="w-[180px] h-[100px] -mt-2 mb-1 pointer-events-none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="velocityGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#f15e1c" />
+                    <stop offset="55%" stopColor="#f15e1c" />
+                    <stop offset="100%" stopColor="#2e936f" />
+                  </linearGradient>
+                </defs>
+                {/* Background track */}
+                <path
+                  d="M 24 108 A 86 86 0 0 1 196 108"
+                  fill="none"
+                  stroke="#f7d7b0"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                  opacity="0.45"
+                />
+                {/* Orange-to-green animated arc */}
+                <motion.path
+                  d="M 24 108 A 86 86 0 0 1 196 108"
+                  fill="none"
+                  stroke="url(#velocityGaugeGrad)"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, ease: "easeOut" }}
+                />
+                {/* Transition indicator marker */}
+                <motion.circle
+                  cx="132"
+                  cy="26"
+                  r="6"
+                  fill="#ffffff"
+                  stroke="#2e936f"
+                  strokeWidth="3"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.35, delay: 0.65 }}
+                />
+              </svg>
+              <BarChart3 className="w-7 h-7 text-[#f15e1c] -mt-12 mb-1.5" />
+              <div className="text-lg font-extrabold font-display text-[#1b2823] dark:text-white leading-tight">
+                Velocity &amp; Quality
+              </div>
+              <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-1 leading-snug max-w-[180px]">
+                Measurable sprint output &amp; skill retention
+              </p>
+            </motion.div>
+
+            {/* Right 3 Cards */}
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Code Quality & Test Coverage",
+                  desc: "Maintain high code standards and test coverage.",
+                  icon: <Code className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                  accent: "border-l-[#2e936f]",
+                },
+                {
+                  title: "Knowledge Retention Rate",
+                  desc: "Ensure adoption of new tools and practices.",
+                  icon: <RefreshCw className="w-5 h-5 text-[#f15e1c]" />,
+                  iconBg: "bg-[#f15e1c]/10",
+                  accent: "border-l-[#f15e1c]",
+                },
+                {
+                  title: "Team Capacity Retention",
+                  desc: "Retain engineering capability for the long term.",
+                  icon: <TrendingUp className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                  accent: "border-l-[#2e936f]",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                  className={cn(
+                    "rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 border-l-4 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-shadow",
+                    item.accent
+                  )}
+                >
+                  <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* MOBILE & TABLET LAYOUT (< lg) */}
+          <div className="lg:hidden space-y-3 max-w-md mx-auto">
+            {/* Compact Horizontal Velocity & Quality Summary Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45 }}
+              className="rounded-2xl bg-[#FFFDF9] dark:bg-[#1a2923] border border-[#f15e1c]/40 shadow-[0_8px_22px_-12px_rgba(241,94,28,0.2)] p-4 flex items-center gap-3.5"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#f15e1c]/10 flex items-center justify-center shrink-0">
+                <BarChart3 className="w-5 h-5 text-[#f15e1c]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-sm font-extrabold font-display text-[#1b2823] dark:text-white">
+                  Velocity &amp; Quality
+                </div>
+                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                  Sprint output &amp; skill retention
+                </p>
+              </div>
+              {/* Compact circular gauge indicator (no hardcoded %) */}
+              <svg viewBox="0 0 44 44" className="w-11 h-11 shrink-0" aria-hidden="true">
+                <circle cx="22" cy="22" r="17" fill="none" stroke="#f7d7b0" strokeWidth="4.5" opacity="0.5" />
+                <motion.circle
+                  cx="22"
+                  cy="22"
+                  r="17"
+                  fill="none"
+                  stroke="#f15e1c"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  strokeDasharray="106.8"
+                  initial={{ strokeDashoffset: 106.8 }}
+                  whileInView={{ strokeDashoffset: 28 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.75, ease: "easeOut" }}
+                  transform="rotate(-90 22 22)"
+                />
+                <circle cx="22" cy="22" r="17" fill="none" stroke="#2e936f" strokeWidth="4.5" strokeLinecap="round" strokeDasharray="34 106.8" transform="rotate(140 22 22)" />
+              </svg>
+            </motion.div>
+
+            {/* 6 Compact Vertical Metric Rows */}
+            {[
+              {
+                title: "Sprint Delivery Velocity",
+                desc: "Increase feature output and reduce backlog.",
+                icon: <Zap className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Time-to-Productivity",
+                desc: "Get new team members productive faster.",
+                icon: <Users className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Skill Assessment Score",
+                desc: "Measure skill improvement after training.",
+                icon: <GraduationCap className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Code Quality & Test Coverage",
+                desc: "Maintain high code standards and test coverage.",
+                icon: <Code className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Knowledge Retention Rate",
+                desc: "Ensure adoption of new tools and practices.",
+                icon: <RefreshCw className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Team Capacity Retention",
+                desc: "Retain engineering capability for the long term.",
+                icon: <TrendingUp className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+                whileTap={{ scale: 0.98 }}
+                className="rounded-xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-xs px-3.5 py-3 flex items-center gap-3"
+              >
+                <div className={cn("w-9 h-9 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>
+                  {item.icon}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-bold text-[#1b2823] dark:text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <p className="text-[11.5px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#f15e1c] shrink-0 rtl:rotate-180" />
+              </motion.div>
+            ))}
+          </div>
         </div>
+
+        {/* Bottom Decorative Wave */}
+        <svg
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-full h-12 sm:h-16 pointer-events-none opacity-80"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="capabilityMetricsWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f7d7b0" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#FFFDF9" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#2e936f" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,40 C240,80 480,10 740,42 C1000,75 1220,15 1440,44 L1440,80 L0,80 Z"
+            fill="url(#capabilityMetricsWave)"
+          />
+        </svg>
       </section>
 
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -767,7 +1042,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
@@ -823,7 +1098,7 @@ export function TrainingStaffInteractivePage({ service, relatedPosts }: Training
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

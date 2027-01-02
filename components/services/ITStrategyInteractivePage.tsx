@@ -102,9 +102,7 @@ function AnimatedSection({
 // 2. System Scan Transition Line (Static 1px Border)
 // -----------------------------------------------------------------------------
 function SystemScanTransition() {
-  return (
-    <div className="w-full h-px bg-[#f7d7b0]/40 dark:bg-[#1a1a1a] pointer-events-none select-none" />
-  );
+  return null;
 }
 
 // -----------------------------------------------------------------------------
@@ -676,7 +674,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 01 — HERO SECTION (OPTIMIZED COMPOSITION & SPACING)
           ========================================================================= */}
-      <section className="relative py-6 sm:py-8 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-center">
+      <section className="relative py-3 sm:py-5 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-center">
         
         {/* Full-Bleed IT Strategy & Implementation Background Video */}
         <ITStrategyHeroBackgroundVideo />
@@ -823,7 +821,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 02 — TRANSFORMATION BLUEPRINT / ENTERPRISE ARCHITECTURE FLOW
           ========================================================================= */}
-      <section className="relative py-8 sm:py-12 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none">
+      <section className="relative py-4 sm:py-5 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d]  overflow-hidden select-none">
         <div className="max-w-[1536px] mx-auto w-full">
           <AnimatedSection delay={0.1}>
             <div className="p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] bg-[#fefaf5] dark:bg-[#0a0a0a] border-2 border-[#f7d7b0] dark:border-[#1a1a1a] shadow-md space-y-4 relative overflow-hidden w-full">
@@ -855,7 +853,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 04 — ARCHITECTURAL FOUNDATION IMAGE + TEXT
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none">
+      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  select-none">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
@@ -906,7 +904,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 05 — CORE CAPABILITIES (WHAT WE HELP YOU SOLVE)
           ========================================================================= */}
-      <section id="capabilities" className="relative py-6 sm:py-8 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none overflow-hidden">
+      <section id="capabilities" className="relative py-3 sm:py-5 lg:py-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFFFF] dark:bg-[#16221d]  select-none overflow-hidden">
         
         {/* Subtle Ambient Background Network Circuit Traces matching Image 2 */}
         <div className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 overflow-hidden">
@@ -959,7 +957,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       <section
         id="transformation-journey"
         ref={journeyContainerRef}
-        className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] select-none"
+        className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  bg-[#fefaf5] dark:bg-[#0a0a0a] select-none"
       >
         <div className="max-w-[1440px] mx-auto space-y-6">
           
@@ -1125,7 +1123,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 07 — OUR APPROACH (5 STACKED PHASE CARDS)
           ========================================================================= */}
-      <section id="our-approach" className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
+      <section id="our-approach" className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
         <div className="max-w-[1440px] mx-auto space-y-6">
           
           <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">
@@ -1152,7 +1150,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 08 — TECHNOLOGY CAPABILITIES
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none">
+      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  select-none">
         <div className="max-w-[1440px] mx-auto space-y-6">
           
           <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">
@@ -1241,7 +1239,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 09 — BUSINESS OUTCOMES
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none">
+      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  select-none">
         <div className="max-w-[1440px] mx-auto space-y-6">
           
           <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">
@@ -1272,7 +1270,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 10 — WHO THIS IS FOR & WHY ARAV
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
+      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
         <div className="max-w-[1440px] mx-auto space-y-6">
           
           <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">
@@ -1303,7 +1301,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 11 — FAQ SECTION
           ========================================================================= */}
-      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] select-none">
+      <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  select-none">
         <div className="max-w-[1440px] mx-auto space-y-6">
           
           <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">
@@ -1366,7 +1364,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 12 — RELATED SERVICES LINKS
           ========================================================================= */}
-      <section className="relative py-8 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
+      <section className="relative py-8 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
         <div className="max-w-[1440px] mx-auto space-y-3 text-center">
           <span className="text-xs font-mono font-extrabold text-[#7A6A5F] uppercase tracking-wider block">
             EXPLORE RELATED ARAV SERVICES
@@ -1388,7 +1386,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
       {/* =========================================================================
           SECTION 13 — COMPACT & PREMIUM FINAL CTA SECTION
           ========================================================================= */}
-      <section id="inquire" className="relative py-8 sm:py-12 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 select-none">
+      <section id="inquire" className="relative py-4 sm:py-5 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 select-none">
         <div className="max-w-[1440px] mx-auto">
           <AnimatedSection>
             <div className="rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-6 sm:p-10 border-2 border-[#fab60a]/80 shadow-lg space-y-4 text-center relative overflow-hidden">
@@ -1462,7 +1460,7 @@ export function ITStrategyInteractivePage({ service, relatedPosts = [] }: ITStra
           SECTION 14 — RELATED INSIGHTS & STATIC FOOTER PATHWAY
           ========================================================================= */}
       {relatedPosts && relatedPosts.length > 0 && (
-        <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
+        <section className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16  bg-[#fefaf5] dark:bg-[#0a0a0a] select-none">
           <div className="max-w-[1440px] mx-auto space-y-6">
             
             <AnimatedSection className="text-center max-w-4xl mx-auto space-y-2">

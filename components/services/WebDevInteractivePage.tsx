@@ -90,23 +90,7 @@ function AnimatedSection({
 }
 
 function SystemScanTransition() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div ref={ref} className="relative w-full h-px my-1 overflow-hidden pointer-events-none select-none">
-      <div className="w-full h-full bg-[#f7d7b0]/30 dark:bg-[#1a1a1a]" />
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={isInView ? { x: "100%" } : {}}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-[#f15e1c] to-transparent shadow-[0_0_10px_#f15e1c]"
-        />
-      )}
-    </div>
-  );
+  return null;
 }
 
 function AnimatedDotGrid() {
@@ -366,7 +350,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-4 sm:pt-6 lg:pt-8 pb-6 sm:pb-8 lg:pb-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-4 sm:pt-6 lg:pt-8 pb-4 sm:pb-5 lg:pb-6 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         {/* Desktop Hero Background Visual (Crystal clear, unwashed right-side composition) */}
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
@@ -457,7 +441,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-4 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -516,7 +500,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-3 sm:py-4 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -545,7 +529,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 4. ARCHITECTURE FLOW PIPELINE */}
-      <section id="architecture-flow" className="relative py-5 sm:py-7 lg:py-12 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="architecture-flow" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -654,7 +638,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 6. ENGAGEMENT MODELS */}
-      <section id="engagement-models" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="engagement-models" className="relative py-3 sm:py-4 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -689,7 +673,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-3 sm:py-4 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
           
           <AnimatedSection>
@@ -757,7 +741,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-5 sm:py-7 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-3 sm:py-4 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-4xl mx-auto space-y-5 text-left">
           
           <AnimatedSection>
@@ -813,7 +797,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-7 sm:py-9 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-4 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 text-left">
           
           <AnimatedSection>
@@ -850,7 +834,7 @@ export function WebDevInteractivePage({ service, relatedPosts }: WebDevPageProps
       <SystemScanTransition />
 
       {/* FINAL CTA */}
-      <section id="contact" className="relative py-8 sm:py-12 px-4 sm:px-6 lg:px-12">
+      <section id="contact" className="relative py-5 sm:py-6 px-4 sm:px-6 lg:px-12">
         <AnimatedSection>
           <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#f15e1c] via-[#e55215] to-[#d8480d] text-white p-6 sm:p-10 border-2 border-[#fab60a] shadow-2xl space-y-5 text-center relative overflow-hidden">
             <div className="relative z-10 max-w-3xl mx-auto space-y-3">

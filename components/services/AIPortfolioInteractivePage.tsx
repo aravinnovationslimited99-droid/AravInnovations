@@ -90,23 +90,7 @@ function AnimatedSection({
 }
 
 function SystemScanTransition() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div ref={ref} className="relative w-full h-px my-1 overflow-hidden pointer-events-none select-none">
-      <div className="w-full h-full bg-[#f7d7b0]/30 dark:bg-[#1a1a1a]" />
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={isInView ? { x: "100%" } : {}}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-[#f15e1c] to-transparent shadow-[0_0_10px_#f15e1c]"
-        />
-      )}
-    </div>
-  );
+  return null;
 }
 
 function AnimatedDotGrid() {
@@ -296,7 +280,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
@@ -326,13 +310,6 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
                     { label: service.title },
                   ]}
                 />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fce3d3] dark:bg-[#0a0a0a] border border-[#f7d7b0] text-xs font-mono font-bold text-[#f15e1c] shadow-2xs cursor-default transition-all duration-300"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#f15e1c] animate-pulse" />
-                  <span>{service.eyebrow}</span>
-                </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
@@ -407,7 +384,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -489,7 +466,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -517,7 +494,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 4. INTELLIGENCE FLOW PIPELINE */}
-      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-3 sm:py-5 lg:py-20 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -605,7 +582,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 5. ARCHITECTURE LAYERS */}
-      <section id="architecture" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="architecture" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -634,7 +611,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 6. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="markets" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -662,7 +639,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="what-we-measure" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -691,7 +668,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -759,7 +736,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
@@ -815,7 +792,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

@@ -32,6 +32,7 @@ import {
   Eye,
   ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   Cpu,
   BookOpen,
   ShieldCheck,
@@ -86,23 +87,7 @@ function AnimatedSection({
 }
 
 function SystemScanTransition() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div ref={ref} className="relative w-full h-px my-1 overflow-hidden pointer-events-none select-none">
-      <div className="w-full h-full bg-[#f7d7b0]/30 dark:bg-[#1a1a1a]" />
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={isInView ? { x: "100%" } : {}}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-[#2e936f] to-transparent shadow-[0_0_10px_#2e936f]"
-        />
-      )}
-    </div>
-  );
+  return null;
 }
 
 function AnimatedDotGrid() {
@@ -251,6 +236,7 @@ const internalServices = [
 export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
   const { tPhrase } = useI18n();
   const [activeStageIdx, setActiveStageIdx] = React.useState<number>(0);
+  const [activeSeoLayerIdx, setActiveSeoLayerIdx] = React.useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = React.useState<number | null>(0);
 
   const displayPosts = React.useMemo(() => {
@@ -268,7 +254,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d] border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
@@ -298,13 +284,6 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
                     { label: service.title },
                   ]}
                 />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#e2f2ec] dark:bg-[#0a0a0a] border border-[#2e936f]/40 text-xs font-mono font-bold text-[#2e936f] shadow-2xs cursor-default transition-all duration-300"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#2e936f] animate-pulse" />
-                  <span>{service.eyebrow}</span>
-                </motion.div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.1} className="space-y-2">
@@ -379,7 +358,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 2. VISUAL BREAK 1 */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             
@@ -461,7 +440,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 3. CAPABILITIES */}
-      <section id="capabilities" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="capabilities" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -489,7 +468,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 4. DISCOVERY PIPELINE */}
-      <section id="process" className="relative py-6 sm:py-8 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="process" className="relative py-3 sm:py-5 lg:py-20 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
           
           <AnimatedSection>
@@ -577,36 +556,162 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 5. TECHNICAL SEO LAYERS */}
-      <section id="tech-seo" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
+      <section
+        id="tech-seo"
+        className="relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-[#FFFDF9] dark:bg-[#16221d]"
+      >
+        <div className="max-w-[1140px] mx-auto relative z-10">
+          {/* Header */}
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
+              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FDE8D2] border border-[#f7d7b0] text-[#1b2823] text-[11px] font-mono font-bold tracking-[0.14em] uppercase">
+                TECHNICAL ARCHITECTURE
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Technical SEO Layers
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
+              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto leading-relaxed">
                 From sitemap discovery and crawl budget optimization to server-side rendering and structured data schema.
               </p>
             </div>
           </AnimatedSection>
 
-          <InteractiveDetailPanel
-            items={techSeoLayers.map((layer) => ({
-              title: layer.title,
-              subtitle: layer.title,
-              badge: `LAYER ${layer.layer}`,
-              description: layer.desc,
-              tags: layer.tags,
-            }))}
-          />
+          {/* Interactive 2-Column Desktop / Stacked Mobile Panel (No black active tabs) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            {/* Left: 4 Selectable Layer Tabs */}
+            <div className="lg:col-span-5 space-y-2.5">
+              {techSeoLayers.map((layer, idx) => {
+                const isActive = activeSeoLayerIdx === idx;
+                const layerIcons = [
+                  <Globe2 key="0" className={cn("w-5 h-5", isActive ? "text-[#f15e1c]" : "text-[#2e936f]")} />,
+                  <Layers key="1" className={cn("w-5 h-5", isActive ? "text-[#f15e1c]" : "text-[#2e936f]")} />,
+                  <Cpu key="2" className={cn("w-5 h-5", isActive ? "text-[#f15e1c]" : "text-[#2e936f]")} />,
+                  <Code key="3" className={cn("w-5 h-5", isActive ? "text-[#f15e1c]" : "text-[#2e936f]")} />,
+                ];
+                return (
+                  <motion.button
+                    key={layer.layer}
+                    type="button"
+                    onClick={() => setActiveSeoLayerIdx(idx)}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.99 }}
+                    className={cn(
+                      "w-full text-left rtl:text-right rounded-2xl px-4 py-3.5 border flex items-center gap-3.5 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f15e1c]/40",
+                      isActive
+                        ? "bg-[#FFF1E2] dark:bg-[#1f2e28] border-[#f15e1c]/65 shadow-[0_8px_22px_-12px_rgba(241,94,28,0.28)]"
+                        : "bg-white/95 dark:bg-[#1a2923] border-[#f7d7b0] dark:border-[#2e936f]/30 hover:border-[#f15e1c]/45 shadow-xs"
+                    )}
+                  >
+                    <div className="w-8 h-8 flex items-center justify-center shrink-0">
+                      {layerIcons[idx] || layerIcons[0]}
+                    </div>
+                    <span className="w-px h-8 bg-[#f7d7b0]/90 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={cn(
+                          "text-[10.5px] font-mono font-bold tracking-wider uppercase",
+                          isActive ? "text-[#f15e1c]" : "text-[#2e936f]"
+                        )}
+                      >
+                        LAYER {layer.layer}
+                      </div>
+                      <div className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                        {layer.title}
+                      </div>
+                    </div>
+                    <ArrowRight
+                      className={cn(
+                        "w-4 h-4 shrink-0 transition-transform duration-200 rtl:rotate-180",
+                        isActive ? "text-[#f15e1c] translate-x-0.5 rtl:-translate-x-0.5" : "text-[#7A6A5F]"
+                      )}
+                    />
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Right: Dynamic Detail Panel */}
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const active = techSeoLayers[activeSeoLayerIdx] || techSeoLayers[0];
+                  return (
+                    <motion.div
+                      key={active.layer}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className="rounded-3xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-[0_10px_28px_-16px_rgba(27,40,35,0.16)] p-6 sm:p-7 min-h-[250px]"
+                    >
+                      <div className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#f15e1c]">
+                        LAYER {active.layer}
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#1b2823] dark:text-white mt-1">
+                        {active.title}
+                      </h3>
+                      <div className="h-px w-full bg-[#f7d7b0]/70 my-4" />
+                      <p className="text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed">
+                        {active.desc}
+                      </p>
+                      <div className="mt-5">
+                        <div className="text-[10.5px] font-mono font-bold tracking-wider uppercase text-[#2e936f] mb-3">
+                          KEY SCOPE &amp; DELIVERABLES
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {active.tags.map((tag, ti) => (
+                            <motion.div
+                              key={tag}
+                              initial={{ opacity: 0, y: 6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.22, delay: ti * 0.05 }}
+                              className="rounded-xl bg-[#FFFDF9] dark:bg-[#16221d] border border-[#f7d7b0] dark:border-[#2e936f]/30 px-3.5 py-2.5 flex items-center gap-2.5"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-[#2e936f] shrink-0" />
+                              <span className="text-xs font-bold text-[#1b2823] dark:text-white">
+                                {tag}
+                              </span>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
+
+        {/* Bottom Decorative Wave */}
+        <svg
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-full h-11 sm:h-14 pointer-events-none opacity-80"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="seoLayersWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f7d7b0" stopOpacity="0.55" />
+              <stop offset="50%" stopColor="#FFFDF9" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#2e936f" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,36 C260,70 520,8 780,38 C1040,68 1240,14 1440,40 L1440,70 L0,70 Z"
+            fill="url(#seoLayersWave)"
+          />
+        </svg>
       </section>
 
       <SystemScanTransition />
 
       {/* 6. APPLICABLE MARKETS */}
-      <section id="markets" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="markets" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -633,37 +738,304 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
 
       <SystemScanTransition />
 
-      {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
+      {/* 7. WHAT WE MEASURE — SEARCH METRICS */}
+      <section
+        id="what-we-measure"
+        className="relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-[#FFFDF9] dark:bg-[#16221d]"
+      >
+        <div className="max-w-[1080px] mx-auto relative z-10">
+          {/* Header */}
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
+              <div className="inline-flex items-center gap-3 text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#f15e1c]">
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+                <span>SEARCH METRICS</span>
+                <span className="w-8 sm:w-12 h-px bg-[#f15e1c]/45" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Transparent Search Performance Metrics
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
-                We measure SEO success against non-branded keyword footprint, Core Web Vitals, AI citations, and qualified organic leads.
+              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto leading-relaxed">
+                We track SEO success through keyword growth, site health, web vitals, and leads.
               </p>
             </div>
           </AnimatedSection>
 
-          <ConnectedHubSection
-            hubTitle="Search Authority"
-            hubSubtitle="Organic footprint, Core Web Vitals & AI citations"
-            items={whatWeMeasureList.map((item) => ({
-              title: item.title,
-              description: item.desc,
-              icon: item.icon,
-            }))}
-          />
+          {/* DESKTOP LAYOUT (lg+) */}
+          <div className="hidden lg:grid grid-cols-[1fr_250px_1fr] gap-8 items-center">
+            {/* Left 3 Cards */}
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Organic Keyword Footprint",
+                  desc: "Increase visibility in non-branded, high-intent search rankings.",
+                  icon: <Search className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                },
+                {
+                  title: "Organic Qualified Traffic",
+                  desc: "Increase visits from decision-makers landing on core service pages.",
+                  icon: <TrendingUp className="w-5 h-5 text-[#f15e1c]" />,
+                  iconBg: "bg-[#f15e1c]/10",
+                },
+                {
+                  title: "Technical Site Health Score",
+                  desc: "Maintain clean crawling, fast server responses and valid structured data.",
+                  icon: <ShieldCheck className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                  className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 hover:border-[#f15e1c]/50 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-all"
+                >
+                  <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Center Search Authority Circle */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="relative w-[240px] h-[240px] mx-auto rounded-full bg-[#FFFDF9] dark:bg-[#1a2923] border-2 border-[#f15e1c]/40 shadow-[0_12px_32px_-14px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center px-6"
+            >
+              <span className="absolute -inset-2.5 rounded-full border border-[#f7d7b0]/75 pointer-events-none" />
+              <BarChart3 className="w-8 h-8 text-[#f15e1c] mb-1.5" />
+              <div className="text-lg font-extrabold font-display text-[#1b2823] dark:text-white leading-tight">
+                Search
+                <br />
+                Authority
+              </div>
+              <span className="w-8 h-0.5 bg-[#f15e1c] rounded-full my-2" />
+              <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                Organic footprint, Web Vitals &amp; AI citations.
+              </p>
+            </motion.div>
+
+            {/* Right 3 Cards */}
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Core Web Vitals Pass Rate",
+                  desc: "Meet performance thresholds for LCP, INP and CLS across devices.",
+                  icon: <Zap className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                },
+                {
+                  title: "AI Search Citation Rate",
+                  desc: "Improve visibility and citations across AI-generated search results.",
+                  icon: <Cpu className="w-5 h-5 text-[#f15e1c]" />,
+                  iconBg: "bg-[#f15e1c]/10",
+                },
+                {
+                  title: "Inbound Search Leads",
+                  desc: "Generate qualified enquiries and consultation bookings through organic search.",
+                  icon: <BarChart3 className="w-5 h-5 text-[#2e936f]" />,
+                  iconBg: "bg-[#2e936f]/10",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }}
+                  className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 hover:border-[#f15e1c]/50 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-all"
+                >
+                  <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* MOBILE & TABLET LAYOUT (< lg) */}
+          <div className="lg:hidden space-y-2.5 max-w-md mx-auto">
+            {/* Search Authority Featured Card (+62%) */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="relative overflow-hidden rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-[0_8px_24px_-14px_rgba(241,94,28,0.2)] p-4 flex items-center gap-3.5"
+            >
+              <motion.div
+                initial={{ scale: 0.9 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+                className="w-11 h-11 rounded-xl bg-[#f15e1c]/10 flex items-center justify-center shrink-0"
+              >
+                <BarChart3 className="w-6 h-6 text-[#f15e1c]" />
+              </motion.div>
+              <div className="min-w-0 flex-1 relative z-10">
+                <div className="text-sm font-bold text-[#1b2823] dark:text-white leading-tight">
+                  Search Authority
+                </div>
+                <div className="text-2xl font-extrabold font-display text-[#2e936f] leading-tight mt-0.5">
+                  +62%
+                </div>
+                <p className="text-[11px] text-[#4a5c55] dark:text-[#d3eee4]">
+                  Overall search performance
+                </p>
+              </div>
+              {/* Animated green upward trend SVG */}
+              <svg
+                viewBox="0 0 110 64"
+                className="w-24 h-14 shrink-0 pointer-events-none"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M 4 56 C 28 46, 40 34, 62 34 C 78 34, 90 22, 102 10"
+                  fill="none"
+                  stroke="#2e936f"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.85, ease: "easeOut" }}
+                />
+                <motion.path
+                  d="M 92 10 L 104 8 L 102 20"
+                  fill="none"
+                  stroke="#2e936f"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.25, delay: 0.7 }}
+                />
+              </svg>
+            </motion.div>
+
+            {/* 6 Compact Metric Rows */}
+            {[
+              {
+                title: "Organic Keyword Footprint",
+                desc: "Growth in non-branded rankings.",
+                icon: <Search className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Core Web Vitals Pass Rate",
+                desc: "Meet goals for LCP, INP, and CLS.",
+                icon: <Zap className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Organic Qualified Traffic",
+                desc: "More visits from decision-makers.",
+                icon: <TrendingUp className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "AI Search Citation Rate",
+                desc: "Presence across AI search engines.",
+                icon: <Cpu className="w-4 h-4 text-[#f15e1c]" />,
+                iconBg: "bg-[#f15e1c]/10",
+              },
+              {
+                title: "Technical Site Health Score",
+                desc: "No crawl errors and valid data.",
+                icon: <ShieldCheck className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+              {
+                title: "Inbound Search Leads",
+                desc: "Qualified inquiries and bookings.",
+                icon: <BarChart3 className="w-4 h-4 text-[#2e936f]" />,
+                iconBg: "bg-[#2e936f]/10",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: i * 0.08 }}
+                whileTap={{ scale: 0.98 }}
+                whileHover={{ y: -2, borderColor: "rgba(241,94,28,0.45)" }}
+                className="rounded-xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-xs px-3.5 py-3 flex items-center gap-3 transition-colors"
+              >
+                <motion.div
+                  initial={{ scale: 0.85 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: i * 0.08 }}
+                  className={cn("w-9 h-9 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}
+                >
+                  {item.icon}
+                </motion.div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-bold text-[#1b2823] dark:text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <p className="text-[11.5px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#f15e1c] shrink-0 rtl:rotate-180" />
+              </motion.div>
+            ))}
+          </div>
         </div>
+
+        {/* Bottom Decorative Wave */}
+        <svg
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-full h-11 sm:h-14 pointer-events-none opacity-80"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="searchMetricsWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f7d7b0" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#FFFDF9" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#2e936f" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,36 C260,70 520,8 780,38 C1040,68 1240,14 1440,40 L1440,70 L0,70 Z"
+            fill="url(#searchMetricsWave)"
+          />
+        </svg>
       </section>
 
       <SystemScanTransition />
 
       {/* 8. BLOGS & INSIGHTS */}
-      <section id="insights" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section id="insights" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-8">
           
           <AnimatedSection>
@@ -731,7 +1103,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 9. FAQ */}
-      <section id="faq" className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a]">
+      <section id="faq" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
         <div className="max-w-4xl mx-auto space-y-8 text-left">
           
           <AnimatedSection>
@@ -787,7 +1159,7 @@ export function SEOInteractivePage({ service, relatedPosts }: SEOPageProps) {
       <SystemScanTransition />
 
       {/* 10. CONNECTED ECOSYSTEM */}
-      <section className="relative py-6 sm:py-8 px-4 sm:px-6 lg:px-12 border-b border-[#f7d7b0]/60 dark:border-[#1a1a1a] bg-[#ffffff] dark:bg-[#16221d]">
+      <section className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12  bg-[#ffffff] dark:bg-[#16221d]">
         <div className="max-w-[1536px] mx-auto space-y-4 sm:space-y-6 text-left">
           
           <AnimatedSection>

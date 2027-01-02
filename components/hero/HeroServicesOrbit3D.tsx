@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface ServiceOrbitCard {
   label: string;
+  href: string;
   angleDeg: number;
   illustration: React.ReactNode;
 }
@@ -137,14 +139,14 @@ function StaffIcon() {
 }
 
 const SERVICE_CARDS: ServiceOrbitCard[] = [
-  { label: "Web & App Development", angleDeg: -90, illustration: <WebAppIcon /> },
-  { label: "Risk, Compliance & Governance", angleDeg: -45, illustration: <GovernanceIcon /> },
-  { label: "Audit & Improvement", angleDeg: 0, illustration: <AuditIcon /> },
-  { label: "Training & Staff Augmentation", angleDeg: 45, illustration: <StaffIcon /> },
-  { label: "SEO Services", angleDeg: 90, illustration: <SeoIcon /> },
-  { label: "AI Solutions", angleDeg: 135, illustration: <AiIcon /> },
-  { label: "Digital Marketing & Brand", angleDeg: 180, illustration: <MarketingIcon /> },
-  { label: "IT Strategy & Implementation", angleDeg: 225, illustration: <StrategyIcon /> },
+  { label: "Web & App Development", href: "/services/web-app-development", angleDeg: -90, illustration: <WebAppIcon /> },
+  { label: "Risk, Compliance & Governance", href: "/services/risk-compliance-governance", angleDeg: -45, illustration: <GovernanceIcon /> },
+  { label: "Audit & Improvement", href: "/services/audit-improvement", angleDeg: 0, illustration: <AuditIcon /> },
+  { label: "Training & Staff Augmentation", href: "/services/training-staff-augmentation", angleDeg: 45, illustration: <StaffIcon /> },
+  { label: "SEO Services", href: "/services/seo-services", angleDeg: 90, illustration: <SeoIcon /> },
+  { label: "AI Solutions", href: "/services/ai-portfolio", angleDeg: 135, illustration: <AiIcon /> },
+  { label: "Digital Marketing & Brand", href: "/services/digital-marketing-brand-development", angleDeg: 180, illustration: <MarketingIcon /> },
+  { label: "IT Strategy & Implementation", href: "/services/it-strategy-implementation", angleDeg: 225, illustration: <StrategyIcon /> },
 ];
 
 // Nodes sit exactly halfway between consecutive cards (22.5° offset)
@@ -152,23 +154,28 @@ const NODE_ANGLES = [-67.5, -22.5, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5];
 
 export function HeroServicesOrbit3D({ className }: { className?: string }) {
   const { tPhrase } = useI18n();
+  const [isOrbitPaused, setIsOrbitPaused] = React.useState(false);
+
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center select-none pointer-events-none max-w-full overflow-visible",
+        "relative flex items-center justify-center select-none max-w-full overflow-visible",
         "w-[min(calc(100vw-8px),400px)] aspect-square sm:aspect-auto sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[650px] xl:h-[650px]",
         className
       )}
-      aria-hidden="true"
+      onMouseLeave={() => setIsOrbitPaused(false)}
     >
       {/* Subtle Concentric Depth Rings */}
-      <div className="absolute inset-0 rounded-full bg-radial from-[#F7D7B0]/30 via-[#F7D7B0]/10 to-transparent" />
-      <div className="absolute inset-[4%] rounded-full border border-[#F7D7B0]/45" />
-      <div className="absolute inset-[15%] sm:inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)]" />
-      <div className="absolute inset-[25%] rounded-full border border-[#F7D7B0]/70" />
+      <div className="absolute inset-0 rounded-full bg-radial from-[#F7D7B0]/30 via-[#F7D7B0]/10 to-transparent pointer-events-none" />
+      <div className="absolute inset-[4%] rounded-full border border-[#F7D7B0]/45 pointer-events-none" />
+      <div className="absolute inset-[15%] sm:inset-[14%] rounded-full border-[1.5px] border-[#F15E1C]/45 shadow-[0_0_24px_rgba(241,94,28,0.12)] pointer-events-none" />
+      <div className="absolute inset-[25%] rounded-full border border-[#F7D7B0]/70 pointer-events-none" />
 
       {/* Rotating Orbit Track with 8 Nodes & 8 Upright Horizontal Service Cards */}
-      <div className="absolute inset-[15%] sm:inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none">
+      <div
+        style={{ animationPlayState: isOrbitPaused ? "paused" : "running" }}
+        className="absolute inset-[15%] sm:inset-[14%] rounded-full will-change-transform animate-[orbitSpin_52s_linear_infinite] motion-reduce:animate-none pointer-events-none"
+      >
         {/* Small Glowing Orange Nodes between cards */}
         {NODE_ANGLES.map((deg) => {
           const rad = (deg * Math.PI) / 180;
@@ -187,7 +194,7 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
           );
         })}
 
-        {/* 8 Horizontal Rounded White Service Cards — exact 50% radius */}
+        {/* 8 Horizontal Rounded White Service Cards — clickable links */}
         {SERVICE_CARDS.map((card) => {
           const rad = (card.angleDeg * Math.PI) / 180;
           const left = 50 + 50 * Math.cos(rad);
@@ -204,16 +211,27 @@ export function HeroServicesOrbit3D({ className }: { className?: string }) {
               className="absolute pointer-events-auto"
             >
               {/* Counter-rotation keeps card & text upright at all times */}
-              <div className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none">
-                <div className="flex items-center gap-1.5 sm:gap-2.5 px-1.5 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[100px] min-[375px]:w-[108px] min-[414px]:w-[116px] h-[44px] min-[375px]:h-[48px] sm:w-[158px] sm:h-[64px] lg:w-[172px] lg:h-[68px] transition-transform duration-300 hover:scale-105 hover:border-[#F15E1C]/60">
-                  <div className="w-6 h-6 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+              <div
+                style={{ animationPlayState: isOrbitPaused ? "paused" : "running" }}
+                className="will-change-transform animate-[orbitCounterSpin_52s_linear_infinite] motion-reduce:animate-none"
+              >
+                <Link
+                  href={card.href}
+                  aria-label={tPhrase(card.label)}
+                  onMouseEnter={() => setIsOrbitPaused(true)}
+                  onFocus={() => setIsOrbitPaused(true)}
+                  onBlur={() => setIsOrbitPaused(false)}
+                  onClick={() => setIsOrbitPaused(true)}
+                  className="group flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1b2823] border border-[#F7D7B0]/85 dark:border-[#2a3c35] shadow-[0_10px_24px_-8px_rgba(22,34,29,0.12)] w-[112px] min-[375px]:w-[120px] min-[414px]:w-[128px] h-[48px] min-[375px]:h-[50px] sm:w-[162px] sm:h-[64px] lg:w-[178px] lg:h-[68px] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#FFF5EC] hover:border-[#F15E1C] hover:shadow-[0_14px_28px_-10px_rgba(241,94,28,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15E1C]"
+                >
+                  <div className="w-6 h-6 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full transition-transform duration-250 group-hover:scale-105">
                     {card.illustration}
                   </div>
                   <span className="h-5 sm:h-7 w-[1px] bg-[#F7D7B0]/80 shrink-0" aria-hidden="true" />
-                  <span className="text-[8.5px] xs:text-[9px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] leading-tight text-left line-clamp-2">
+                  <span className="text-[8.5px] min-[375px]:text-[9px] sm:text-[11px] lg:text-[11.5px] font-extrabold text-[#16221D] dark:text-[#FFFFFF] group-hover:text-[#F15E1C] leading-[1.15] text-left transition-colors">
                     {tPhrase(card.label)}
                   </span>
-                </div>
+                </Link>
               </div>
             </div>
           );

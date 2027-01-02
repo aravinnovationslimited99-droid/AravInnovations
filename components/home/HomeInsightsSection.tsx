@@ -30,11 +30,11 @@ export function HomeInsightsSection({ posts }: HomeInsightsSectionProps) {
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-6 gap-4 relative z-10">
-          <div className="space-y-2 sm:space-y-3 max-w-2xl">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-tight">
+          <div className="space-y-2 sm:space-y-3 min-w-0">
+            <h2 className="text-2xl sm:text-4xl lg:text-[30px] xl:text-[36px] font-black font-display text-[#1b2823] dark:text-[#ffffff] tracking-tight leading-tight lg:whitespace-nowrap">
               {tPhrase("Strategic Perspectives on Technology & Engineering")}
             </h2>
-            <p className="text-xs sm:text-lg text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium">
+            <p className="text-xs sm:text-base lg:text-[15px] text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed font-medium lg:whitespace-nowrap">
               {tPhrase("Explore operational frameworks, IT strategy checklists, AI automation insights, and compliance guides published by our engineering leads.")}
             </p>
           </div>

@@ -24,6 +24,7 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   Database,
   Workflow,
   ShieldCheck,
@@ -280,7 +281,7 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
       <AnimatedDotGrid />
 
       {/* 1. HERO */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
+      <section className="relative pt-6 sm:pt-8 lg:pt-8 pb-8 sm:pb-12 lg:pb-14 lg:min-h-[440px] xl:min-h-[480px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-[#FFFDF9] dark:bg-[#16221d]  overflow-hidden select-none flex flex-col justify-start">
         
         <div className="absolute inset-0 pointer-events-none hidden lg:block select-none overflow-hidden">
           <Image
@@ -288,11 +289,11 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
             alt="AI Portfolio & Enterprise Solutions"
             fill
             priority
-            className="object-contain object-right opacity-95 dark:opacity-90 transition-opacity duration-500"
+            className="object-contain object-right-bottom opacity-95 dark:opacity-90 transition-opacity duration-500"
             sizes="(min-width: 1024px) 100vw, 1px"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/80 via-45% to-transparent dark:from-[#16221d] dark:via-[#16221d]/80 dark:via-45% dark:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/20 via-transparent to-[#FFFDF9]/60 dark:from-[#16221d]/20 dark:via-transparent dark:to-[#16221d]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/10 via-transparent to-[#FFFDF9]/10 dark:from-[#16221d]/10 dark:via-transparent dark:to-[#16221d]/10 pointer-events-none" />
         </div>
 
         <AnimatedDotGrid />
@@ -638,31 +639,129 @@ export function AIPortfolioInteractivePage({ service, relatedPosts }: AIPortfoli
 
       <SystemScanTransition />
 
-      {/* 7. WHAT WE MEASURE */}
-      <section id="what-we-measure" className="relative py-3 sm:py-5 px-4 sm:px-6 lg:px-12 ">
-        <div className="max-w-[1536px] mx-auto space-y-8 sm:space-y-10">
-          
+            {/* 7. WHAT WE MEASURE — AI METRICS */}
+      <section
+        id="what-we-measure"
+        className="relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-[#FFFDF9] dark:bg-[#16221d]"
+      >
+        <div className="max-w-[1080px] mx-auto relative z-10">
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff]">
+            <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
+              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FDE8D2] border border-[#f7d7b0] text-[#1b2823] text-[11px] font-mono font-bold tracking-[0.14em] uppercase">
+                AI METRICS
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold font-display tracking-tight text-[#1b2823] dark:text-[#ffffff] leading-tight">
                 Transparent Performance &amp; Accuracy Metrics
               </h2>
-              <p className="text-sm sm:text-base text-[#4a5c55] dark:text-[#d3eee4]">
+              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-xl mx-auto leading-relaxed">
                 We measure AI implementation success by task time savings, retrieval accuracy, pass rates, and security compliance.
               </p>
             </div>
           </AnimatedSection>
 
-          <ConnectedHubSection
-            hubTitle="AI Reliability"
-            hubSubtitle="Retrieval accuracy, latency & governance pass rates"
-            items={whatWeMeasureList.map((item) => ({
-              title: item.title,
-              description: item.desc,
-              icon: item.icon,
-            }))}
-          />
+          {/* DESKTOP LAYOUT — CENTRAL AI RELIABILITY DASHBOARD (lg+) */}
+          <div className="hidden lg:block relative">
+            <svg viewBox="0 0 1000 320" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              {[
+                { d: "M 308 58 Q 362 58 386 118", cx: 386, cy: 118 },
+                { d: "M 308 160 L 372 160", cx: 372, cy: 160 },
+                { d: "M 308 262 Q 362 262 386 202", cx: 386, cy: 202 },
+                { d: "M 692 58 Q 638 58 614 118", cx: 614, cy: 118 },
+                { d: "M 692 160 L 628 160", cx: 628, cy: 160 },
+                { d: "M 692 262 Q 638 262 614 202", cx: 614, cy: 202 },
+              ].map((conn, i) => (
+                <g key={i}>
+                  <motion.path d={conn.d} fill="none" stroke="#f15e1c" strokeWidth="1.75" strokeOpacity="0.6" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.55, delay: 0.1 + i * 0.06 }} />
+                  <motion.circle cx={conn.cx} cy={conn.cy} r="4.5" fill={i % 2 === 0 ? "#f15e1c" : "#2e936f"} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.3, delay: 0.25 + i * 0.06 }} />
+                </g>
+              ))}
+            </svg>
+
+            <div className="grid grid-cols-[1fr_250px_1fr] gap-8 items-center relative z-10">
+              <div className="space-y-4">
+                {[
+                  { title: "Task Time Reduction", desc: "Reduction in manual processing hours.", icon: <Zap className="w-5 h-5 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+                  { title: "Retrieval Accuracy (RAG)", desc: "Precision and recall of AI knowledge retrieval.", icon: <CheckCircle2 className="w-5 h-5 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+                  { title: "Human Review Pass Rate", desc: "Percentage of AI-generated drafts approved without major edits.", icon: <Users className="w-5 h-5 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+                ].map((item, i) => (
+                  <motion.div key={item.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45, delay: i * 0.08 }} whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }} className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 hover:border-[#f15e1c]/50 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-all">
+                    <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>{item.icon}</div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">{item.title}</h3>
+                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <motion.div initial={{ opacity: 0, scale: 0.94 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.55, ease: "easeOut" }} className="relative w-[240px] h-[240px] mx-auto rounded-full bg-[#FFFDF9] dark:bg-[#1a2923] border-2 border-[#f15e1c]/45 shadow-[0_12px_32px_-14px_rgba(241,94,28,0.22)] flex flex-col items-center justify-center text-center px-6">
+                <span className="absolute -inset-2.5 rounded-full border border-[#f7d7b0]/75 pointer-events-none" />
+                <BarChart3 className="w-8 h-8 text-[#f15e1c] mb-1.5" />
+                <div className="text-lg font-extrabold font-display text-[#1b2823] dark:text-white leading-tight">AI Reliability</div>
+                <span className="w-8 h-0.5 bg-[#f15e1c] rounded-full my-2" />
+                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">Retrieval accuracy, latency &amp; governance pass rates.</p>
+              </motion.div>
+
+              <div className="space-y-4">
+                {[
+                  { title: "System Response Latency", desc: "Fast response times for web copilots and real-time interfaces.", icon: <Activity className="w-5 h-5 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+                  { title: "Data Security Compliance", desc: "Zero data leakage, encrypted vector storage, and full audit logging.", icon: <ShieldCheck className="w-5 h-5 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+                  { title: "ROI & Operational Velocity", desc: "Measurable ROI from automated workflows and faster decisions.", icon: <TrendingUp className="w-5 h-5 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+                ].map((item, i) => (
+                  <motion.div key={item.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45, delay: i * 0.08 }} whileHover={{ y: -3, boxShadow: "0 12px 26px -12px rgba(241,94,28,0.18)" }} className="rounded-2xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 hover:border-[#f15e1c]/50 shadow-[0_6px_20px_-12px_rgba(27,40,35,0.14)] px-4 py-3.5 flex items-start gap-3.5 transition-all">
+                    <div className={cn("w-10 h-10 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>{item.icon}</div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-[#1b2823] dark:text-white leading-snug">{item.title}</h3>
+                      <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] mt-0.5 leading-snug">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* MOBILE & TABLET LAYOUT (< lg) */}
+          <div className="lg:hidden space-y-2.5 max-w-md mx-auto">
+            <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45 }} className="rounded-2xl bg-[#FFFDF9] dark:bg-[#1a2923] border border-[#f15e1c]/40 shadow-[0_8px_22px_-12px_rgba(241,94,28,0.2)] p-4 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-[#f15e1c]/10 flex items-center justify-center shrink-0">
+                <BarChart3 className="w-6 h-6 text-[#f15e1c]" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold font-display text-[#1b2823] dark:text-white">AI Reliability</div>
+                <p className="text-xs text-[#4a5c55] dark:text-[#d3eee4] leading-snug">Retrieval accuracy, latency &amp; governance pass rates.</p>
+              </div>
+            </motion.div>
+
+            {[
+              { title: "Task Time Reduction", desc: "Reduction in manual processing hours.", icon: <Zap className="w-4 h-4 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+              { title: "Retrieval Accuracy (RAG)", desc: "Precision and recall of AI knowledge retrieval.", icon: <CheckCircle2 className="w-4 h-4 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+              { title: "Human Review Pass Rate", desc: "AI drafts approved without major edits.", icon: <Users className="w-4 h-4 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+              { title: "System Response Latency", desc: "Fast response times for web copilots.", icon: <Activity className="w-4 h-4 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+              { title: "Data Security Compliance", desc: "Zero data leakage and full audit logging.", icon: <ShieldCheck className="w-4 h-4 text-[#f15e1c]" />, iconBg: "bg-[#f15e1c]/10" },
+              { title: "ROI & Operational Velocity", desc: "Measurable ROI and faster decisions.", icon: <TrendingUp className="w-4 h-4 text-[#2e936f]" />, iconBg: "bg-[#2e936f]/10" },
+            ].map((item, i) => (
+              <motion.div key={item.title} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35, delay: i * 0.06 }} whileTap={{ scale: 0.98 }} className="rounded-xl bg-white/95 dark:bg-[#1a2923] border border-[#f7d7b0] dark:border-[#2e936f]/30 shadow-xs px-3.5 py-3 flex items-center gap-3">
+                <div className={cn("w-9 h-9 rounded-xl shrink-0 flex items-center justify-center", item.iconBg)}>{item.icon}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-bold text-[#1b2823] dark:text-white leading-snug">{item.title}</div>
+                  <p className="text-[11.5px] text-[#4a5c55] dark:text-[#d3eee4] leading-snug">{item.desc}</p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#f15e1c] shrink-0 rtl:rotate-180" />
+              </motion.div>
+            ))}
+          </div>
         </div>
+
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full h-11 sm:h-14 pointer-events-none opacity-80" aria-hidden="true">
+          <defs>
+            <linearGradient id="aiMetricsWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f7d7b0" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#FFFDF9" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#2e936f" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
+          <path d="M0,36 C260,70 520,8 780,38 C1040,68 1240,14 1440,40 L1440,70 L0,70 Z" fill="url(#aiMetricsWave)" />
+        </svg>
       </section>
 
       <SystemScanTransition />

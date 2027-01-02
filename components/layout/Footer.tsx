@@ -264,10 +264,6 @@ export function Footer() {
               <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-[#ffec69]/30 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-1.5 sm:space-y-2 text-left max-w-2xl relative z-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 border border-white/40 text-[11px] font-mono font-bold text-white shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ffec69]" />
-                  <span>{tPhrase("START YOUR TRANSFORMATION")}</span>
-                </div>
                 <h2 className="text-base sm:text-2xl lg:text-3xl font-extrabold font-display tracking-tight text-white leading-tight sm:leading-snug">
                   {footerConfig.ctaHeading}
                 </h2>

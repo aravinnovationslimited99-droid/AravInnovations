@@ -364,10 +364,10 @@ export function WhoWeHelpSection() {
   const { tPhrase } = useI18n();
   return (
     <div className="w-full px-3 sm:px-8 lg:px-12 xl:px-16 my-1.5 sm:my-3 md:my-4 select-none" id="who-we-help">
-      <section className="py-4 sm:py-8 md:py-9 px-3 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
+      <section className="py-3 sm:py-5 md:py-6 px-3 sm:px-8 lg:px-10 xl:px-12 rounded-2xl sm:rounded-[2.5rem] bg-[#FFFFFF] dark:bg-[#0a0a0a] border border-[#f7d7b0] dark:border-[#1a1a1a] shadow-xl transition-all duration-300 max-w-[1760px] mx-auto">
         
         {/* Centered Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-3 sm:mb-6 space-y-1.5 sm:space-y-2">
+        <div className="text-center max-w-none mx-auto mb-2.5 sm:mb-4 space-y-1">
           {/* Eyebrow Label with dashes on either side */}
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/60" aria-hidden="true" />
@@ -378,19 +378,19 @@ export function WhoWeHelpSection() {
           </div>
 
           {/* Main Heading: "What's Next" highlighted in Arav Orange */}
-          <h2 className="text-2xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[38px] xl:text-[44px] font-extrabold font-display text-[#111111] dark:text-[#ffffff] tracking-tight leading-tight lg:whitespace-nowrap">
             {tPhrase("Built for the People Shaping")}{" "}
             <span className="text-[#f15e1c]">{tPhrase("What’s Next")}</span>
           </h2>
 
           {/* Subtitle */}
-          <p className="text-xs sm:text-base text-[#555555] dark:text-[#a0aec0] font-normal max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-base lg:text-[15px] text-[#555555] dark:text-[#a0aec0] font-normal max-w-full mx-auto leading-relaxed lg:whitespace-nowrap">
             {tPhrase("We partner with decision-makers who require practical strategy, dependable engineering, and measurable growth across their technology ecosystem.")}
           </p>
         </div>
 
         {/* 4 Equal-Width Cards Grid (1 Row on Desktop) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-5 lg:gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3.5 lg:gap-4 items-stretch">
           {audienceCards.map((card) => (
             <motion.div
               key={card.id}
@@ -466,7 +466,7 @@ export function WhoWeHelpSection() {
         </div>
 
         {/* Industries Served Strip Below Cards */}
-        <div className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-[#f7d7b0]/60 dark:border-[#1a1a1a] text-center space-y-2.5">
+        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-[#f7d7b0]/60 dark:border-[#1a1a1a] text-center space-y-1.5">
           {/* Eyebrow Label */}
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 sm:w-12 h-[1px] bg-[#f15e1c]/50" aria-hidden="true" />
@@ -477,12 +477,12 @@ export function WhoWeHelpSection() {
           </div>
 
           {/* Horizontal List with Dividers */}
-          <div className="flex flex-wrap items-center justify-center gap-y-2 text-xs sm:text-sm font-medium text-[#4a5c55] dark:text-[#d3eee4]">
+          <div className="flex flex-wrap items-center justify-center gap-y-1 text-xs sm:text-sm font-medium text-[#4a5c55] dark:text-[#d3eee4]">
             {industriesList.map((industry, i) => (
               <React.Fragment key={industry}>
                 <span>{industry}</span>
                 {i < industriesList.length - 1 && (
-                  <span className="text-[#f7d7b0] dark:text-[#333333] mx-2.5 sm:mx-3.5 select-none" aria-hidden="true">
+                  <span className="text-[#f7d7b0] dark:text-[#333333] mx-2 sm:mx-2.5 select-none" aria-hidden="true">
                     |
                   </span>
                 )}

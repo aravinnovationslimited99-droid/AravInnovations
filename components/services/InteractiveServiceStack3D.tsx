@@ -283,7 +283,7 @@ export function InteractiveServiceStack3D() {
 
   const handleSelect = (idx: number) => {
     setActiveIndex(idx);
-    setIsAutoRotating(false);
+    setIsAutoRotating((prev) => !prev);
   };
 
   const handlePrev = () => {

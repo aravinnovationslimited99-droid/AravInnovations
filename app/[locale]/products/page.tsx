@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default async function ProductsListingPage() {
   const products = await getProducts();
-  const productOrder = ["getastrav", "omnigrc", "astrobeams-ai", "fashai-universal", "astrobeams"];
+  const productOrder = ["omnigrc", "getastrav", "astrobeams", "astrobeams-ai", "fashai-universal"];
   const orderedProducts = productOrder
     .map((slug) => products.find((product) => product.slug === slug))
     .filter((product): product is (typeof products)[number] => Boolean(product));

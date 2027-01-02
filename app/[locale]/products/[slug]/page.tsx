@@ -1,4 +1,5 @@
 import * as React from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -78,9 +79,25 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const isLive = product.status === "live";
+  const detailHeroImages: Record<string, string> = {
+    omnigrc: "/images/products/omnigrc-hero.jpg",
+    getastrav: "/images/products/astrav-hero.jpg",
+    astrobeams: "/images/products/astrobeams-hero.jpg",
+    "astrobeams-ai": "/images/products/astrobeams-ai-hero.jpg",
+    "fashai-universal": "/images/products/fashai-universal-hero.jpg",
+  };
+  const detailHeroImage = detailHeroImages[product.slug] || product.imageUrl;
+  const workflowImages: Record<string, string> = {
+    omnigrc: "/images/products/omnigrc-workflow.jpg",
+    getastrav: "/images/products/astrav-workflow.jpg",
+    astrobeams: "/images/products/astrobeams-workflow.jpg",
+    "astrobeams-ai": "/images/products/astrobeams-ai-workflow.jpg",
+    "fashai-universal": "/images/products/fashai-universal-workflow.jpg",
+  };
+  const workflowImage = workflowImages[product.slug];
 
   return (
-    <div className="py-8 sm:py-12 bg-[#fefaf5] dark:bg-[#0a0a0a] transition-colors duration-300">
+    <div className="py-4 sm:py-6 bg-[#fefaf5] dark:bg-[#0a0a0a] transition-colors duration-300">
       <BreadcrumbSchema
         items={[
           { name: "Products", url: "/products" },
@@ -94,9 +111,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         url={`https://www.aravinnovations.com/products/${product.slug}`}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-        {/* HERO SECTION */}
-        <section className="space-y-4 text-center sm:text-left">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-4 sm:space-y-5">
+        {/* HERO SECTION — BOOK-LIKE 2-COLUMN (IMAGE | TEXT) */}
+        <section className="space-y-4">
           <ScrollReveal direction="up">
             <Breadcrumb
               items={[
@@ -106,42 +123,87 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             />
           </ScrollReveal>
 
-          <ScrollReveal direction="up" delay={0.1}>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white shadow-xs"
-                style={{ backgroundColor: product.badgeColor }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                {product.badge}
-              </span>
-              <span className="text-xs font-mono font-bold text-[#f15e1c]">
-                {product.category}
-              </span>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {detailHeroImage && (
+              <ScrollReveal direction="up" delay={0.08} className="lg:col-span-6">
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-0.5">
+                  <Image
+                    src={detailHeroImage}
+                    alt={`${product.name} — ${product.tagline}`}
+                    fill
+                    priority
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
+              </ScrollReveal>
+            )}
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display text-[#2e936f] dark:text-[#2e936f] tracking-tight leading-tight mt-3">
-              {product.name}
-            </h1>
+            <ScrollReveal
+              direction="up"
+              delay={0.12}
+              className={product.imageUrl ? "lg:col-span-6 space-y-2.5 text-left" : "lg:col-span-12 space-y-2.5 text-left"}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white shadow-xs"
+                  style={{ backgroundColor: product.badgeColor }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                  {product.badge}
+                </span>
+                <span className="text-xs font-mono font-bold text-[#f15e1c]">
+                  {product.category}
+                </span>
+              </div>
 
-            <p className="text-lg sm:text-xl font-semibold text-[#f15e1c] font-display mt-2">
-              {product.tagline}
-            </p>
-          </ScrollReveal>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#2e936f] dark:text-[#2e936f] tracking-tight leading-tight">
+                {product.name}
+              </h1>
+
+              <p className="text-base sm:text-lg font-semibold text-[#f15e1c] font-display leading-snug">
+                {product.tagline}
+              </p>
+
+              <p className="text-base sm:text-[17px] text-[#1b2823] dark:text-[#ffffff] leading-relaxed font-medium pt-1">
+                {product.description}
+              </p>
+            </ScrollReveal>
+          </div>
         </section>
 
+        {/* END-TO-END PRODUCT WORKFLOW IMAGE */}
+        {workflowImage && (
+          <section className="space-y-2.5 border-t border-[#f7d7b0]/70 dark:border-[#1a1a1a] pt-4">
+            <ScrollReveal direction="up">
+              <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
+                End-to-End Product Workflow
+              </h2>
+              <div className="relative w-full aspect-[16/9] mt-2 rounded-2xl overflow-hidden shadow-md">
+                <Image
+                  src={workflowImage}
+                  alt={`${product.name} — End-to-End Workflow`}
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 1520px"
+                />
+              </div>
+            </ScrollReveal>
+          </section>
+        )}
+
         {/* SECTION 1: OVERVIEW & POSITIONING */}
-        <section className="space-y-4 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-10">
+        <section className="space-y-3 border-t border-[#f7d7b0]/70 dark:border-[#1a1a1a] pt-4">
           <ScrollReveal direction="up">
             <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
               Product Overview &amp; Positioning
             </h2>
-            <p className="text-base sm:text-lg text-[#1b2823] dark:text-[#ffffff] leading-relaxed mt-2 font-medium">
+            <p className="text-base sm:text-[17px] text-[#1b2823] dark:text-[#ffffff] leading-relaxed mt-1.5 font-medium">
               {product.description}
             </p>
 
             {product.positioning && (
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#1a1a1a] text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] leading-relaxed mt-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#1a1a1a] text-sm sm:text-[15px] text-[#3a4a44] dark:text-[#d3eee4] leading-relaxed mt-3">
                 <span className="font-bold text-[#f15e1c] block mb-1 font-mono uppercase tracking-wide">
                   Strategic Positioning:
                 </span>
@@ -166,13 +228,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </section>
 
         {/* SECTION 2: HOW IT WORKS / FREEMIUM FLOW */}
-        <section className="space-y-6 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-10">
+        <section className="space-y-6 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-4">
           <ScrollReveal direction="up">
             <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
               User Consultation Flow &amp; Model
             </h2>
             {product.pricingNote && (
-              <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] mt-1 font-medium">
+              <p className="text-sm sm:text-[15px] text-[#3a4a44] dark:text-[#d3eee4] mt-1 font-medium">
                 {product.pricingNote}
               </p>
             )}
@@ -198,7 +260,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </section>
 
         {/* SECTION 3: KEY CAPABILITIES */}
-        <section className="space-y-6 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-10">
+        <section className="space-y-6 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-4">
           <ScrollReveal direction="up">
             <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
               Key Capabilities
@@ -221,7 +283,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* SECTION 4: DOWNLOADABLE REPORTS (ASTROBEAMS) */}
         {product.reports && product.reports.length > 0 && (
-          <section className="space-y-4 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-10">
+          <section className="space-y-4 border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-4">
             <ScrollReveal direction="up">
               <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-[#f15e1c]">
                 Downloadable Astrology &amp; Horoscope Reports
@@ -246,14 +308,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         )}
 
         {/* SECTION 5: GET STARTED CTA */}
-        <section className="border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-10">
+        <section className="border-t border-[#f7d7b0] dark:border-[#1a1a1a] pt-4">
           <ScrollReveal direction="up">
             <div className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#121212] border border-[#f7d7b0] dark:border-[#1a1a1a] text-center space-y-6 shadow-lg">
               <div className="space-y-2">
                 <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#1b2823] dark:text-[#ffffff]">
                   {isLive ? `Explore ${product.name}` : `Get Early Access to ${product.name}`}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#4a5c55] dark:text-[#d3eee4] max-w-md mx-auto">
+                <p className="text-sm sm:text-[15px] text-[#3a4a44] dark:text-[#d3eee4] max-w-md mx-auto">
                   {isLive
                     ? `Explore the live ${product.name} platform and experience next-generation digital capabilities.`
                     : "Join our enterprise waitlist to receive priority access upon launch."}

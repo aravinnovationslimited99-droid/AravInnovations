@@ -6,13 +6,13 @@ export const metadata = {
   description:
     "Explore tailored digital architecture, governance, and demand generation frameworks for Fintech, Healthcare, E-Commerce, Logistics, SaaS, and Real Estate across India & UAE.",
   alternates: {
-    canonical: "https://aravinnovations.com/solutions",
+    canonical: "https://www.aravinnovations.com/solutions",
   },
   openGraph: {
     title: "Industry Solutions | Arav Innovations",
     description:
       "Tailored digital architecture, governance, and demand generation frameworks for Fintech, Healthcare, Logistics, and SaaS globally.",
-    url: "https://aravinnovations.com/solutions",
+    url: "https://www.aravinnovations.com/solutions",
     siteName: "Arav Innovations",
   },
   twitter: {

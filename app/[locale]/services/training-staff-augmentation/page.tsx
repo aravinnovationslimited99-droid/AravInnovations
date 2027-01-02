@@ -9,7 +9,7 @@ export async function generateMetadata() {
     title: "Training & Staff Augmentation Services | Arav Innovations",
     description: "Build technology capabilities and extend delivery teams with tailored training, specialist expertise, staff augmentation and knowledge transfer.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/training-staff-augmentation",
+      canonical: "https://www.aravinnovations.com/services/training-staff-augmentation",
     },
   };
 }

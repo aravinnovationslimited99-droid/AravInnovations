@@ -6,7 +6,7 @@ import {
   type SupportedLocale,
 } from "./config";
 
-const SITE_URL = "https://aravinnovations.com";
+const SITE_URL = "https://www.aravinnovations.com";
 
 export function buildLocalizedMetadata(options: {
   locale: SupportedLocale;

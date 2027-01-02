@@ -12,13 +12,13 @@ export async function generateMetadata() {
     description:
       "Build scalable websites, web applications and digital products with Arav Innovations through product strategy, UX/UI, full-stack engineering, integrations and continuous improvement.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/web-app-development",
+      canonical: "https://www.aravinnovations.com/services/web-app-development",
     },
     openGraph: {
       title: "Web & Application Development | Arav Innovations",
       description:
         "Build scalable websites, web applications and digital products with Arav Innovations through product strategy, UX/UI, full-stack engineering, integrations and continuous improvement.",
-      url: "https://aravinnovations.com/services/web-app-development",
+      url: "https://www.aravinnovations.com/services/web-app-development",
       siteName: "Arav Innovations",
       type: "website",
     },

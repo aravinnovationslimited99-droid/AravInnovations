@@ -48,7 +48,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://aravinnovations.com/insights/${slug}`;
+  const url = `https://www.aravinnovations.com/insights/${slug}`;
 
   return {
     title: `${post.title} | Arav Innovations`,
@@ -86,7 +86,7 @@ export default async function InsightPostDetailPage({
   }
 
   const relatedPosts = await getRelatedBlogPosts(slug, locale, 2);
-  const canonicalUrl = `https://aravinnovations.com/insights/${post.slug}`;
+  const canonicalUrl = `https://www.aravinnovations.com/insights/${post.slug}`;
 
   return (
     <div className="pt-4 sm:pt-6 pb-10 sm:pb-14 bg-[#FFFDF9] dark:bg-[#16221d] transition-colors duration-300">

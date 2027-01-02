@@ -9,13 +9,13 @@ export async function generateMetadata() {
     description:
       "Turn Search Visibility Into Sustainable Growth. Data-driven SEO strategies that improve visibility, attract qualified organic traffic, and turn search demand into measurable business growth.",
     alternates: {
-      canonical: "https://aravinnovations.com/seo",
+      canonical: "https://www.aravinnovations.com/seo",
     },
     openGraph: {
       title: "SEO Services and Organic Growth | Arav Innovations",
       description:
         "Turn Search Visibility Into Sustainable Growth. Data-driven SEO strategies that improve visibility, attract qualified organic traffic, and turn search demand into measurable business growth.",
-      url: "https://aravinnovations.com/seo",
+      url: "https://www.aravinnovations.com/seo",
       siteName: "Arav Innovations",
       type: "website",
     },

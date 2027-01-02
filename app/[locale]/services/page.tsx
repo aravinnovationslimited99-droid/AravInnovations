@@ -17,7 +17,7 @@ export const metadata = {
   description:
     "Explore Arav Innovations' enterprise service areas: IT Strategy, Digital Marketing & Branding, Web & App Development, Risk & Compliance, Auditing, Staff Augmentation, Technical SEO, and AI Portfolio.",
   alternates: {
-    canonical: "https://aravinnovations.com/services",
+    canonical: "https://www.aravinnovations.com/services",
   },
 };
 

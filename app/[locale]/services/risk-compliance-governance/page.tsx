@@ -11,13 +11,13 @@ export async function generateMetadata() {
     description:
       "Strengthen enterprise risk management, compliance readiness and governance with practical frameworks for cybersecurity, privacy, data and AI governance.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/risk-compliance-governance",
+      canonical: "https://www.aravinnovations.com/services/risk-compliance-governance",
     },
     openGraph: {
       title: "Risk, Compliance & Governance | Arav Innovations",
       description:
         "Strengthen enterprise risk management, compliance readiness and governance with practical frameworks for cybersecurity, privacy, data and AI governance.",
-      url: "https://aravinnovations.com/services/risk-compliance-governance",
+      url: "https://www.aravinnovations.com/services/risk-compliance-governance",
       siteName: "Arav Innovations",
       type: "website",
     },

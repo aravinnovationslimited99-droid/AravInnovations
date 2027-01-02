@@ -10,13 +10,13 @@ export async function generateMetadata() {
     description:
       "Arav Innovations helps businesses modernize legacy systems, build practical IT roadmaps, adopt cloud and strengthen technology architecture for scalable growth.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/it-strategy-implementation",
+      canonical: "https://www.aravinnovations.com/services/it-strategy-implementation",
     },
     openGraph: {
       title: "IT Strategy & Implementation | Arav Innovations",
       description:
         "Arav Innovations helps businesses modernize legacy systems, build practical IT roadmaps, adopt cloud and strengthen technology architecture for scalable growth.",
-      url: "https://aravinnovations.com/services/it-strategy-implementation",
+      url: "https://www.aravinnovations.com/services/it-strategy-implementation",
       siteName: "Arav Innovations",
       type: "website",
     },

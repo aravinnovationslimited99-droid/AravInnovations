@@ -28,13 +28,13 @@ export const metadata = {
   description:
     "Learn about Arav Innovations — a multidisciplinary B2B technology consulting, full-stack software development, digital marketing, and governance firm operating globally.",
   alternates: {
-    canonical: "https://aravinnovations.com/about",
+    canonical: "https://www.aravinnovations.com/about",
   },
   openGraph: {
     title: "About Us | Arav Innovations",
     description:
       "Multidisciplinary B2B technology consulting, full-stack software engineering, digital marketing, risk & governance globally.",
-    url: "https://aravinnovations.com/about",
+    url: "https://www.aravinnovations.com/about",
     siteName: "Arav Innovations",
   },
   twitter: {

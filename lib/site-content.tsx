@@ -548,7 +548,7 @@ const defaultSEO: SEOContent = {
   globalTitle: "Arav Innovations | Enterprise IT Strategy, Software Engineering & Growth",
   metaDescription:
     "Arav Innovations is a multidisciplinary technology, strategy, digital growth, governance, and staff augmentation firm operating globally.",
-  canonicalBase: "https://aravinnovations.com",
+  canonicalBase: "https://www.aravinnovations.com",
 };
 
 const defaultLegal: LegalContent = {

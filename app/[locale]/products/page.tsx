@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description:
     "Explore Arav Innovations' purpose-built products: OMNiGRC (SaaS platform for governance, risk & compliance), Astrav, AstroBeams AI, AstroBeams, and Fash.",
   alternates: {
-    canonical: "https://aravinnovations.com/products",
+    canonical: "https://www.aravinnovations.com/products",
   },
   openGraph: {
     title: "Our Products | Arav Innovations",
     description: "Purpose-built solutions for modern businesses.",
-    url: "https://aravinnovations.com/products",
+    url: "https://www.aravinnovations.com/products",
     siteName: "Arav Innovations",
     type: "website",
   },

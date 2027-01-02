@@ -9,8 +9,8 @@ export function OrganizationSchema() {
     "@type": "Organization",
     name: "Arav Innovations",
     alternateName: "Arav Innovations Consulting",
-    url: "https://aravinnovations.com",
-    logo: "https://aravinnovations.com/logos/arav-logo.png",
+    url: "https://www.aravinnovations.com",
+    logo: "https://www.aravinnovations.com/logos/arav-logo.png",
     description:
       "Arav Innovations is a multidisciplinary B2B technology consulting, full-stack software engineering, digital marketing, risk & governance, and staff augmentation firm operating globally.",
     sameAs: [
@@ -65,8 +65,8 @@ export function LocalBusinessSchema({ location }: { location: "india" | "uae" | 
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: "Arav Innovations - India Headquarters",
-      image: "https://aravinnovations.com/logos/arav-logo.png",
-      url: "https://aravinnovations.com",
+      image: "https://www.aravinnovations.com/logos/arav-logo.png",
+      url: "https://www.aravinnovations.com",
       telephone: "+91-9650625777",
       priceRange: "$$$",
       address: {
@@ -96,8 +96,8 @@ export function LocalBusinessSchema({ location }: { location: "india" | "uae" | 
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: "Arav Innovations - Middle East Operations",
-      image: "https://aravinnovations.com/logos/arav-logo.png",
-      url: "https://aravinnovations.com",
+      image: "https://www.aravinnovations.com/logos/arav-logo.png",
+      url: "https://www.aravinnovations.com",
       telephone: "+971-521555792",
       priceRange: "$$$",
       address: {
@@ -177,7 +177,7 @@ export function ArticleSchema({
       name: "Arav Innovations",
       logo: {
         "@type": "ImageObject",
-        url: "https://aravinnovations.com/logos/arav-logo.png",
+        url: "https://www.aravinnovations.com/logos/arav-logo.png",
       },
     },
     articleSection: category,
@@ -234,13 +234,13 @@ export function BreadcrumbSchema({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://aravinnovations.com",
+        item: "https://www.aravinnovations.com",
       },
       ...items.map((item, idx) => ({
         "@type": "ListItem",
         position: idx + 2,
         name: item.name,
-        ...(item.url ? { item: `https://aravinnovations.com${item.url}` } : {}),
+        ...(item.url ? { item: `https://www.aravinnovations.com${item.url}` } : {}),
       })),
     ],
   };
@@ -276,7 +276,7 @@ export function ServiceSchema({
     provider: {
       "@type": "Organization",
       name: "Arav Innovations",
-      url: "https://aravinnovations.com",
+      url: "https://www.aravinnovations.com",
     },
     areaServed: [
       { "@type": "Country", name: "India" },
@@ -329,7 +329,7 @@ export function ProductSchema({
     publisher: {
       "@type": "Organization",
       name: "Arav Innovations",
-      url: "https://aravinnovations.com",
+      url: "https://www.aravinnovations.com",
     },
     url,
   };

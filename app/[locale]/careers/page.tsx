@@ -9,13 +9,13 @@ export const metadata = {
   description:
     "Build what's next with Arav Innovations. Explore current opportunities in AI, engineering, cloud, digital growth, and governance.",
   alternates: {
-    canonical: "https://aravinnovations.com/careers",
+    canonical: "https://www.aravinnovations.com/careers",
   },
   openGraph: {
     title: "Careers & Recruitment | Arav Innovations",
     description:
       "Join our multidisciplinary engineering, strategy, and governance teams.",
-    url: "https://aravinnovations.com/careers",
+    url: "https://www.aravinnovations.com/careers",
     siteName: "Arav Innovations",
   },
   twitter: {

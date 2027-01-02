@@ -9,7 +9,7 @@ export const metadata = {
   description:
     "Enterprise IT strategy, infrastructure assessment, cybersecurity, cloud modernization, and 24/7 telemetry support engineered for CFO-aligned ROI.",
   alternates: {
-    canonical: "https://aravinnovations.com/services/it-strategy-implementation",
+    canonical: "https://www.aravinnovations.com/services/it-strategy-implementation",
   },
 };
 

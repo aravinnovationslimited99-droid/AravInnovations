@@ -45,7 +45,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://aravinnovations.com/products/${slug}`;
+  const url = `https://www.aravinnovations.com/products/${slug}`;
 
   return {
     title: `${product.name} — ${product.tagline} | Arav Innovations`,
@@ -91,7 +91,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         name={product.name}
         description={product.description}
         category={product.category}
-        url={`https://aravinnovations.com/products/${product.slug}`}
+        url={`https://www.aravinnovations.com/products/${product.slug}`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">

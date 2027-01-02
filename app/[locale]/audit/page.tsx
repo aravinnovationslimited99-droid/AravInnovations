@@ -9,13 +9,13 @@ export async function generateMetadata() {
     description:
       "Uncover Insights, Drive Excellence. Operational, financial, and compliance audits designed to eliminate friction, optimize workflows, and build systems for continuous performance improvement.",
     alternates: {
-      canonical: "https://aravinnovations.com/audit",
+      canonical: "https://www.aravinnovations.com/audit",
     },
     openGraph: {
       title: "Audit and Improvement | Arav Innovations",
       description:
         "Uncover Insights, Drive Excellence. Operational, financial, and compliance audits designed to eliminate friction, optimize workflows, and build systems for continuous performance improvement.",
-      url: "https://aravinnovations.com/audit",
+      url: "https://www.aravinnovations.com/audit",
       siteName: "Arav Innovations",
       type: "website",
     },

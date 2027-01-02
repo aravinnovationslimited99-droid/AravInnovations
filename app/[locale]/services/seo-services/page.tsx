@@ -10,7 +10,7 @@ export async function generateMetadata() {
     title: `${service?.title || "SEO Services"} | Arav Innovations`,
     description: service?.description || "Technical SEO audits, programmatic indexing, enterprise topical authority & organic revenue growth.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/seo-services",
+      canonical: "https://www.aravinnovations.com/services/seo-services",
     },
   };
 }

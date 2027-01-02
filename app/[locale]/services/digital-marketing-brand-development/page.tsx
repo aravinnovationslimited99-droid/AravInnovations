@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = "Digital Marketing & Brand Development | Arav Innovations";
   const description =
     "B2B digital marketing, brand strategy, SEO, AI-search visibility, paid acquisition and conversion optimization from Arav Innovations.";
-  const url = "https://aravinnovations.com/services/digital-marketing-brand-development";
+  const url = "https://www.aravinnovations.com/services/digital-marketing-brand-development";
 
   return {
     title,

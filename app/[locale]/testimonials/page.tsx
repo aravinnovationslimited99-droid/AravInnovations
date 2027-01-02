@@ -8,13 +8,13 @@ export const metadata = {
   description:
     "Read verified client reviews and feedback on Arav Innovations' enterprise engineering, strategy, digital growth, and staff augmentation partnerships.",
   alternates: {
-    canonical: "https://aravinnovations.com/testimonials",
+    canonical: "https://www.aravinnovations.com/testimonials",
   },
   openGraph: {
     title: "Clients & Testimonials | Arav Innovations",
     description:
       "Verified feedback from CTOs and growth executives on Arav Innovations' engineering and digital consulting.",
-    url: "https://aravinnovations.com/testimonials",
+    url: "https://www.aravinnovations.com/testimonials",
     siteName: "Arav Innovations",
   },
   twitter: {

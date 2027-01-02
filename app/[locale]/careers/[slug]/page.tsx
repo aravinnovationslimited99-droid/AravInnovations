@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: JobDetailProps): Promise<Meta
   if (!job) {
     return { title: "Position Not Found | Arav Innovations" };
   }
-  const url = `https://aravinnovations.com/${locale}/careers/${job.slug}`;
+  const url = `https://www.aravinnovations.com/${locale}/careers/${job.slug}`;
   return {
     title: `${job.title} | Careers | Arav Innovations`,
     description: job.short_description,

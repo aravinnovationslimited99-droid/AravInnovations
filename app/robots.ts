@@ -14,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/"],
       },
     ],
-    sitemap: "https://aravinnovations.com/sitemap.xml",
+    sitemap: "https://www.aravinnovations.com/sitemap.xml",
   };
 }

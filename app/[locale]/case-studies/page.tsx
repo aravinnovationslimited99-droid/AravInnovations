@@ -16,7 +16,7 @@ export const metadata = {
   description:
     "Explore how Arav Innovations delivers verifiable impact across enterprise cloud architecture, Next.js web applications, SEO expansion, and regulatory compliance globally.",
   alternates: {
-    canonical: "https://aravinnovations.com/case-studies",
+    canonical: "https://www.aravinnovations.com/case-studies",
   },
 };
 

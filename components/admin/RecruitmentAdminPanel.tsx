@@ -454,7 +454,7 @@ export function RecruitmentAdminPanel({ locale, adminEmail }: RecruitmentAdminPa
       "",
       job.short_description,
       "",
-      `Apply now: https://aravinnovations.com/${locale}/careers/${job.slug}`,
+      `Apply now: https://www.aravinnovations.com/${locale}/careers/${job.slug}`,
     ].join("\n");
     navigator.clipboard?.writeText(text).then(() => notify("Job details copied for LinkedIn."));
   };

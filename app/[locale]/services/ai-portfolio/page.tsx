@@ -11,12 +11,12 @@ export async function generateMetadata() {
     title: `${service?.title || "AI Portfolio & Enterprise Solutions"} | Arav Innovations`,
     description: service?.description || "Deploy production-ready AI solutions, custom LLM integrations, intelligent workflow automation, and RAG architectures.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/ai-portfolio",
+      canonical: "https://www.aravinnovations.com/services/ai-portfolio",
     },
     openGraph: {
       title: `${service?.title || "AI Portfolio & Enterprise Solutions"} | Arav Innovations`,
       description: service?.description || "Deploy production-ready AI solutions, custom LLM integrations, intelligent workflow automation, and RAG architectures.",
-      url: "https://aravinnovations.com/services/ai-portfolio",
+      url: "https://www.aravinnovations.com/services/ai-portfolio",
       type: "website",
     },
   };

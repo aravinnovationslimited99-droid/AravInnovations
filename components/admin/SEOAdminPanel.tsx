@@ -456,7 +456,7 @@ export function SEOAdminPanel() {
                   </label>
                   <input
                     type="text"
-                    placeholder="https://aravinnovations.com/og-default.jpg"
+                    placeholder="https://www.aravinnovations.com/og-default.jpg"
                     value={form.ogImage || ""}
                     onChange={(e) => updateFormField("ogImage", e.target.value)}
                     className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#16221d] border border-[#EFE2D6] dark:border-[#1f1f1f] focus:border-[#f15e1c] outline-none text-[#3A2E27] dark:text-[#FAF5EE]"

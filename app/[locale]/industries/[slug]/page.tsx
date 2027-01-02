@@ -71,12 +71,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${industry.name} Technology & Digital Solutions | Arav Innovations`,
       description: industry.description,
-      url: `https://aravinnovations.com/industries/${industry.slug}`,
+      url: `https://www.aravinnovations.com/industries/${industry.slug}`,
       siteName: "Arav Innovations",
       type: "website",
     },
     alternates: {
-      canonical: `https://aravinnovations.com/industries/${industry.slug}`,
+      canonical: `https://www.aravinnovations.com/industries/${industry.slug}`,
     },
   };
 }

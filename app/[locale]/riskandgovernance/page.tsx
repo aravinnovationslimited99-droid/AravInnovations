@@ -9,13 +9,13 @@ export async function generateMetadata() {
     description:
       "Protecting Your Business with Comprehensive Risk, Compliance, and Governance Solutions. ISO 27001, DPDP Act, GDPR, Risk Mitigation, and Incident Response.",
     alternates: {
-      canonical: "https://aravinnovations.com/riskandgovernance",
+      canonical: "https://www.aravinnovations.com/riskandgovernance",
     },
     openGraph: {
       title: "Risk, Compliance and Governance | Arav Innovations",
       description:
         "Protecting Your Business with Comprehensive Risk, Compliance, and Governance Solutions. ISO 27001, DPDP Act, GDPR, Risk Mitigation, and Incident Response.",
-      url: "https://aravinnovations.com/riskandgovernance",
+      url: "https://www.aravinnovations.com/riskandgovernance",
       siteName: "Arav Innovations",
       type: "website",
     },

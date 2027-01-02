@@ -30,7 +30,7 @@ export interface SEOAuditResult {
   issues: SEOAuditIssue[];
 }
 
-export const SITE_BASE_URL = "https://aravinnovations.com";
+export const SITE_BASE_URL = "https://www.aravinnovations.com";
 
 // Sitewide default Organization & LocalBusiness JSON-LD
 export const siteOrganizationSchema = {

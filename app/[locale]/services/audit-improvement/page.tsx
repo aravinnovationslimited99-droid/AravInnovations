@@ -11,13 +11,13 @@ export async function generateMetadata() {
     description:
       "Identify operational, process, technology and control gaps with evidence-based audit and improvement services designed to turn findings into practical business action.",
     alternates: {
-      canonical: "https://aravinnovations.com/services/audit-improvement",
+      canonical: "https://www.aravinnovations.com/services/audit-improvement",
     },
     openGraph: {
       title: "Audit & Improvement Services | Arav Innovations",
       description:
         "Identify operational, process, technology and control gaps with evidence-based audit and improvement services designed to turn findings into practical business action.",
-      url: "https://aravinnovations.com/services/audit-improvement",
+      url: "https://www.aravinnovations.com/services/audit-improvement",
       type: "website",
     },
   };

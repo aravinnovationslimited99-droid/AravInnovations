@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   description:
     "Engineering guides, B2B digital growth strategies, DPDP regulatory insights, and cloud architecture deep dives authored by practice leads at Arav Innovations.",
   alternates: {
-    canonical: "https://aravinnovations.com/insights",
+    canonical: "https://www.aravinnovations.com/insights",
   },
   openGraph: {
     title: "Insights & Engineering Perspectives | Arav Innovations",
     description:
       "Engineering guides, B2B digital growth strategies, DPDP regulatory insights, and cloud architecture deep dives.",
-    url: "https://aravinnovations.com/insights",
+    url: "https://www.aravinnovations.com/insights",
     siteName: "Arav Innovations",
     type: "website",
   },

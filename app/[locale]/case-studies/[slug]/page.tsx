@@ -39,7 +39,7 @@ export async function generateMetadata({
     return { title: "Case Study Not Found" };
   }
 
-  const url = `https://aravinnovations.com/case-studies/${slug}`;
+  const url = `https://www.aravinnovations.com/case-studies/${slug}`;
 
   return {
     title: `${caseStudy.title} | Arav Innovations`,

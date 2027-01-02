@@ -9,13 +9,13 @@ export async function generateMetadata() {
     description:
       "Empowering Teams, Enhancing Capabilities. Specialized technology training, pre-vetted senior developer pods, and seamless onboarding to help your organization build high-performing teams.",
     alternates: {
-      canonical: "https://aravinnovations.com/trainingandstaff",
+      canonical: "https://www.aravinnovations.com/trainingandstaff",
     },
     openGraph: {
       title: "Training and Staff Augmentation | Arav Innovations",
       description:
         "Empowering Teams, Enhancing Capabilities. Specialized technology training, pre-vetted senior developer pods, and seamless onboarding to help your organization build high-performing teams.",
-      url: "https://aravinnovations.com/trainingandstaff",
+      url: "https://www.aravinnovations.com/trainingandstaff",
       siteName: "Arav Innovations",
       type: "website",
     },

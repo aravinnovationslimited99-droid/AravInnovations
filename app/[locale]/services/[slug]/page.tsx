@@ -63,7 +63,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://aravinnovations.com/services/${slug}`;
+  const url = `https://www.aravinnovations.com/services/${slug}`;
 
   return {
     title: `${service.title} | Arav Innovations`,
@@ -168,7 +168,7 @@ export default async function DynamicServicePage({ params }: ServicePageProps) {
       <ServiceSchema
         name={service.title}
         description={service.description}
-        url={`https://aravinnovations.com/services/${service.slug}`}
+        url={`https://www.aravinnovations.com/services/${service.slug}`}
         category={service.eyebrow}
       />
       <FAQSchema faqs={service.faqs} />

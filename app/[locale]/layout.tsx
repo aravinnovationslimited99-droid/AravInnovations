@@ -71,8 +71,18 @@ export async function generateMetadata({
     process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
     process.env.IS_TEST_DOMAIN === "true";
 
+  const siteUrl = "https://www.aravinnovations.com";
+  const localePath = locale === "en" ? "" : `/${locale}`;
+  const ogImage = {
+    url: `${siteUrl}/logo.png`,
+    width: 2484,
+    height: 740,
+    type: "image/png",
+    alt: "Arav Innovations",
+  };
+
   return {
-    metadataBase: new URL("https://aravinnovations.com"),
+    metadataBase: new URL(siteUrl),
     robots: isTestDomain
       ? { index: false, follow: false, nocache: true }
       : { index: true, follow: true },
@@ -82,37 +92,37 @@ export async function generateMetadata({
     },
     description:
       "Arav Innovations helps businesses grow with web and app development, AI solutions, SEO, digital marketing and performance marketing services.",
-    keywords: [
-      "IT Strategy Consulting",
-      "Web & App Development",
-      "Next.js Development",
-      "B2B Digital Marketing",
-      "Technical SEO",
-      "Risk Governance Compliance",
-      "DPDP Compliance India",
-      "IT Staff Augmentation",
-      "Dubai UAE Tech Agency",
-      "Gurgaon Tech Consulting",
-    ],
     authors: [{ name: "Arav Innovations" }],
     creator: "Arav Innovations",
     verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
     alternates: {
-      canonical: "https://aravinnovations.com",
+      canonical: `${siteUrl}${localePath}`,
       languages: {
-        en: "https://aravinnovations.com",
-        hi: "https://aravinnovations.com/hi",
-        ar: "https://aravinnovations.com/ar",
+        en: siteUrl,
+        hi: `${siteUrl}/hi`,
+        ar: `${siteUrl}/ar`,
+        de: `${siteUrl}/de`,
+        fr: `${siteUrl}/fr`,
+        es: `${siteUrl}/es`,
+        "x-default": siteUrl,
       },
     },
     openGraph: {
       type: "website",
-      locale: "en_US",
-      url: "https://aravinnovations.com",
+      locale: locale === "hi" ? "hi_IN" : locale === "ar" ? "ar_AE" : locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "es" ? "es_ES" : "en_US",
+      url: `${siteUrl}${localePath}`,
       siteName: "Arav Innovations",
       title: "Arav Innovations | AI, Technology & Digital Marketing Solutions",
       description:
         "Arav Innovations helps businesses grow with web and app development, AI solutions, SEO, digital marketing and performance marketing services.",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Arav Innovations | AI, Technology & Digital Marketing Solutions",
+      description:
+        "Arav Innovations helps businesses grow with web and app development, AI solutions, SEO, digital marketing and performance marketing services.",
+      images: [`${siteUrl}/logo.png`],
     },
     icons: {
       icon: "/favicon.ico",

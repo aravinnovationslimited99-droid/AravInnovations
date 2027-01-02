@@ -20,14 +20,59 @@ import {
   PhoneCall,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Contact Us & Regional Offices | Arav Innovations",
-  description:
-    "Get in touch with Arav Innovations' leadership and practice directors globally to discuss your technology, growth, or staffing requirements.",
-  alternates: {
-    canonical: "https://aravinnovations.com/contact",
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const siteUrl = "https://www.aravinnovations.com";
+  const localePath = locale === "en" ? "" : `/${locale}`;
+  const canonical = `${siteUrl}${localePath}/contact`;
+  const title = "Contact Us & Regional Offices";
+  const description =
+    "Get in touch with Arav Innovations' leadership and practice directors globally to discuss your technology, growth, or staffing requirements.";
+  const shareImage = `${siteUrl}/logo.png`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        en: `${siteUrl}/contact`,
+        hi: `${siteUrl}/hi/contact`,
+        ar: `${siteUrl}/ar/contact`,
+        de: `${siteUrl}/de/contact`,
+        fr: `${siteUrl}/fr/contact`,
+        es: `${siteUrl}/es/contact`,
+        "x-default": `${siteUrl}/contact`,
+      },
+    },
+    openGraph: {
+      title: `${title} | Arav Innovations`,
+      description,
+      url: canonical,
+      siteName: "Arav Innovations",
+      type: "website",
+      images: [
+        {
+          url: shareImage,
+          width: 2484,
+          height: 740,
+          type: "image/png",
+          alt: "Arav Innovations",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Arav Innovations`,
+      description,
+      images: [shareImage],
+    },
+  };
+}
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
